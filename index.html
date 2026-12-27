@@ -29,6 +29,7 @@
     };
   </script>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     html { scroll-behavior: smooth; }
     body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; }
@@ -87,6 +88,10 @@
         </div>
       </div>
 
+      <button id="profileBtn" class="px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800 transition whitespace-nowrap flex items-center gap-1.5">
+        <span id="profileBtnDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <span id="profileBtnLabel">Profile</span>
+      </button>
       <button id="liveRadarBtn" class="px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5 whitespace-nowrap">
         <span id="liveRadarDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
         <span id="liveRadarBtnLabel">Live: OFF</span>
@@ -174,6 +179,115 @@
     <!-- MAIN CONTENT -->
     <main class="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 max-w-[1440px] mx-auto w-full">
       <div id="errorBanner" class="hidden mb-4 p-4 rounded-xl bg-red-100 text-red-900 dark:bg-red-950/60 dark:text-red-200 border border-red-300 dark:border-red-800 text-sm"></div>
+
+      <!-- PROFILE, CLOUD SYNC & FRIENDS LEADERBOARD VIEW -->
+      <section id="profileView" class="hidden space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Personal Learning Tracker &amp; Cloud Sync</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-0.5">Learner Profile &amp; Friends Board</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Track lessons read, completed, quizzes, streaks &amp; sync seamlessly across phone and laptop.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="syncStatusPill" class="text-xs font-semibold px-2.5 py-1.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Local only</span>
+            <button id="profileBackBtn" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white">&larr; Back to Lesson</button>
+          </div>
+        </div>
+
+        <!-- Auth Card (Guest) OR Account Card (Signed In) -->
+        <div id="authGuestCard" class="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 grid grid-cols-1 lg:grid-cols-2 gap-5 shadow-sm">
+          <div class="space-y-3">
+            <h3 class="font-extrabold text-base">Sign in to sync across Phone &amp; Laptop</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Your progress already saves locally in this browser. Sign in to back up your profile in the cloud, join the optional Friends Leaderboard, and pick up from any device!
+            </p>
+            <button id="googleSignInBtn" class="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm">
+              <span class="text-base">&#127760;</span> Continue with Google
+            </button>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Emails and personal notes stay 100% private (enforced by PostgreSQL Row-Level Security).</p>
+            <div id="authMsg" class="hidden text-xs p-2.5 rounded-lg"></div>
+          </div>
+
+          <form id="emailAuthForm" class="space-y-2.5 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 pt-4 lg:pt-0 lg:pl-5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Or use Email &amp; Password</p>
+              <div class="flex gap-1 text-[11px]">
+                <button type="button" id="authModeIn" class="px-2 py-0.5 rounded bg-indigo-600 text-white font-semibold">Sign In</button>
+                <button type="button" id="authModeUp" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">Sign Up</button>
+              </div>
+            </div>
+            <input id="authNameInput" type="text" placeholder="Your display name (e.g. Asha)" class="hidden w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+            <input id="authEmailInput" type="email" required placeholder="you@example.com" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+            <input id="authPassInput" type="password" required minlength="6" placeholder="Password (min 6 characters)" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+            <button id="emailAuthSubmit" type="submit" class="w-full py-2 text-xs font-bold rounded-lg bg-violet-600 hover:bg-violet-700 text-white">Sign In</button>
+          </form>
+        </div>
+
+        <div id="authUserCard" class="hidden p-5 rounded-2xl bg-white dark:bg-[#111827] border border-emerald-200 dark:border-emerald-800/70 space-y-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="profileAvatar" class="w-12 h-12 rounded-full bg-gradient-to-br from-violet-500 to-emerald-500 text-white font-extrabold text-lg flex items-center justify-center overflow-hidden shrink-0">L</div>
+              <div class="min-w-0">
+                <p id="profileUserEmail" class="text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+                <p id="profileGreeting" class="font-extrabold text-base truncate">Welcome!</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="syncNowBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white">Sync Now</button>
+              <button id="signOutBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Sign Out</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <label class="text-xs space-y-1">
+              <span class="font-semibold text-slate-600 dark:text-slate-300 block">Display Name</span>
+              <input id="profNameEdit" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+            </label>
+            <label class="text-xs space-y-1">
+              <span class="font-semibold text-slate-600 dark:text-slate-300 block">Learning Goal</span>
+              <input id="profGoalEdit" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <label class="flex items-center gap-2 text-xs font-medium cursor-pointer select-none">
+              <input id="profLeaderboardOptIn" type="checkbox" class="accent-violet-600 w-4 h-4" />
+              <span>Show my name &amp; progress count on the Friends Leaderboard (email stays private)</span>
+            </label>
+            <button id="saveProfileBtn" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white">Save Profile</button>
+          </div>
+        </div>
+
+        <!-- Personal Stats Grid -->
+        <div id="profileStatsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+
+        <!-- Module Progress Breakdown + Export/Import Backup -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+          <div class="xl:col-span-2 p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold">Your Module-by-Module Progress</h3>
+              <div class="flex gap-1.5">
+                <button id="exportProgressBtn" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Export JSON</button>
+                <label class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                  Import JSON
+                  <input id="importProgressInput" type="file" accept=".json,application/json" class="hidden" />
+                </label>
+              </div>
+            </div>
+            <div id="profileModuleBars" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Friends Leaderboard -->
+          <div class="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold">Friends Leaderboard</h3>
+              <button id="refreshLeaderboardBtn" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800">Refresh</button>
+            </div>
+            <div id="leaderboardList" class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <p>Click Refresh to load friends' progress.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- LIVE TECH & AI RADAR VIEW -->
       <section id="liveView" class="hidden space-y-5">
@@ -609,6 +723,15 @@
     const CHECKLIST_KEY = 'python_lab_checklist_v2';
     const SETUP_KEY = 'python_lab_setup_v1';
     const LIVE_KEY = 'python_lab_live_radar_v1';
+    const READ_KEY = 'python_lab_read_v1';
+    const STREAK_KEY = 'python_lab_streak_v1';
+
+    // Public Supabase config (safe for frontend when RLS is enabled — NEVER use service_role key!)
+    const SUPABASE_URL = 'https://bxiewgqejjtaqybpmmln.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_g3wY5KfdDKtLKPy0llBp7A_Lo_vI2ij';
+    const sb = (window.supabase && typeof window.supabase.createClient === 'function')
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
 
     const FULL_AUDIT_CMD = 'py -c "import importlib,shutil,sqlite3,sys; print(\'Python:\',sys.version.split()[0],\'| SQLite:\',sqlite3.sqlite_version,\'| Git:\',bool(shutil.which(\'git\')),\'| Docker:\',bool(shutil.which(\'docker\'))); [print(p,\'->\',\'OK\' if __import__(\'importlib\').util.find_spec(p) else \'MISSING\') for p in [\'numpy\',\'pandas\',\'matplotlib\',\'sklearn\',\'torch\',\'requests\',\'fastapi\',\'uvicorn\',\'pydantic\',\'dotenv\',\'gradio\',\'streamlit\',\'pytest\',\'chromadb\',\'transformers\']]"';
 
@@ -722,6 +845,12 @@
     let bookmarks = new Set(JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]'));
     let checklistState = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '{}');
     let setupDone = new Set(JSON.parse(localStorage.getItem(SETUP_KEY) || '["sqlite"]'));
+    let readLessons = new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]'));
+    let streakData = JSON.parse(localStorage.getItem(STREAK_KEY) || '{"days":0,"last":null}');
+    let currentUser = null;
+    let currentProfile = null;
+    let authMode = 'signin';
+    let cloudSyncTimer = null;
     let liveEnabled = localStorage.getItem(LIVE_KEY) === 'on';
     let liveAbort = null;
     let liveLoadedThisPage = false;
@@ -747,6 +876,38 @@
       resetProgressBtn: el('resetProgressBtn'),
       errorBanner: el('errorBanner'),
       roadmapBtn: el('roadmapBtn'),
+      profileBtn: el('profileBtn'),
+      profileBtnDot: el('profileBtnDot'),
+      profileBtnLabel: el('profileBtnLabel'),
+      profileView: el('profileView'),
+      profileBackBtn: el('profileBackBtn'),
+      syncStatusPill: el('syncStatusPill'),
+      authGuestCard: el('authGuestCard'),
+      authUserCard: el('authUserCard'),
+      googleSignInBtn: el('googleSignInBtn'),
+      authMsg: el('authMsg'),
+      emailAuthForm: el('emailAuthForm'),
+      authModeIn: el('authModeIn'),
+      authModeUp: el('authModeUp'),
+      authNameInput: el('authNameInput'),
+      authEmailInput: el('authEmailInput'),
+      authPassInput: el('authPassInput'),
+      emailAuthSubmit: el('emailAuthSubmit'),
+      profileAvatar: el('profileAvatar'),
+      profileUserEmail: el('profileUserEmail'),
+      profileGreeting: el('profileGreeting'),
+      syncNowBtn: el('syncNowBtn'),
+      signOutBtn: el('signOutBtn'),
+      profNameEdit: el('profNameEdit'),
+      profGoalEdit: el('profGoalEdit'),
+      profLeaderboardOptIn: el('profLeaderboardOptIn'),
+      saveProfileBtn: el('saveProfileBtn'),
+      profileStatsGrid: el('profileStatsGrid'),
+      profileModuleBars: el('profileModuleBars'),
+      exportProgressBtn: el('exportProgressBtn'),
+      importProgressInput: el('importProgressInput'),
+      refreshLeaderboardBtn: el('refreshLeaderboardBtn'),
+      leaderboardList: el('leaderboardList'),
       liveRadarBtn: el('liveRadarBtn'),
       liveRadarDot: el('liveRadarDot'),
       liveRadarBtnLabel: el('liveRadarBtnLabel'),
@@ -957,6 +1118,243 @@
       els.progressBadge.textContent = `${done} / ${total} (${pct}%)`;
       els.mobileProgressText.textContent = `${done} / ${total} done (${pct}%)`;
       els.overallBar.style.width = pct + '%';
+      scheduleCloudPush();
+    }
+
+    function recordActivityAndRead(lessonKey) {
+      if (lessonKey) {
+        readLessons.add(lessonKey);
+        localStorage.setItem(READ_KEY, JSON.stringify([...readLessons]));
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      if (streakData.last !== today) {
+        const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        streakData.days = (streakData.last === yest) ? (streakData.days || 0) + 1 : 1;
+        streakData.last = today;
+        localStorage.setItem(STREAK_KEY, JSON.stringify(streakData));
+      }
+      scheduleCloudPush();
+    }
+
+    function showAuthMsg(text, isError = false) {
+      els.authMsg.textContent = text;
+      els.authMsg.className = 'text-xs p-2.5 rounded-lg ' +
+        (isError
+          ? 'bg-red-50 text-red-900 border border-red-200 dark:bg-red-950/40 dark:text-red-200 dark:border-red-800'
+          : 'bg-emerald-50 text-emerald-900 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-200 dark:border-emerald-800');
+      els.authMsg.classList.remove('hidden');
+    }
+
+    function setSyncPill(text, ok = false) {
+      els.syncStatusPill.textContent = text;
+      els.syncStatusPill.className = 'text-xs font-semibold px-2.5 py-1.5 rounded-full ' +
+        (ok
+          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
+          : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300');
+    }
+
+    function updateProfileHeaderBtn() {
+      if (currentUser) {
+        const name = (currentProfile && currentProfile.display_name) || currentUser.user_metadata?.full_name || currentUser.email?.split('@')[0] || 'Profile';
+        els.profileBtnLabel.textContent = name.split(' ')[0].slice(0, 12);
+        els.profileBtnDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+      } else {
+        els.profileBtnLabel.textContent = 'Profile';
+        els.profileBtnDot.className = 'w-2 h-2 rounded-full bg-slate-400';
+      }
+    }
+
+    function getLocalBundle() {
+      return {
+        completed: [...completed],
+        read_lessons: [...readLessons],
+        quiz_checked: [...quizChecked],
+        quiz_scores: quizScores,
+        bookmarks: [...bookmarks],
+        notes: notesMap,
+        checklist: checklistState,
+        setup_done: [...setupDone],
+        streak_days: streakData.days || 0,
+        last_active_date: streakData.last || null,
+      };
+    }
+
+    function applyMergedBundle(remote) {
+      if (!remote) return;
+      const union = (a, b) => new Set([...(a || []), ...(b || [])]);
+      completed = union(completed, remote.completed);
+      readLessons = union(readLessons, remote.read_lessons);
+      quizChecked = union(quizChecked, remote.quiz_checked);
+      bookmarks = union(bookmarks, remote.bookmarks);
+      setupDone = union(setupDone, remote.setup_done);
+      quizScores = { ...(remote.quiz_scores || {}), ...quizScores };
+      notesMap = { ...(remote.notes || {}), ...notesMap };
+      checklistState = { ...(remote.checklist || {}), ...checklistState };
+      if ((remote.streak_days || 0) > (streakData.days || 0)) {
+        streakData = { days: remote.streak_days, last: remote.last_active_date || streakData.last };
+      }
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify([...completed]));
+      localStorage.setItem(READ_KEY, JSON.stringify([...readLessons]));
+      localStorage.setItem(QUIZ_KEY, JSON.stringify([...quizChecked]));
+      localStorage.setItem(BOOKMARKS_KEY, JSON.stringify([...bookmarks]));
+      localStorage.setItem(SETUP_KEY, JSON.stringify([...setupDone]));
+      localStorage.setItem(QUIZ_SCORES_KEY, JSON.stringify(quizScores));
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notesMap));
+      localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checklistState));
+      localStorage.setItem(STREAK_KEY, JSON.stringify(streakData));
+    }
+
+    function scheduleCloudPush() {
+      if (!sb || !currentUser) return;
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => { pushProgressToCloud(true); }, 900);
+    }
+
+    async function pushProgressToCloud(silent = false) {
+      if (!sb || !currentUser) return;
+      if (!silent) setSyncPill('Syncing...');
+      const bundle = getLocalBundle();
+      const { error } = await sb.from('user_progress').upsert({
+        user_id: currentUser.id,
+        ...bundle,
+        updated_at: new Date().toISOString(),
+      });
+      if (error) {
+        setSyncPill('Sync paused (run SQL setup?)');
+        console.warn('Supabase sync error:', error.message);
+      } else {
+        setSyncPill('Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), true);
+      }
+    }
+
+    async function hydrateUserFromCloud(user) {
+      currentUser = user;
+      if (!user) {
+        currentProfile = null;
+        setSyncPill('Local only');
+        updateProfileHeaderBtn();
+        return;
+      }
+      setSyncPill('Loading cloud...');
+      const defaultName = user.user_metadata?.full_name || user.user_metadata?.name || (user.email || 'Learner').split('@')[0];
+      const defaultAvatar = user.user_metadata?.avatar_url || user.user_metadata?.picture || null;
+
+      let { data: prof } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+      if (!prof) {
+        const { data: inserted } = await sb.from('profiles').upsert({
+          id: user.id,
+          display_name: defaultName,
+          avatar_url: defaultAvatar,
+          goal: 'Become an AI Engineer',
+          show_on_leaderboard: true,
+          updated_at: new Date().toISOString(),
+        }).select().single();
+        prof = inserted || { display_name: defaultName, avatar_url: defaultAvatar, goal: 'Become an AI Engineer', show_on_leaderboard: true };
+      }
+      currentProfile = prof;
+
+      const { data: prog } = await sb.from('user_progress').select('*').eq('user_id', user.id).maybeSingle();
+      if (prog) applyMergedBundle(prog);
+      await pushProgressToCloud(false);
+
+      saveProgress();
+      renderSidebar();
+      if (currentIndex >= 0) selectLessonIndex(currentIndex);
+      updateProfileHeaderBtn();
+      if (!els.profileView.classList.contains('hidden')) renderProfileView();
+    }
+
+    async function loadLeaderboard() {
+      if (!sb) {
+        els.leaderboardList.innerHTML = '<p>Supabase SDK offline.</p>';
+        return;
+      }
+      els.leaderboardList.innerHTML = '<p>Loading leaderboard...</p>';
+      const { data, error } = await sb.rpc('get_leaderboard');
+      if (error) {
+        els.leaderboardList.innerHTML = `<p class="text-amber-700 dark:text-amber-300">Run <code>supabase_setup.sql</code> in Supabase SQL Editor first to enable the leaderboard.</p>`;
+        return;
+      }
+      if (!data || !data.length) {
+        els.leaderboardList.innerHTML = '<p>No learners on the board yet — sign in and be #1!</p>';
+        return;
+      }
+      els.leaderboardList.innerHTML = data.map((row, idx) => {
+        const medal = idx === 0 ? '&#129351;' : idx === 1 ? '&#129352;' : idx === 2 ? '&#129353;' : `#${idx + 1}`;
+        const pct = allLessons.length ? Math.round(((row.completed_count || 0) / allLessons.length) * 100) : 0;
+        return `<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">` +
+          `<div class="flex items-center gap-2 min-w-0">` +
+          `<span class="font-extrabold text-sm w-7 text-center shrink-0">${medal}</span>` +
+          `<div class="min-w-0"><p class="font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(row.display_name || 'Learner')}</p><p class="text-[10px] text-slate-500 truncate">${row.read_count || 0} read &bull; ${row.streak_days || 0}d streak</p></div>` +
+          `</div>` +
+          `<span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 shrink-0">${row.completed_count || 0}/${allLessons.length} (${pct}%)</span>` +
+          `</div>`;
+      }).join('');
+    }
+
+    function renderProfileView() {
+      const isSigned = Boolean(currentUser);
+      els.authGuestCard.classList.toggle('hidden', isSigned);
+      els.authUserCard.classList.toggle('hidden', !isSigned);
+      if (isSigned) {
+        const name = (currentProfile && currentProfile.display_name) || currentUser.email?.split('@')[0] || 'Learner';
+        els.profileUserEmail.textContent = currentUser.email || '';
+        els.profileGreeting.textContent = `Welcome, ${name}!`;
+        els.profNameEdit.value = name;
+        els.profGoalEdit.value = (currentProfile && currentProfile.goal) || 'Become an AI Engineer';
+        els.profLeaderboardOptIn.checked = currentProfile ? currentProfile.show_on_leaderboard !== false : true;
+        if (currentProfile && currentProfile.avatar_url) {
+          els.profileAvatar.innerHTML = `<img src="${escapeHtml(currentProfile.avatar_url)}" alt="" class="w-full h-full object-cover" />`;
+        } else {
+          els.profileAvatar.textContent = name.slice(0, 1).toUpperCase();
+        }
+      }
+
+      const total = allLessons.length;
+      const doneCnt = allLessons.filter(l => completed.has(l._key)).length;
+      const readCnt = allLessons.filter(l => readLessons.has(l._key)).length;
+      let qRight = 0, qTotal = 0;
+      allLessons.forEach(l => {
+        const qs = quizScores[l._key];
+        if (qs && qs.answers) {
+          (l.quiz || []).forEach((q, qi) => {
+            if (qs.answers[qi] !== undefined) { qTotal++; if (qs.answers[qi] === q.correct_index) qRight++; }
+          });
+        }
+      });
+      const qPct = qTotal ? Math.round((qRight / qTotal) * 100) : 0;
+
+      els.profileStatsGrid.innerHTML = [
+        { k: 'Lessons Read', v: `${readCnt} / ${total}`, c: 'text-sky-600 dark:text-sky-400' },
+        { k: 'Completed', v: `${doneCnt} / ${total}`, c: 'text-emerald-600 dark:text-emerald-400' },
+        { k: 'Quiz Accuracy', v: qTotal ? `${qPct}% (${qRight}/${qTotal})` : 'No quizzes yet', c: 'text-indigo-600 dark:text-indigo-400' },
+        { k: 'Study Streak', v: `${streakData.days || 0} day${streakData.days === 1 ? '' : 's'}`, c: 'text-amber-600 dark:text-amber-400' },
+        { k: 'Setup Ready', v: `${SETUP_ITEMS.filter(i => setupDone.has(i.id)).length} / ${SETUP_ITEMS.length}`, c: 'text-violet-600 dark:text-violet-400' },
+      ].map(s =>
+        `<div class="p-3.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">` +
+        `<p class="text-[11px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400">${s.k}</p>` +
+        `<p class="text-lg font-extrabold mt-0.5 ${s.c}">${s.v}</p></div>`
+      ).join('');
+
+      els.profileModuleBars.innerHTML = modules.map((mod, mi) => {
+        const d = mod.lessons.filter(l => completed.has(l._key)).length;
+        const r = mod.lessons.filter(l => readLessons.has(l._key)).length;
+        const pct = mod.lessons.length ? Math.round((d / mod.lessons.length) * 100) : 0;
+        return `<div class="space-y-1">` +
+          `<div class="flex justify-between text-xs gap-2"><span class="font-semibold truncate">${mi + 1}. ${escapeHtml(mod.shortTitle)}${mod.optional ? ' (Optional)' : ''}</span><span class="text-slate-500 shrink-0">${r} read &bull; <strong>${d}/${mod.lessons.length}</strong> (${pct}%)</span></div>` +
+          `<div class="h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full" style="width:${pct}%"></div></div>` +
+          `</div>`;
+      }).join('');
+    }
+
+    function showProfileView() {
+      els.lessonView.classList.add('hidden');
+      els.roadmapView.classList.add('hidden');
+      els.setupView.classList.add('hidden');
+      els.liveView.classList.add('hidden');
+      els.profileView.classList.remove('hidden');
+      renderProfileView();
+      loadLeaderboard();
     }
 
     function normalizeSyllabus(data) {
@@ -1286,12 +1684,14 @@
 
       renderChecklist(lesson);
       renderQuiz(lesson);
+      recordActivityAndRead(lesson._key);
       openModules.add(lesson._modId);
       renderSidebar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function showSetupView() {
+      els.profileView.classList.add('hidden');
       els.liveView.classList.add('hidden');
       els.lessonView.classList.add('hidden');
       els.roadmapView.classList.add('hidden');
@@ -1382,6 +1782,7 @@
     }
 
     function showRoadmapView() {
+      els.profileView.classList.add('hidden');
       els.liveView.classList.add('hidden');
       els.setupView.classList.add('hidden');
       els.lessonView.classList.add('hidden');
@@ -1433,6 +1834,7 @@
     }
 
     function showLessonView() {
+      els.profileView.classList.add('hidden');
       els.liveView.classList.add('hidden');
       els.setupView.classList.add('hidden');
       els.roadmapView.classList.add('hidden');
@@ -1453,6 +1855,7 @@
     }
 
     function showLiveView() {
+      els.profileView.classList.add('hidden');
       els.lessonView.classList.add('hidden');
       els.roadmapView.classList.add('hidden');
       els.setupView.classList.add('hidden');
@@ -1910,6 +2313,98 @@
       if (sqlIdx >= 0) selectLessonIndex(sqlIdx);
     };
 
+    els.profileBtn.onclick = showProfileView;
+    els.profileBackBtn.onclick = showLessonView;
+    els.refreshLeaderboardBtn.onclick = loadLeaderboard;
+    els.authModeIn.onclick = () => {
+      authMode = 'signin';
+      els.authModeIn.className = 'px-2 py-0.5 rounded bg-indigo-600 text-white font-semibold';
+      els.authModeUp.className = 'px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold';
+      els.authNameInput.classList.add('hidden');
+      els.emailAuthSubmit.textContent = 'Sign In';
+    };
+    els.authModeUp.onclick = () => {
+      authMode = 'signup';
+      els.authModeUp.className = 'px-2 py-0.5 rounded bg-indigo-600 text-white font-semibold';
+      els.authModeIn.className = 'px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold';
+      els.authNameInput.classList.remove('hidden');
+      els.emailAuthSubmit.textContent = 'Create Account';
+    };
+    els.googleSignInBtn.onclick = async () => {
+      if (!sb) return showAuthMsg('Supabase could not load. Check internet connection.', true);
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin + window.location.pathname },
+      });
+      if (error) showAuthMsg('Google sign-in not enabled yet in Supabase (Authentication -> Providers -> Google). You can use Email/Password right now!', true);
+    };
+    els.emailAuthForm.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!sb) return showAuthMsg('Supabase could not load.', true);
+      const email = els.authEmailInput.value.trim();
+      const password = els.authPassInput.value;
+      const name = els.authNameInput.value.trim() || email.split('@')[0];
+      if (authMode === 'signup') {
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: name } } });
+        if (error) return showAuthMsg(error.message, true);
+        if (data.session) showAuthMsg('Account created & signed in!');
+        else showAuthMsg('Check your email to confirm your account, then sign in!');
+      } else {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) return showAuthMsg(error.message, true);
+        showAuthMsg('Signed in! Syncing your progress...');
+      }
+    };
+    els.saveProfileBtn.onclick = async () => {
+      if (!sb || !currentUser) return;
+      const display_name = els.profNameEdit.value.trim() || 'Learner';
+      const goal = els.profGoalEdit.value.trim() || 'Become an AI Engineer';
+      const show_on_leaderboard = els.profLeaderboardOptIn.checked;
+      const { error } = await sb.from('profiles').upsert({
+        id: currentUser.id, display_name, goal, show_on_leaderboard,
+        avatar_url: currentProfile?.avatar_url || null,
+        updated_at: new Date().toISOString(),
+      });
+      if (!error) {
+        currentProfile = { ...(currentProfile || {}), display_name, goal, show_on_leaderboard };
+        updateProfileHeaderBtn();
+        renderProfileView();
+        loadLeaderboard();
+        flashBtn(els.saveProfileBtn, 'Saved!', 'Save Profile');
+      } else {
+        alert('Could not save profile: ' + error.message);
+      }
+    };
+    els.syncNowBtn.onclick = () => pushProgressToCloud(false);
+    els.signOutBtn.onclick = async () => {
+      if (!sb) return;
+      await sb.auth.signOut();
+      await hydrateUserFromCloud(null);
+      renderProfileView();
+    };
+    els.exportProgressBtn.onclick = () => {
+      const blob = new Blob([JSON.stringify({ app: 'python-ai-lab', exportedAt: new Date().toISOString(), ...getLocalBundle() }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'python-ai-lab-progress.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+    els.importProgressInput.onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        applyMergedBundle(parsed);
+        saveProgress();
+        renderSidebar();
+        renderProfileView();
+        alert('Progress imported and merged cleanly!');
+      } catch (err) {
+        alert('Invalid backup file: ' + err.message);
+      }
+      e.target.value = '';
+    };
     els.liveRadarBtn.onclick = () => {
       if (!liveEnabled) {
         els.liveModal.classList.remove('hidden');
@@ -1975,8 +2470,10 @@
     els.resetProgressBtn.onclick = () => {
       if (!confirm('Reset all completed lessons, quiz scores, bookmarks, checklists, and personal notes?')) return;
       completed.clear(); quizChecked.clear(); bookmarks.clear();
+      completed.clear(); quizChecked.clear(); bookmarks.clear(); readLessons.clear();
       notesMap = {}; quizScores = {}; checklistState = {}; setupDone = new Set(['sqlite']);
-      [PROGRESS_KEY, QUIZ_KEY, NOTES_KEY, QUIZ_SCORES_KEY, BOOKMARKS_KEY, CHECKLIST_KEY, SETUP_KEY].forEach(k => localStorage.removeItem(k));
+      streakData = { days: 0, last: null };
+      [PROGRESS_KEY, QUIZ_KEY, NOTES_KEY, QUIZ_SCORES_KEY, BOOKMARKS_KEY, CHECKLIST_KEY, SETUP_KEY, READ_KEY, STREAK_KEY].forEach(k => localStorage.removeItem(k));
       saveProgress();
       if (currentIndex >= 0) selectLessonIndex(currentIndex);
     };
@@ -1985,6 +2482,7 @@
       notesMap[allLessons[currentIndex]._key] = els.lessonNotes.value;
       localStorage.setItem(NOTES_KEY, JSON.stringify(notesMap));
       els.noteStatus.textContent = 'Saved just now';
+      scheduleCloudPush();
     };
 
     els.copyPipBtn.onclick = () => safeCopy(els.pipCmdText.textContent, els.copyPipBtn, 'Copy Command');
@@ -2027,8 +2525,14 @@
     });
 
     updateLiveUI();
+    updateProfileHeaderBtn();
     loadSyllabus();
     initPyodide();
+    if (sb) {
+      sb.auth.onAuthStateChange((_event, session) => {
+        hydrateUserFromCloud(session?.user || null);
+      });
+    }
     // If user explicitly left Live Updates ON, fetch ONCE on page refresh only (no polling!)
     if (liveEnabled) {
       fetchLiveRadarData();
