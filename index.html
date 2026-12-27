@@ -180,13 +180,13 @@
     <main class="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 max-w-[1440px] mx-auto w-full">
       <div id="errorBanner" class="hidden mb-4 p-4 rounded-xl bg-red-100 text-red-900 dark:bg-red-950/60 dark:text-red-200 border border-red-300 dark:border-red-800 text-sm"></div>
 
-      <!-- PROFILE, CLOUD SYNC & FRIENDS LEADERBOARD VIEW -->
+      <!-- PRIVATE PROFILE & CLOUD SYNC VIEW -->
       <section id="profileView" class="hidden space-y-5">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Personal Learning Tracker &amp; Cloud Sync</p>
-            <h2 class="text-2xl sm:text-3xl font-extrabold mt-0.5">Learner Profile &amp; Friends Board</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Track lessons read, completed, quizzes, streaks &amp; sync seamlessly across phone and laptop.</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-0.5">My Learning Profile</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">100% private — track lessons read, completed, quizzes &amp; streaks across phone and laptop.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <span id="syncStatusPill" class="text-xs font-semibold px-2.5 py-1.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Local only</span>
@@ -199,12 +199,14 @@
           <div class="space-y-3">
             <h3 class="font-extrabold text-base">Sign in to sync across Phone &amp; Laptop</h3>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Your progress already saves locally in this browser. Sign in to back up your profile in the cloud, join the optional Friends Leaderboard, and pick up from any device!
+              Your progress already saves privately in this browser. Create a free account using Email &amp; Password to sync your lessons read, completed items, quizzes &amp; notes across every device.
             </p>
-            <button id="googleSignInBtn" class="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm">
+            <button id="googleSignInBtn" class="hidden w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm">
               <span class="text-base">&#127760;</span> Continue with Google
             </button>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Emails and personal notes stay 100% private (enforced by PostgreSQL Row-Level Security).</p>
+            <p id="googleStatusNote" class="text-[11px] text-slate-500 dark:text-slate-400">
+              Your learning progress, email &amp; notes are <strong>100% private</strong> — nobody else can see them (enforced by PostgreSQL Row-Level Security).
+            </p>
             <div id="authMsg" class="hidden text-xs p-2.5 rounded-lg"></div>
           </div>
 
@@ -249,10 +251,7 @@
             </label>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <label class="flex items-center gap-2 text-xs font-medium cursor-pointer select-none">
-              <input id="profLeaderboardOptIn" type="checkbox" class="accent-violet-600 w-4 h-4" />
-              <span>Show my name &amp; progress count on the Friends Leaderboard (email stays private)</span>
-            </label>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Only you can view your profile and progress.</span>
             <button id="saveProfileBtn" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white">Save Profile</button>
           </div>
         </div>
@@ -261,31 +260,18 @@
         <div id="profileStatsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
 
         <!-- Module Progress Breakdown + Export/Import Backup -->
-        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
-          <div class="xl:col-span-2 p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold">Your Module-by-Module Progress</h3>
-              <div class="flex gap-1.5">
-                <button id="exportProgressBtn" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Export JSON</button>
-                <label class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
-                  Import JSON
-                  <input id="importProgressInput" type="file" accept=".json,application/json" class="hidden" />
-                </label>
-              </div>
-            </div>
-            <div id="profileModuleBars" class="space-y-2.5"></div>
-          </div>
-
-          <!-- Friends Leaderboard -->
-          <div class="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold">Friends Leaderboard</h3>
-              <button id="refreshLeaderboardBtn" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800">Refresh</button>
-            </div>
-            <div id="leaderboardList" class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
-              <p>Click Refresh to load friends' progress.</p>
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold">Your Module-by-Module Progress</h3>
+            <div class="flex gap-1.5">
+              <button id="exportProgressBtn" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Export JSON</button>
+              <label class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                Import JSON
+                <input id="importProgressInput" type="file" accept=".json,application/json" class="hidden" />
+              </label>
             </div>
           </div>
+          <div id="profileModuleBars" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3"></div>
         </div>
       </section>
 
@@ -900,14 +886,12 @@
       signOutBtn: el('signOutBtn'),
       profNameEdit: el('profNameEdit'),
       profGoalEdit: el('profGoalEdit'),
-      profLeaderboardOptIn: el('profLeaderboardOptIn'),
       saveProfileBtn: el('saveProfileBtn'),
       profileStatsGrid: el('profileStatsGrid'),
       profileModuleBars: el('profileModuleBars'),
       exportProgressBtn: el('exportProgressBtn'),
       importProgressInput: el('importProgressInput'),
-      refreshLeaderboardBtn: el('refreshLeaderboardBtn'),
-      leaderboardList: el('leaderboardList'),
+      googleStatusNote: el('googleStatusNote'),
       liveRadarBtn: el('liveRadarBtn'),
       liveRadarDot: el('liveRadarDot'),
       liveRadarBtnLabel: el('liveRadarBtnLabel'),
@@ -1246,10 +1230,9 @@
           display_name: defaultName,
           avatar_url: defaultAvatar,
           goal: 'Become an AI Engineer',
-          show_on_leaderboard: true,
           updated_at: new Date().toISOString(),
         }).select().single();
-        prof = inserted || { display_name: defaultName, avatar_url: defaultAvatar, goal: 'Become an AI Engineer', show_on_leaderboard: true };
+        prof = inserted || { display_name: defaultName, avatar_url: defaultAvatar, goal: 'Become an AI Engineer' };
       }
       currentProfile = prof;
 
@@ -1264,32 +1247,25 @@
       if (!els.profileView.classList.contains('hidden')) renderProfileView();
     }
 
-    async function loadLeaderboard() {
-      if (!sb) {
-        els.leaderboardList.innerHTML = '<p>Supabase SDK offline.</p>';
-        return;
+    let googleProviderChecked = false;
+    let googleProviderEnabled = false;
+
+    async function checkGoogleProvider() {
+      if (googleProviderChecked) return googleProviderEnabled;
+      googleProviderChecked = true;
+      try {
+        const r = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
+        });
+        if (!r.ok) return false;
+        const data = await r.json();
+        googleProviderEnabled = Boolean(data && data.external && data.external.google);
+        els.googleSignInBtn.classList.toggle('hidden', !googleProviderEnabled);
+        return googleProviderEnabled;
+      } catch {
+        els.googleSignInBtn.classList.add('hidden');
+        return false;
       }
-      els.leaderboardList.innerHTML = '<p>Loading leaderboard...</p>';
-      const { data, error } = await sb.rpc('get_leaderboard');
-      if (error) {
-        els.leaderboardList.innerHTML = `<p class="text-amber-700 dark:text-amber-300">Run <code>supabase_setup.sql</code> in Supabase SQL Editor first to enable the leaderboard.</p>`;
-        return;
-      }
-      if (!data || !data.length) {
-        els.leaderboardList.innerHTML = '<p>No learners on the board yet — sign in and be #1!</p>';
-        return;
-      }
-      els.leaderboardList.innerHTML = data.map((row, idx) => {
-        const medal = idx === 0 ? '&#129351;' : idx === 1 ? '&#129352;' : idx === 2 ? '&#129353;' : `#${idx + 1}`;
-        const pct = allLessons.length ? Math.round(((row.completed_count || 0) / allLessons.length) * 100) : 0;
-        return `<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">` +
-          `<div class="flex items-center gap-2 min-w-0">` +
-          `<span class="font-extrabold text-sm w-7 text-center shrink-0">${medal}</span>` +
-          `<div class="min-w-0"><p class="font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(row.display_name || 'Learner')}</p><p class="text-[10px] text-slate-500 truncate">${row.read_count || 0} read &bull; ${row.streak_days || 0}d streak</p></div>` +
-          `</div>` +
-          `<span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 shrink-0">${row.completed_count || 0}/${allLessons.length} (${pct}%)</span>` +
-          `</div>`;
-      }).join('');
     }
 
     function renderProfileView() {
@@ -1302,7 +1278,6 @@
         els.profileGreeting.textContent = `Welcome, ${name}!`;
         els.profNameEdit.value = name;
         els.profGoalEdit.value = (currentProfile && currentProfile.goal) || 'Become an AI Engineer';
-        els.profLeaderboardOptIn.checked = currentProfile ? currentProfile.show_on_leaderboard !== false : true;
         if (currentProfile && currentProfile.avatar_url) {
           els.profileAvatar.innerHTML = `<img src="${escapeHtml(currentProfile.avatar_url)}" alt="" class="w-full h-full object-cover" />`;
         } else {
@@ -1354,7 +1329,7 @@
       els.liveView.classList.add('hidden');
       els.profileView.classList.remove('hidden');
       renderProfileView();
-      loadLeaderboard();
+      checkGoogleProvider();
     }
 
     function normalizeSyllabus(data) {
@@ -2315,7 +2290,6 @@
 
     els.profileBtn.onclick = showProfileView;
     els.profileBackBtn.onclick = showLessonView;
-    els.refreshLeaderboardBtn.onclick = loadLeaderboard;
     els.authModeIn.onclick = () => {
       authMode = 'signin';
       els.authModeIn.className = 'px-2 py-0.5 rounded bg-indigo-600 text-white font-semibold';
@@ -2332,11 +2306,15 @@
     };
     els.googleSignInBtn.onclick = async () => {
       if (!sb) return showAuthMsg('Supabase could not load. Check internet connection.', true);
+      const enabled = await checkGoogleProvider();
+      if (!enabled) {
+        return showAuthMsg('Google Sign-In is not enabled yet. Please use Email & Password to create your private profile!', true);
+      }
       const { error } = await sb.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo: window.location.origin + window.location.pathname },
       });
-      if (error) showAuthMsg('Google sign-in not enabled yet in Supabase (Authentication -> Providers -> Google). You can use Email/Password right now!', true);
+      if (error) showAuthMsg(error.message, true);
     };
     els.emailAuthForm.onsubmit = async (e) => {
       e.preventDefault();
@@ -2359,17 +2337,15 @@
       if (!sb || !currentUser) return;
       const display_name = els.profNameEdit.value.trim() || 'Learner';
       const goal = els.profGoalEdit.value.trim() || 'Become an AI Engineer';
-      const show_on_leaderboard = els.profLeaderboardOptIn.checked;
       const { error } = await sb.from('profiles').upsert({
-        id: currentUser.id, display_name, goal, show_on_leaderboard,
+        id: currentUser.id, display_name, goal,
         avatar_url: currentProfile?.avatar_url || null,
         updated_at: new Date().toISOString(),
       });
       if (!error) {
-        currentProfile = { ...(currentProfile || {}), display_name, goal, show_on_leaderboard };
+        currentProfile = { ...(currentProfile || {}), display_name, goal };
         updateProfileHeaderBtn();
         renderProfileView();
-        loadLeaderboard();
         flashBtn(els.saveProfileBtn, 'Saved!', 'Save Profile');
       } else {
         alert('Could not save profile: ' + error.message);
