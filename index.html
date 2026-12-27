@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python to AI Engineer - Interactive Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            surface: {
+              dark: '#0b1120',
+              panel: '#111827',
+              card: '#131d31',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; }
+    pre, code, textarea.font-mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+    /* Subtle custom scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
+    .drawer-enter { transition: transform 0.22s ease-out; }
+    @media (max-width: 1023px) {
+      #sidebar.mobile-open {
+        position: fixed;
+        top: 3.75rem;
+        left: 0;
+        bottom: 0;
+        z-index: 40;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f6f8fc] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="min-h-[56px] sm:h-[60px] border-b border-slate-200/80 dark:border-slate-800/90 bg-white/90 dark:bg-[#0f172a]/90 backdrop-blur-md px-2.5 sm:px-4 py-2 sm:py-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sticky top-0 z-30 shrink-0">
+    <div class="flex items-center gap-2 min-w-0 flex-1 sm:flex-initial">
+      <button id="toggleSidebarBtn" aria-label="Toggle sidebar" title="Toggle sidebar"
+        class="p-1.5 sm:p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm leading-none shrink-0">
+        &#9776;
+      </button>
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-500 flex items-center justify-center text-white font-extrabold text-[11px] sm:text-xs shrink-0 shadow-sm">
+          AI
+        </div>
+        <div class="min-w-0">
+          <h1 id="siteTitle" class="font-bold text-xs sm:text-[15px] leading-tight truncate">Python to AI Engineer Lab</h1>
+          <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">Tenglish-first interactive roadmap &bull; Zero to Production</p>
+        </div>
+      </div>
+      <span id="runtimeStatus" class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 whitespace-nowrap shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+        Loading Python...
+      </span>
+    </div>
+
+    <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-between sm:justify-end">
+      <!-- AI Engineer Readiness Meter -->
+      <div class="hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div class="text-[11px] leading-none">
+          <span class="font-semibold text-slate-500 dark:text-slate-400 block">Readiness</span>
+          <span id="progressBadge" class="font-bold text-slate-800 dark:text-slate-100">0 / 0 (0%)</span>
+        </div>
+        <div class="w-24 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="overallBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <button id="liveRadarBtn" class="px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5 whitespace-nowrap">
+        <span id="liveRadarDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <span id="liveRadarBtnLabel">Live: OFF</span>
+      </button>
+      <button id="setupBtn" class="px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800 transition whitespace-nowrap">
+        Setup
+      </button>
+      <button id="roadmapBtn" class="px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">
+        Roadmap
+      </button>
+      <button id="cheatSheetBtn" class="px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800 transition whitespace-nowrap">
+        Cheat Sheet
+      </button>
+      <button id="themeToggle" aria-label="Toggle theme" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        Light
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile backdrop -->
+  <div id="sidebarBackdrop" class="hidden fixed inset-0 top-[60px] bg-black/50 z-30 lg:hidden"></div>
+
+  <!-- MAIN SHELL -->
+  <div class="flex flex-1 min-h-0">
+
+    <!-- COLLAPSIBLE SIDEBAR -->
+    <aside id="sidebar" class="w-[300px] lg:w-[310px] border-r border-slate-200/80 dark:border-slate-800/90 bg-white dark:bg-[#0f172a] flex flex-col shrink-0 h-[calc(100vh-60px)] sticky top-[60px] hidden lg:flex">
+      <div class="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
+        <div class="relative">
+          <input id="searchInput" type="text" placeholder="Search lessons, RAG, loops, FastAPI..."
+            class="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <span class="absolute left-2.5 top-2 text-slate-400 text-xs pointer-events-none">&#128269;</span>
+        </div>
+
+        <!-- Filters -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <select id="statusFilter" aria-label="Filter by status" class="px-1.5 py-1.5 text-[11px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none">
+            <option value="all">All Status</option>
+            <option value="todo">Not Done</option>
+            <option value="done">Completed</option>
+            <option value="bookmarked">Saved</option>
+          </select>
+          <select id="difficultyFilter" aria-label="Filter by difficulty" class="px-1.5 py-1.5 text-[11px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none">
+            <option value="all">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+          <select id="runtimeFilter" aria-label="Filter by runtime" class="px-1.5 py-1.5 text-[11px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none">
+            <option value="all">All Runs</option>
+            <option value="pyodide">Browser</option>
+            <option value="local">Local pip</option>
+          </select>
+        </div>
+
+        <select id="trackFilter" aria-label="Filter by track" class="w-full px-2 py-1.5 text-[11px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none">
+          <option value="all">All Tracks (Core + Optional Deep Dive)</option>
+          <option value="core">Core AI Engineer Path Only</option>
+          <option value="optional">Optional Python Deep Dive Only</option>
+        </select>
+
+        <!-- Compact mobile readiness -->
+        <div class="lg:hidden flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <span id="mobileProgressText">0 / 0 done (0%)</span>
+          <span id="mobileRuntimeText">Python loading...</span>
+        </div>
+      </div>
+
+      <nav id="lessonNav" class="flex-1 overflow-y-auto p-2.5 space-y-2.5 text-sm">
+        <p class="text-xs text-slate-500 p-2">Loading syllabus.json...</p>
+      </nav>
+
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 px-1">
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Browser</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Local pip</span>
+          <span class="flex items-center gap-1"><span class="text-amber-400">&#9733;</span>Saved</span>
+        </div>
+        <button id="resetProgressBtn" class="w-full px-2.5 py-1.5 text-xs font-medium rounded-lg border border-red-200 dark:border-red-900/70 text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/40 transition">
+          Reset Progress &amp; Notes
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 max-w-[1440px] mx-auto w-full">
+      <div id="errorBanner" class="hidden mb-4 p-4 rounded-xl bg-red-100 text-red-900 dark:bg-red-950/60 dark:text-red-200 border border-red-300 dark:border-red-800 text-sm"></div>
+
+      <!-- LIVE TECH & AI RADAR VIEW -->
+      <section id="liveView" class="hidden space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Live Internet Radar &bull; No API Keys Required</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-0.5">Latest Tech Versions &amp; AI Models</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Last 4 official releases for Python &amp; SQL engines, PyPI AI libraries, and newest Gemini, OpenAI/ChatGPT, Claude, Image &amp; Video models.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="liveStatusPill" class="text-xs font-semibold px-2.5 py-1.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">OFF</span>
+            <button id="liveToggleInsideBtn" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-red-600 hover:bg-red-700 text-white">
+              Turn OFF Live Updates
+            </button>
+            <button id="liveBackBtn" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white">
+              &larr; Back to Lesson
+            </button>
+          </div>
+        </div>
+
+        <div id="liveMetaBar" class="px-4 py-2.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+          <span id="liveLastUpdated">Live updates are OFF. No external requests are made.</span>
+          <span>Refreshes only once per page refresh (no background polling).</span>
+        </div>
+
+        <div id="liveErrorBox" class="hidden p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200"></div>
+
+        <!-- Core Runtimes & SQL Databases -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">1. Runtimes &amp; SQL Databases (Latest 4 Versions + Dates)</h3>
+          <div id="liveRuntimesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Latest AI Models: Gemini, OpenAI/ChatGPT, Claude, Image, Video -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">2. Microsoft, AWS, GCP &amp; Azure (Latest 4 Versions + Dates)</h3>
+          <div id="liveCloudGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">3. Latest AI Models (Text, Image &amp; Video)</h3>
+          <div id="liveModelsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Key Python AI Libraries (PyPI) -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">4. Core Python AI / Data Libraries (Live from PyPI)</h3>
+          <div id="livePypiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Official Release Pages -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Official Release Notes &amp; Model Pages</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">Python Releases &#8599;</a>
+            <a href="https://www.postgresql.org/docs/release/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">PostgreSQL Releases &#8599;</a>
+            <a href="https://www.sqlite.org/changes.html" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">SQLite Changelog &#8599;</a>
+            <a href="https://dev.mysql.com/doc/relnotes/mysql/8.4/en/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">MySQL Notes &#8599;</a>
+            <a href="https://ai.google.dev/gemini-api/docs/models" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Google Gemini Models &#8599;</a>
+            <a href="https://platform.openai.com/docs/models" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">OpenAI / ChatGPT Models &#8599;</a>
+            <a href="https://docs.anthropic.com/en/docs/about-claude/models/overview" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Anthropic Claude Models &#8599;</a>
+            <a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Hugging Face Models &#8599;</a>
+            <a href="https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200 dark:border-sky-800">MS SQL Server &#8599;</a>
+            <a href="https://dotnet.microsoft.com/en-us/download/dotnet" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200 dark:border-sky-800">Microsoft .NET &#8599;</a>
+            <a href="https://aws.amazon.com/new/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800">AWS What's New &#8599;</a>
+            <a href="https://cloud.google.com/release-notes" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200 dark:border-sky-800">GCP Release Notes &#8599;</a>
+            <a href="https://azure.microsoft.com/en-us/updates/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200 dark:border-sky-800">Azure Updates &#8599;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETUP TRACKER VIEW -->
+      <section id="setupView" class="hidden space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Start Here &bull; Environment Checklist</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-0.5">Complete Setup &amp; Check Tracker</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Python, VS Code, Git, SQL, ML, LLMs, FastAPI &amp; Docker setup - exact verify commands + topics unlocked.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="copyAuditBtn" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white">
+              Copy All-in-One Check Command
+            </button>
+            <button id="setupBackBtn" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white">
+              &larr; Back to Lesson
+            </button>
+          </div>
+        </div>
+
+        <div id="setupSummaryBar" class="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-indigo-50 dark:from-emerald-950/40 dark:to-indigo-950/40 border border-emerald-200 dark:border-emerald-800/70 flex flex-wrap items-center justify-between gap-4"></div>
+        <div id="setupGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ROADMAP VIEW -->
+      <section id="roadmapView" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Full-Stack AI Engineer Path</p>
+            <h2 id="roadmapHeading" class="text-2xl sm:text-3xl font-extrabold mt-0.5">Study Roadmap</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Zero Python (with optional Deep Dive), complete SQL, Math, ML, DL, LLMs, RAG, Agents, Production &amp; Capstones.</p>
+          </div>
+          <button id="backToLessonBtn" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white">
+            &larr; Back to Current Lesson
+          </button>
+        </div>
+
+        <div id="roadmapStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="roadmapGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- LESSON VIEW -->
+      <div id="lessonView" class="space-y-4">
+
+        <!-- LESSON HEADER -->
+        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="lessonModule" class="text-[11px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-extrabold"></span>
+                <span id="difficultyBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"></span>
+                <span id="timeBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800/80 dark:text-slate-400"></span>
+                <span id="runtimeBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
+                <span id="optionalBadge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700">Optional &bull; Deep Dive</span>
+              </div>
+              <h2 id="lessonTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight">Select a lesson</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="bookmarkBtn" title="Bookmark lesson" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                &#9734; Save
+              </button>
+              <button id="prevLessonBtn" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40">&larr; Prev</button>
+              <button id="nextLessonBtn" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40">Next &rarr;</button>
+              <label class="flex items-center gap-1.5 text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-3 py-1.5 rounded-lg cursor-pointer select-none">
+                <input id="completeCheckbox" type="checkbox" class="accent-emerald-600 w-3.5 h-3.5" />
+                <span>Mark Complete</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Optional Deep Dive skip banner -->
+          <div id="optionalSkipBanner" class="hidden mt-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-800/70 text-xs">
+            <span class="text-sky-900 dark:text-sky-200 font-medium">
+              <strong>Optional Track:</strong> Dive deep into senior Python here anytime - or skip straight ahead to SQL &amp; AI Engineering!
+            </span>
+            <button id="skipToSqlBtn" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold shrink-0">
+              Skip to SQL Module &rarr;
+            </button>
+          </div>
+
+          <!-- Local pip install bar -->
+          <div id="pipBar" class="hidden mt-3 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-bold text-amber-800 dark:text-amber-300 shrink-0">Local Terminal Install:</span>
+              <code id="pipCmdText" class="font-mono text-amber-950 dark:text-amber-100 bg-amber-100 dark:bg-amber-900/50 px-2 py-0.5 rounded truncate"></code>
+            </div>
+            <button id="copyPipBtn" class="px-2.5 py-1 text-[11px] font-semibold rounded-md bg-amber-600 hover:bg-amber-700 text-white shrink-0">
+              Copy Command
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. TENGLISH SIMPLE EXPLANATION CARD (ALWAYS AT THE TOP!) -->
+        <section id="tenglishCard" class="rounded-2xl bg-gradient-to-br from-indigo-50/90 via-white to-emerald-50/70 dark:from-[#131d36] dark:via-[#111827] dark:to-[#0f2422] border-2 border-indigo-200/80 dark:border-indigo-800/60 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-indigo-600 text-white">Simple Explanation (Tenglish)</span>
+              <span class="text-xs font-medium text-slate-600 dark:text-slate-300">Beginner-friendly &bull; Read this first in 10 seconds!</span>
+            </div>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">Telugu in English letters</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/35 border border-emerald-200/90 dark:border-emerald-800/60">
+              <p class="text-xs font-extrabold text-emerald-800 dark:text-emerald-300 mb-1">1. Ee concept ante enti? <span class="font-medium opacity-80">(What it is)</span></p>
+              <p id="tengWhat" class="text-sm leading-relaxed text-slate-800 dark:text-slate-100"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/35 border border-indigo-200/90 dark:border-indigo-800/60">
+              <p class="text-xs font-extrabold text-indigo-800 dark:text-indigo-300 mb-1">2. Python lo idi ela help avutundi? <span class="font-medium opacity-80">(How it helps)</span></p>
+              <p id="tengHow" class="text-sm leading-relaxed text-slate-800 dark:text-slate-100"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200/90 dark:border-amber-800/60">
+              <p class="text-xs font-extrabold text-amber-800 dark:text-amber-300 mb-1">3. Idi enduku important? <span class="font-medium opacity-80">(Why it matters)</span></p>
+              <p id="tengWhy" class="text-sm leading-relaxed text-slate-800 dark:text-slate-100"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-violet-50/90 dark:bg-violet-950/35 border border-violet-200/90 dark:border-violet-800/60">
+              <p class="text-xs font-extrabold text-violet-800 dark:text-violet-300 mb-1">4. Deenitho em build cheyachu? <span class="font-medium opacity-80">(What you can build)</span></p>
+              <p id="tengBuild" class="text-sm leading-relaxed text-slate-800 dark:text-slate-100"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2-COLUMN WORKSPACE -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+          <!-- LEFT COLUMN: Concept, Example, Checklist, Quiz, Notes -->
+          <div class="xl:col-span-5 space-y-4">
+
+            <!-- English Technical Summary -->
+            <section class="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-sm">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Technical Summary (English)</h3>
+              <div id="lessonExplanation" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line"></div>
+              <div id="referenceLinks" class="flex flex-wrap gap-1.5 pt-1"></div>
+            </section>
+
+            <!-- Reference Example -->
+            <section class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm">
+              <div class="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Reference Example</h3>
+                <div class="flex items-center gap-1.5">
+                  <button id="copyExampleBtn" class="px-2.5 py-1 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Copy</button>
+                  <button id="loadExampleBtn" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-indigo-600 hover:bg-indigo-700 text-white">Load to Editor</button>
+                </div>
+              </div>
+              <pre class="p-4 text-xs sm:text-[13px] leading-relaxed overflow-x-auto bg-[#0b1120] text-emerald-300 font-mono"><code id="codeExample"></code></pre>
+            </section>
+
+            <!-- Capstone / Architecture Checklist (shown when present) -->
+            <section id="checklistSection" class="hidden p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 space-y-2.5 shadow-sm">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">Architecture &amp; Launch Checklist</h3>
+              <div id="checklistItems" class="space-y-2"></div>
+            </section>
+
+            <!-- Interactive Quiz -->
+            <section class="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Quick Check Quiz</h3>
+                <div class="flex items-center gap-2">
+                  <span id="quizScoreBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Not attempted</span>
+                  <label class="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400 cursor-pointer select-none">
+                    <input id="quizCheckCheckbox" type="checkbox" class="accent-emerald-600 w-3 h-3" />
+                    <span>Understood</span>
+                  </label>
+                </div>
+              </div>
+              <div id="quizContainer" class="space-y-4"></div>
+            </section>
+
+            <!-- Personal Notes -->
+            <section class="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 space-y-2 shadow-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Personal Notes</h3>
+                <span id="noteStatus" class="text-[11px] text-slate-400">Saved locally</span>
+              </div>
+              <textarea id="lessonNotes" rows="3" placeholder="Jot down your Tenglish notes, edge cases, or interview reminders..."
+                class="w-full p-2.5 text-xs sm:text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN: Playground, Tracer, Challenge & Hints -->
+          <div class="xl:col-span-7 space-y-4">
+            <section class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 space-y-3 shadow-sm">
+
+              <!-- Challenge Banner -->
+              <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Practice Challenge</p>
+                <p id="practiceChallenge" class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line"></p>
+              </div>
+
+              <!-- Playground Toolbar -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button id="runCodeBtn" disabled class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white shadow-sm">
+                    &#9654; Run (Ctrl+Enter)
+                  </button>
+                  <button id="traceCodeBtn" disabled class="px-3 py-1.5 text-xs font-bold rounded-lg bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white">
+                    &#128269; Trace Steps
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button id="copyEditorBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Copy Code</button>
+                  <button id="loadSolutionTopBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40">Load Solution</button>
+                  <button id="resetCodeBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Reset</button>
+                </div>
+              </div>
+
+              <!-- Local-only soft notice inside playground -->
+              <div id="localPlaygroundNotice" class="hidden px-3 py-2 rounded-lg text-xs bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200">
+                Note: This lesson uses a local package/tool. Clicking Run will show a safe simulation/fallback when the package is not in browser Pyodide. Use the install command above on your computer!
+              </div>
+
+              <!-- Code Editor -->
+              <textarea id="codeEditor" rows="14" spellcheck="false" aria-label="Python code editor"
+                class="w-full p-3.5 rounded-xl font-mono text-xs sm:text-[13px] leading-relaxed bg-[#0b1120] text-slate-100 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"></textarea>
+
+              <!-- Output Console -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Output Console</span>
+                    <span id="execTimer" class="hidden text-[11px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300"></span>
+                  </div>
+                  <button id="clearOutputBtn" class="text-[11px] font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline">Clear Output</button>
+                </div>
+                <pre id="outputConsole" class="p-3.5 rounded-xl bg-[#070b14] text-slate-200 font-mono text-xs sm:text-[13px] min-h-[110px] max-h-[280px] overflow-y-auto whitespace-pre-wrap border border-slate-800">Ready. Press Ctrl+Enter or click Run.</pre>
+              </div>
+
+              <!-- Friendly Tenglish + English Error Translator -->
+              <div id="errorTranslator" class="hidden p-3.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-xs sm:text-sm text-amber-950 dark:text-amber-100 space-y-1.5">
+                <p class="font-extrabold text-amber-800 dark:text-amber-300">Friendly Error Translator (Tenglish + English)</p>
+                <p id="errorTranslatorTenglish" class="font-medium"></p>
+                <p id="errorTranslatorEnglish" class="text-xs opacity-90"></p>
+              </div>
+
+              <!-- Interactive Step-by-Step Variable Tracer -->
+              <div id="tracePanel" class="hidden rounded-xl border border-sky-300 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/25 p-3.5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-sky-900 dark:text-sky-300">Interactive Variable Tracer (sys.settrace)</p>
+                    <span id="traceStepLabel" class="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-200 dark:bg-sky-900/70 text-sky-900 dark:text-sky-200">0 / 0</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button id="traceFirstBtn" title="First step" class="px-2 py-1 text-xs rounded border border-sky-300 dark:border-sky-700 hover:bg-sky-100 dark:hover:bg-sky-900/50">|&laquo;</button>
+                    <button id="tracePrevBtn" title="Previous step" class="px-2.5 py-1 text-xs font-semibold rounded border border-sky-300 dark:border-sky-700 hover:bg-sky-100 dark:hover:bg-sky-900/50">&larr; Back</button>
+                    <button id="traceNextBtn" title="Next step" class="px-2.5 py-1 text-xs font-semibold rounded bg-sky-600 hover:bg-sky-700 text-white">Forward &rarr;</button>
+                    <button id="traceLastBtn" title="Last step" class="px-2 py-1 text-xs rounded border border-sky-300 dark:border-sky-700 hover:bg-sky-100 dark:hover:bg-sky-900/50">&raquo;|</button>
+                  </div>
+                </div>
+
+                <input id="traceSlider" type="range" min="0" max="0" value="0" class="w-full accent-sky-600" />
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="rounded-lg bg-[#070b14] p-3 border border-slate-800">
+                    <p class="text-[11px] font-semibold text-sky-400 mb-1">Current Executed Line</p>
+                    <pre id="traceCurrentLine" class="font-mono text-xs text-slate-100 whitespace-pre-wrap"></pre>
+                  </div>
+                  <div class="rounded-lg bg-[#070b14] p-3 border border-slate-800 max-h-[160px] overflow-y-auto">
+                    <p class="text-[11px] font-semibold text-emerald-400 mb-1">Variables in Memory</p>
+                    <table class="w-full text-xs font-mono">
+                      <tbody id="traceVarsTable" class="divide-y divide-slate-800"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <details class="text-xs">
+                  <summary class="cursor-pointer font-semibold text-sky-800 dark:text-sky-300">Show full step log</summary>
+                  <pre id="traceOutput" class="mt-1.5 p-2.5 rounded bg-[#070b14] text-sky-200 font-mono text-[11px] max-h-[160px] overflow-y-auto whitespace-pre-wrap"></pre>
+                </details>
+              </div>
+
+              <!-- 3-Step Hints -->
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">Need Help? (3-Step Hints)</span>
+                  <button id="stepTipBtn" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-indigo-300 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40">1. Plain Tip</button>
+                  <button id="stepStarterBtn" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-sky-300 dark:border-sky-700 text-sky-700 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/40">2. Starter Skeleton</button>
+                  <button id="stepSolutionBtn" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40">3. Full Solution</button>
+                </div>
+
+                <div id="tipPanel" class="hidden text-xs sm:text-sm p-3 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-950 dark:text-indigo-100 border border-indigo-200/70 dark:border-indigo-800/70"></div>
+
+                <div id="starterPanel" class="hidden space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-sky-800 dark:text-sky-300">Starter Skeleton (# TODO)</span>
+                    <button id="loadStarterBtn" class="text-xs font-semibold underline text-sky-700 dark:text-sky-300">Load into editor</button>
+                  </div>
+                  <pre class="p-3 rounded-lg bg-[#070b14] text-sky-200 font-mono text-xs overflow-x-auto"><code id="starterCode"></code></pre>
+                </div>
+
+                <div id="solutionPanel" class="hidden space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-amber-800 dark:text-amber-300">Full Solution</span>
+                    <button id="loadSolutionBtn" class="text-xs font-semibold underline text-amber-800 dark:text-amber-300">Load into editor</button>
+                  </div>
+                  <pre class="p-3 rounded-lg bg-[#070b14] text-amber-200 font-mono text-xs overflow-x-auto"><code id="solutionCode"></code></pre>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- LIVE RADAR CONSENT POPUP -->
+  <div id="liveModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Live Updates Notice</span>
+          <h3 class="text-lg font-extrabold mt-0.5">Turn ON Live Tech &amp; AI Radar?</h3>
+        </div>
+        <button id="liveModalClose" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-lg leading-none">&times;</button>
+      </div>
+      <div class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-2">
+        <p>When turned <strong>ON</strong>, this page will connect to public, no-key official APIs to fetch:</p>
+        <ul class="list-disc pl-5 space-y-1 text-xs">
+          <li>Latest <strong>4 official versions &amp; release dates</strong> for Python, PostgreSQL, MySQL, MariaDB, SQLite &amp; Docker</li>
+          <li>Latest <strong>Microsoft (SQL Server, .NET, Windows), AWS (EKS, boto3), GCP (GKE, Vertex AI), Azure (AKS, CLI) &amp; Kubernetes</strong></li>
+          <li>Latest <strong>Gemini, OpenAI/ChatGPT, Claude</strong> text models &amp; <strong>Image / Video</strong> models with release dates</li>
+          <li>Latest <strong>PyPI releases</strong> for NumPy, Pandas, scikit-learn, PyTorch, FastAPI &amp; AI SDKs</li>
+        </ul>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          By default this is <strong>OFF</strong>. It fetches <strong>only once per page refresh</strong> (never polls in the background), and you can turn it <strong>OFF anytime</strong> to stop pulling data immediately.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="liveModalCancel" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+          Keep OFF
+        </button>
+        <button id="liveModalConfirm" class="px-4 py-2 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white">
+          Turn ON &amp; Fetch Latest
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHEAT SHEET DRAWER -->
+  <div id="cheatBackdrop" class="hidden fixed inset-0 bg-black/50 z-40"></div>
+  <aside id="cheatDrawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-white dark:bg-[#0f172a] border-l border-slate-200 dark:border-slate-800 z-50 transform translate-x-full drawer-enter flex flex-col shadow-2xl">
+    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div>
+        <h2 class="font-extrabold text-base">AI Engineer Cheat Sheet</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Quick reference snippets &amp; formulas</p>
+      </div>
+      <button id="closeCheatBtn" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-lg leading-none">&times;</button>
+    </div>
+    <div id="cheatTabs" class="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5"></div>
+    <div id="cheatContent" class="flex-1 overflow-y-auto p-5 space-y-4 text-xs sm:text-sm"></div>
+  </aside>
+
+  <script>
+    // Preserve exact legacy localStorage keys for 100% progress compatibility
+    const PROGRESS_KEY = 'python_lab_progress_v1';
+    const QUIZ_KEY = 'python_lab_quiz_v1';
+    const NOTES_KEY = 'python_lab_notes_v1';
+    // New v2 keys for enhanced features
+    const QUIZ_SCORES_KEY = 'python_lab_quiz_scores_v2';
+    const BOOKMARKS_KEY = 'python_lab_bookmarks_v2';
+    const THEME_KEY = 'python_lab_theme_v2';
+    const CHECKLIST_KEY = 'python_lab_checklist_v2';
+    const SETUP_KEY = 'python_lab_setup_v1';
+    const LIVE_KEY = 'python_lab_live_radar_v1';
+
+    const FULL_AUDIT_CMD = 'py -c "import importlib,shutil,sqlite3,sys; print(\'Python:\',sys.version.split()[0],\'| SQLite:\',sqlite3.sqlite_version,\'| Git:\',bool(shutil.which(\'git\')),\'| Docker:\',bool(shutil.which(\'docker\'))); [print(p,\'->\',\'OK\' if __import__(\'importlib\').util.find_spec(p) else \'MISSING\') for p in [\'numpy\',\'pandas\',\'matplotlib\',\'sklearn\',\'torch\',\'requests\',\'fastapi\',\'uvicorn\',\'pydantic\',\'dotenv\',\'gradio\',\'streamlit\',\'pytest\',\'chromadb\',\'transformers\']]"';
+
+    const SETUP_ITEMS = [
+      { id: 'py3', group: '1. Python & Editor', name: 'Python 3.10+ (Add to PATH)', lessonId: 'SETUP.2',
+        unlocks: ['All local Python scripts', 'venv & pip', 'FastAPI, ML & AI packages'],
+        install: 'winget install --id Python.Python.3.12 -e',
+        check: 'py --version' },
+      { id: 'vscode', group: '1. Python & Editor', name: 'VS Code + Python & SQLite Viewer Extensions', lessonId: 'SETUP.2',
+        unlocks: ['Autocomplete', 'Debugging', 'Visual .db browsing'],
+        install: 'winget install --id Microsoft.VisualStudioCode -e',
+        check: 'code --version' },
+      { id: 'git', group: '2. Git & Environment Isolation', name: 'Git CLI & GitHub Account', lessonId: 'SETUP.3',
+        unlocks: ['Version control', 'Portfolio repos', 'Safe rollbacks'],
+        install: 'winget install --id Git.Git -e',
+        check: 'git --version' },
+      { id: 'venv', group: '2. Git & Environment Isolation', name: 'Project Virtual Environment (.venv)', lessonId: 'SETUP.3',
+        unlocks: ['Module 1 (3.4)', 'Conflict-free package installs', 'requirements.txt'],
+        install: 'py -m venv .venv; .venv\\Scripts\\Activate.ps1',
+        check: 'py -c "import sys; print(\'In venv:\', sys.prefix != sys.base_prefix)"' },
+      { id: 'sqlite', group: '3. SQL Databases', name: 'SQLite (Built into Python + Browser Pyodide!)', lessonId: 'SETUP.4',
+        unlocks: ['SQL.1 to SQL.17 (17/18 SQL lessons!)', 'Local .db apps', 'Text-to-SQL'],
+        install: '# Zero install needed! Built into Python',
+        check: 'py -c "import sqlite3; print(sqlite3.sqlite_version)"' },
+      { id: 'postgres', group: '3. SQL Databases', name: 'PostgreSQL + pgvector (Optional for prod)', lessonId: 'SETUP.4',
+        unlocks: ['SQL.18 (Postgres, pooling, pgvector)', 'Production hybrid RAG'],
+        install: 'docker run --name pgvec -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d pgvector/pgvector:pg16',
+        check: 'pip show psycopg pgvector' },
+      { id: 'data_ml', group: '4. Data, ML & Deep Learning', name: 'NumPy, Pandas, Matplotlib & scikit-learn', lessonId: 'SETUP.5',
+        unlocks: ['M2.5 NumPy', 'M2.6 Pandas', 'M3.9 scikit-learn', 'M9.3 ML Capstone'],
+        install: 'pip install numpy pandas matplotlib scikit-learn joblib jupyter',
+        check: 'py -c "import numpy,pandas,sklearn; print(\'Data/ML OK!\')"' },
+      { id: 'torch', group: '4. Data, ML & Deep Learning', name: 'PyTorch (or Google Colab free GPU)', lessonId: 'SETUP.5',
+        unlocks: ['M4.6 PyTorch training loop', 'Custom neural nets', 'Local fine-tuning'],
+        install: 'pip install torch',
+        check: 'py -c "import torch; print(torch.__version__, \'CUDA:\', torch.cuda.is_available())"' },
+      { id: 'llm_sdk', group: '5. LLMs, RAG & Agents', name: 'python-dotenv + 1 LLM SDK (Gemini / OpenAI / Claude)', lessonId: 'SETUP.6',
+        unlocks: ['4.4 Real LLM APIs', 'M8.8 .env Secrets', 'Live AI Agents'],
+        install: 'pip install python-dotenv google-genai openai anthropic',
+        check: 'py -c "import os; print(\'Keys set:\', bool(os.getenv(\'GEMINI_API_KEY\') or os.getenv(\'OPENAI_API_KEY\')))"' },
+      { id: 'rag_pkgs', group: '5. LLMs, RAG & Agents', name: 'ChromaDB, Sentence-Transformers, HF & MCP', lessonId: 'SETUP.6',
+        unlocks: ['M5.8 Hugging Face', 'M6.6 ChromaDB Vector DB', 'M7.7 MCP SDK'],
+        install: 'pip install chromadb sentence-transformers transformers mcp',
+        check: 'py -c "import chromadb,transformers; print(\'RAG/HF OK!\')"' },
+      { id: 'fastapi_ui', group: '6. Production & Deployment', name: 'Requests, FastAPI, Uvicorn, Gradio, Streamlit & pytest', lessonId: 'SETUP.7',
+        unlocks: ['4.1 REST', '4.2 FastAPI', '5.1 Gradio', '5.3 Streamlit', 'PD.7 pytest'],
+        install: 'pip install requests fastapi uvicorn pydantic gradio streamlit pytest',
+        check: 'py -c "import fastapi,uvicorn,gradio,streamlit,pytest; print(\'Prod stack OK!\')"' },
+      { id: 'docker', group: '6. Production & Deployment', name: 'Docker Desktop (Containers)', lessonId: 'SETUP.7',
+        unlocks: ['M8.9 Docker & Deploy', 'SQL.18 Local pgvector container'],
+        install: 'winget install --id Docker.DockerDesktop -e',
+        check: 'docker --version' },
+    ];
+
+    const CHEAT_DATA = {
+      'Python Core': [
+        { title: 'List / Dict Comprehensions', code: 'squares = [x**2 for x in nums if x > 0]\ncounts = {w: words.count(w) for w in set(words)}' },
+        { title: 'Safe Dict Lookup & File I/O', code: 'val = d.get("key", "default")\nwith open("f.txt", "r", encoding="utf-8") as f:\n    text = f.read()' },
+        { title: 'JSON Parse / Dump', code: 'obj = json.loads(raw_str)\npretty = json.dumps(obj, indent=2)' },
+        { title: 'Virtual Env & pip (Local)', code: 'py -m venv .venv\n.venv\\Scripts\\Activate.ps1\npip install -r requirements.txt' },
+        { title: 'Dataclass + Type Hints', code: '@dataclass\nclass Chunk:\n    doc_id: str\n    text: str\n    score: float = 0.0' },
+      ],
+      'Data & ML Math': [
+        { title: 'Dot Product & Cosine Similarity', code: 'dot = sum(a * b for a, b in zip(u, v))\ncos = dot / (norm(u) * norm(v))' },
+        { title: 'Matrix Shape Rule', code: '(m, k) @ (k, n) -> (m, n)\n# Inner k MUST match!' },
+        { title: 'Train/Val/Test Rule', code: 'Fit scalers & imputers on TRAIN split ONLY.\nTouch TEST split ONCE at the very end.' },
+        { title: 'Precision, Recall & F1', code: 'Precision = TP / (TP + FP)\nRecall    = TP / (TP + FN)\nF1        = 2 * P * R / (P + R)' },
+        { title: 'Min-Max & Z-Score', code: 'minmax = (x - lo) / (hi - lo)\nzscore = (x - mean) / std' },
+      ],
+      'Deep Learning': [
+        { title: 'Single Neuron + Activations', code: 'z = sum(x * w) + b\nrelu = max(0, z)\nsigmoid = 1 / (1 + math.exp(-z))' },
+        { title: 'PyTorch 5 Golden Steps', code: 'pred = model(X)\nloss = loss_fn(pred, y)\nopt.zero_grad()\nloss.backward()\nopt.step()' },
+        { title: 'Gradient Descent', code: 'w = w - learning_rate * gradient' },
+        { title: 'Overfitting Fixes', code: 'More data, simpler model, dropout,\nweight decay / regularization, early stopping.' },
+      ],
+      'SQL': [
+        { title: 'Query Logical Execution Order', code: 'FROM -> JOIN -> WHERE -> GROUP BY -> HAVING\n  -> SELECT -> DISTINCT -> ORDER BY -> LIMIT' },
+        { title: 'Safe Filter & NULL Checks', code: "SELECT name FROM users\nWHERE email IS NOT NULL AND plan IN ('pro', 'team')\n  AND created_at BETWEEN '2026-01-01' AND '2026-12-31';" },
+        { title: 'Anti-Join (Zero Matches)', code: 'SELECT u.name FROM users u\nLEFT JOIN chats c ON u.id = c.user_id\nWHERE c.id IS NULL;' },
+        { title: 'Top-N Per Group (Window Function)', code: 'WITH ranked AS (\n  SELECT *, ROW_NUMBER() OVER (PARTITION BY model ORDER BY f1 DESC) rn\n  FROM evals\n) SELECT * FROM ranked WHERE rn = 1;' },
+        { title: 'Safe Parameterized sqlite3 Query', code: 'rows = conn.execute(\n  "SELECT id, name FROM users WHERE name = ?",\n  (user_input,)  # trailing comma for 1-tuple!\n).fetchall()' },
+        { title: 'pgvector Hybrid RAG Query', code: 'SELECT id, content, 1 - (embedding <=> %s::vector) AS sim\nFROM rag_chunks WHERE tenant_id = %s\nORDER BY embedding <=> %s::vector LIMIT 5;' },
+      ],
+      'LLMs & RAG': [
+        { title: 'Token Rule of Thumb', code: '~1 token = ~4 English chars (~0.75 words)' },
+        { title: 'Temperature Guide', code: '0.0 - 0.2 : Factual, JSON, code, RAG\n0.7 - 1.0 : Creative writing, brainstorming' },
+        { title: 'Self-Attention Formula', code: 'Attention(Q,K,V) = softmax(Q @ K.T / sqrt(d_k)) @ V' },
+        { title: 'Winning RAG Pipeline', code: '1. Chunk (400-600w, 15% overlap) + metadata\n2. Hybrid search (vector + keyword)\n3. Rerank top 20 -> top 3\n4. Ground prompt + cite [id] + min_score abstain' },
+      ],
+      'Agents & Prod': [
+        { title: 'ReAct Loop Safety', code: 'for step in range(max_steps):\n    # Think -> Act (validated tool) -> Observe\n    # Break when final answer ready' },
+        { title: 'Security Golden Rules', code: '- NEVER hardcode API keys (.env + .gitignore)\n- NEVER use eval() on LLM output\n- Pause for HITL on refunds / emails / deletes' },
+        { title: 'FastAPI Starter', code: 'uvicorn main:app --reload\n# Docs auto-built at /docs' },
+        { title: 'HTTP Codes to Know', code: '200 OK | 401 Bad Key | 404 Not Found\n429 Rate Limit (retry backoff!) | 500 Server Error' },
+      ]
+    };
+
+    let modules = [];
+    let allLessons = [];
+    let currentIndex = -1;
+    let pyodide = null;
+    let traceSteps = [];
+    let traceIdx = 0;
+    let activeCheatTab = 'Python Core';
+    let openModules = new Set(['m0']);
+
+    let completed = new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY) || '[]'));
+    let quizChecked = new Set(JSON.parse(localStorage.getItem(QUIZ_KEY) || '[]'));
+    let notesMap = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}');
+    let quizScores = JSON.parse(localStorage.getItem(QUIZ_SCORES_KEY) || '{}');
+    let bookmarks = new Set(JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]'));
+    let checklistState = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '{}');
+    let setupDone = new Set(JSON.parse(localStorage.getItem(SETUP_KEY) || '["sqlite"]'));
+    let liveEnabled = localStorage.getItem(LIVE_KEY) === 'on';
+    let liveAbort = null;
+    let liveLoadedThisPage = false;
+
+    const el = (id) => document.getElementById(id);
+    const els = {
+      siteTitle: el('siteTitle'),
+      runtimeStatus: el('runtimeStatus'),
+      mobileRuntimeText: el('mobileRuntimeText'),
+      progressBadge: el('progressBadge'),
+      mobileProgressText: el('mobileProgressText'),
+      overallBar: el('overallBar'),
+      themeToggle: el('themeToggle'),
+      toggleSidebarBtn: el('toggleSidebarBtn'),
+      sidebar: el('sidebar'),
+      sidebarBackdrop: el('sidebarBackdrop'),
+      searchInput: el('searchInput'),
+      statusFilter: el('statusFilter'),
+      difficultyFilter: el('difficultyFilter'),
+      runtimeFilter: el('runtimeFilter'),
+      trackFilter: el('trackFilter'),
+      lessonNav: el('lessonNav'),
+      resetProgressBtn: el('resetProgressBtn'),
+      errorBanner: el('errorBanner'),
+      roadmapBtn: el('roadmapBtn'),
+      liveRadarBtn: el('liveRadarBtn'),
+      liveRadarDot: el('liveRadarDot'),
+      liveRadarBtnLabel: el('liveRadarBtnLabel'),
+      liveView: el('liveView'),
+      liveStatusPill: el('liveStatusPill'),
+      liveToggleInsideBtn: el('liveToggleInsideBtn'),
+      liveBackBtn: el('liveBackBtn'),
+      liveLastUpdated: el('liveLastUpdated'),
+      liveErrorBox: el('liveErrorBox'),
+      liveRuntimesGrid: el('liveRuntimesGrid'),
+      liveCloudGrid: el('liveCloudGrid'),
+      liveModelsGrid: el('liveModelsGrid'),
+      livePypiGrid: el('livePypiGrid'),
+      liveModal: el('liveModal'),
+      liveModalClose: el('liveModalClose'),
+      liveModalCancel: el('liveModalCancel'),
+      liveModalConfirm: el('liveModalConfirm'),
+      setupBtn: el('setupBtn'),
+      setupView: el('setupView'),
+      copyAuditBtn: el('copyAuditBtn'),
+      setupBackBtn: el('setupBackBtn'),
+      setupSummaryBar: el('setupSummaryBar'),
+      setupGrid: el('setupGrid'),
+      roadmapHeading: el('roadmapHeading'),
+      roadmapView: el('roadmapView'),
+      roadmapStats: el('roadmapStats'),
+      roadmapGrid: el('roadmapGrid'),
+      backToLessonBtn: el('backToLessonBtn'),
+      lessonView: el('lessonView'),
+      lessonModule: el('lessonModule'),
+      difficultyBadge: el('difficultyBadge'),
+      timeBadge: el('timeBadge'),
+      runtimeBadge: el('runtimeBadge'),
+      optionalBadge: el('optionalBadge'),
+      optionalSkipBanner: el('optionalSkipBanner'),
+      skipToSqlBtn: el('skipToSqlBtn'),
+      lessonTitle: el('lessonTitle'),
+      bookmarkBtn: el('bookmarkBtn'),
+      prevLessonBtn: el('prevLessonBtn'),
+      nextLessonBtn: el('nextLessonBtn'),
+      completeCheckbox: el('completeCheckbox'),
+      pipBar: el('pipBar'),
+      pipCmdText: el('pipCmdText'),
+      copyPipBtn: el('copyPipBtn'),
+      tengWhat: el('tengWhat'),
+      tengHow: el('tengHow'),
+      tengWhy: el('tengWhy'),
+      tengBuild: el('tengBuild'),
+      lessonExplanation: el('lessonExplanation'),
+      referenceLinks: el('referenceLinks'),
+      codeExample: el('codeExample'),
+      copyExampleBtn: el('copyExampleBtn'),
+      loadExampleBtn: el('loadExampleBtn'),
+      checklistSection: el('checklistSection'),
+      checklistItems: el('checklistItems'),
+      quizScoreBadge: el('quizScoreBadge'),
+      quizCheckCheckbox: el('quizCheckCheckbox'),
+      quizContainer: el('quizContainer'),
+      lessonNotes: el('lessonNotes'),
+      noteStatus: el('noteStatus'),
+      practiceChallenge: el('practiceChallenge'),
+      codeEditor: el('codeEditor'),
+      localPlaygroundNotice: el('localPlaygroundNotice'),
+      runCodeBtn: el('runCodeBtn'),
+      traceCodeBtn: el('traceCodeBtn'),
+      copyEditorBtn: el('copyEditorBtn'),
+      loadSolutionTopBtn: el('loadSolutionTopBtn'),
+      resetCodeBtn: el('resetCodeBtn'),
+      execTimer: el('execTimer'),
+      clearOutputBtn: el('clearOutputBtn'),
+      outputConsole: el('outputConsole'),
+      errorTranslator: el('errorTranslator'),
+      errorTranslatorTenglish: el('errorTranslatorTenglish'),
+      errorTranslatorEnglish: el('errorTranslatorEnglish'),
+      tracePanel: el('tracePanel'),
+      traceStepLabel: el('traceStepLabel'),
+      traceFirstBtn: el('traceFirstBtn'),
+      tracePrevBtn: el('tracePrevBtn'),
+      traceNextBtn: el('traceNextBtn'),
+      traceLastBtn: el('traceLastBtn'),
+      traceSlider: el('traceSlider'),
+      traceCurrentLine: el('traceCurrentLine'),
+      traceVarsTable: el('traceVarsTable'),
+      traceOutput: el('traceOutput'),
+      stepTipBtn: el('stepTipBtn'),
+      stepStarterBtn: el('stepStarterBtn'),
+      stepSolutionBtn: el('stepSolutionBtn'),
+      tipPanel: el('tipPanel'),
+      starterPanel: el('starterPanel'),
+      starterCode: el('starterCode'),
+      loadStarterBtn: el('loadStarterBtn'),
+      solutionPanel: el('solutionPanel'),
+      solutionCode: el('solutionCode'),
+      loadSolutionBtn: el('loadSolutionBtn'),
+      cheatSheetBtn: el('cheatSheetBtn'),
+      cheatBackdrop: el('cheatBackdrop'),
+      cheatDrawer: el('cheatDrawer'),
+      closeCheatBtn: el('closeCheatBtn'),
+      cheatTabs: el('cheatTabs'),
+      cheatContent: el('cheatContent'),
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatInlineCode(text) {
+      return escapeHtml(text).replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 font-mono text-[0.86em]">$1</code>');
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      els.themeToggle.textContent = isDark ? 'Light' : 'Dark';
+      localStorage.setItem(THEME_KEY, mode);
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+    function translatePythonError(errMsg) {
+      const m = String(errMsg || '');
+      if (m.includes('IndentationError') || m.includes('TabError')) {
+        return {
+          te: 'Spacing (indentation) lo chinna mismatch vachindi! if/for/def kinda lines anni exact 4 spaces tho align cheyandi.',
+          en: 'Python groups blocks by indentation. Align lines in the same block with 4 spaces and avoid mixing tabs and spaces.'
+        };
+      }
+      if (m.includes('SyntaxError')) {
+        return {
+          te: 'Oka line grammar lo mistake undi! Colon (:), closing quote (" or \'), or closing bracket ) miss ayyindo check cheyandi.',
+          en: 'Python could not parse a line. Look for a missing colon (:), unclosed string quote, or unmatched parenthesis.'
+        };
+      }
+      if (m.includes('NameError')) {
+        return {
+          te: 'Define cheyani variable or function name vaadaru! Spelling & capital letters okasari check cheyandi.',
+          en: 'You referenced a name before defining it. Check spelling, capitalization, or make sure the variable is assigned first.'
+        };
+      }
+      if (m.includes('TypeError')) {
+        return {
+          te: 'Rendu match avvani data types mix chesaru (example: string + number). str(), int(), or float() tho convert cheyandi!',
+          en: 'Incompatible types were combined (e.g., adding str and int). Convert values or verify function argument count.'
+        };
+      }
+      if (m.includes('KeyError')) {
+        return {
+          te: 'Dictionary lo aa key ledu! Safe ga d.get("key", "default") vaadithe crash avvadu.',
+          en: 'That dictionary key does not exist. Use .get(key, default) when reading optional keys.'
+        };
+      }
+      if (m.includes('IndexError')) {
+        return {
+          te: 'List or string lo unna length kante ekkuva position adigaru! Counting 0 nundi start avutundi (last item = -1).',
+          en: 'Requested an out-of-range index. Remember Python indexes start at 0.'
+        };
+      }
+      if (m.includes('ZeroDivisionError')) {
+        return {
+          te: 'Zero tho divide cheyadaniki try chesaru! Mundu `if b != 0:` check pettandi.',
+          en: 'Division by zero is invalid. Guard the denominator with an if-check.'
+        };
+      }
+      if (m.includes('ValueError')) {
+        return {
+          te: 'Type correct, kani value invalid (example: `int("abc")`). Input value valid oo ledo check cheyandi.',
+          en: 'Right type, invalid value (for example converting non-numeric text with int()). Validate inputs first.'
+        };
+      }
+      if (m.includes('ModuleNotFoundError') || m.includes('ImportError')) {
+        return {
+          te: 'Ee package browser Pyodide lo ledu! Mee local terminal lo `pip install <package>` run chesi run cheyandi.',
+          en: 'This library is not bundled in browser Pyodide. Install and run it in your local Python environment.'
+        };
+      }
+      if (m.includes('AttributeError')) {
+        return {
+          te: 'Aa object ki ee method/property ledu! Example: list ki `.get()` undadu, dict ki `.append()` undadu. Type & spelling check cheyandi.',
+          en: 'That object does not have the requested attribute or method. Double-check the variable type and method spelling.'
+        };
+      }
+      if (m.includes('IntegrityError')) {
+        return {
+          te: 'SQL constraint rule protect chesindi! Duplicate UNIQUE/PRIMARY KEY, missing NOT NULL, or invalid CHECK/FOREIGN KEY value vachindi.',
+          en: 'A SQL constraint rejected the write (duplicate UNIQUE/PK, NULL in NOT NULL, failed CHECK, or bad FOREIGN KEY).'
+        };
+      }
+      if (m.includes('OperationalError')) {
+        return {
+          te: 'SQL query syntax or table/column name mistake undi! Table create ayyindo, spelling correct oo check cheyandi.',
+          en: 'SQL execution failed — check for a missing table/column name, typo, or syntax error in your SQL string.'
+        };
+      }
+      return {
+        te: 'Output lo last line chudandi - exact line number & error reason akkade clear ga untundi!',
+        en: 'Read the final line of the traceback and inspect the indicated line number in your editor.'
+      };
+    }
+
+    function saveProgress() {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify([...completed]));
+      const total = allLessons.length;
+      const done = allLessons.filter(l => completed.has(l._key)).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      els.progressBadge.textContent = `${done} / ${total} (${pct}%)`;
+      els.mobileProgressText.textContent = `${done} / ${total} done (${pct}%)`;
+      els.overallBar.style.width = pct + '%';
+    }
+
+    function normalizeSyllabus(data) {
+      const raw = Array.isArray(data) ? data : (Array.isArray(data.modules) ? data.modules : []);
+      return raw.map((m, mi) => {
+        const modName = m.module || m.name || m.title || ('Module ' + (mi + 1));
+        const lessons = (m.lessons || []).map((l, li) => ({
+          ...l,
+          _key: String(l.id || (modName + '::' + (l.title || li))),
+          _module: modName,
+          _modId: m.id || ('m' + (mi + 1)),
+          _optional: Boolean(m.optional),
+          runtime: l.runtime || 'pyodide',
+          difficulty: l.difficulty || 'Beginner',
+          est_minutes: l.est_minutes || 15,
+          tenglish: l.tenglish || {
+            what_it_is: l.explanation || '',
+            how_it_helps: 'Python code lo ee concept direct ga problem solve chestundi.',
+            why_it_matters: 'Beginner nundi AI Engineer varaku idi foundation skill.',
+            what_you_can_build: 'Real-world Python & AI scripts.'
+          },
+          reference_links: Array.isArray(l.reference_links) ? l.reference_links : [],
+          quiz: Array.isArray(l.quiz) ? l.quiz : [],
+          checklist: Array.isArray(l.checklist) ? l.checklist : [],
+        }));
+        return {
+          id: m.id || ('m' + (mi + 1)),
+          name: modName,
+          shortTitle: m.shortTitle || modName,
+          optional: Boolean(m.optional),
+          description: m.description || '',
+          estimatedHours: m.estimatedHours || 4,
+          lessons,
+        };
+      });
+    }
+
+    function renderSidebar() {
+      const q = (els.searchInput.value || '').trim().toLowerCase();
+      const statusF = els.statusFilter.value;
+      const diffF = els.difficultyFilter.value;
+      const runF = els.runtimeFilter.value;
+      const trackF = els.trackFilter.value;
+      const isFiltering = Boolean(q || statusF !== 'all' || diffF !== 'all' || runF !== 'all' || trackF !== 'all');
+      const prevScroll = els.lessonNav.scrollTop;
+      els.lessonNav.innerHTML = '';
+
+      modules.forEach((mod, mi) => {
+        if (trackF === 'core' && mod.optional) return;
+        if (trackF === 'optional' && !mod.optional) return;
+        const filtered = mod.lessons.filter(l => {
+          const matchesQ = !q ||
+            (l.title || '').toLowerCase().includes(q) ||
+            (l.id || '').toLowerCase().includes(q) ||
+            mod.name.toLowerCase().includes(q) ||
+            (l.tenglish.what_it_is || '').toLowerCase().includes(q);
+          if (!matchesQ) return false;
+          if (statusF === 'done' && !completed.has(l._key)) return false;
+          if (statusF === 'todo' && completed.has(l._key)) return false;
+          if (statusF === 'bookmarked' && !bookmarks.has(l._key)) return false;
+          if (diffF !== 'all' && l.difficulty !== diffF) return false;
+          if (runF !== 'all' && l.runtime !== runF) return false;
+          return true;
+        });
+        if (!filtered.length) return;
+
+        const doneCount = mod.lessons.filter(l => completed.has(l._key)).length;
+        const pct = mod.lessons.length ? Math.round((doneCount / mod.lessons.length) * 100) : 0;
+
+        const details = document.createElement('details');
+        details.dataset.modId = mod.id;
+        const shouldOpen = isFiltering || openModules.has(mod.id);
+        details.open = shouldOpen;
+        details.className = 'rounded-xl border border-slate-200/70 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/50 overflow-hidden';
+
+        const summary = document.createElement('summary');
+        summary.className = 'px-2.5 py-2 cursor-pointer list-none select-none hover:bg-slate-100 dark:hover:bg-slate-800/60 transition';
+        const optTag = mod.optional ? '<span class="ml-1 text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">OPT</span>' : '';
+        summary.innerHTML =
+          `<div class="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wide text-slate-700 dark:text-slate-200">` +
+          `<span class="flex items-center gap-1 min-w-0"><span data-chevron class="inline-block text-[10px] opacity-60 transition-transform ${shouldOpen ? 'rotate-90' : ''}">&#9656;</span><span class="truncate">${mi + 1}. ${escapeHtml(mod.shortTitle)}${optTag}</span></span>` +
+          `<span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300">${doneCount}/${mod.lessons.length}</span>` +
+          `</div>` +
+          `<div class="h-1 bg-slate-200 dark:bg-slate-800 rounded-full mt-1.5 overflow-hidden">` +
+          `<div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all" style="width:${pct}%"></div>` +
+          `</div>`;
+        summary.onclick = (e) => {
+          e.preventDefault();
+          details.open = !details.open;
+          if (details.open) openModules.add(mod.id);
+          else openModules.delete(mod.id);
+          const chev = summary.querySelector('[data-chevron]');
+          if (chev) chev.classList.toggle('rotate-90', details.open);
+        };
+        details.appendChild(summary);
+
+        const list = document.createElement('div');
+        list.className = 'p-1.5 space-y-0.5 border-t border-slate-200/60 dark:border-slate-800/60';
+        filtered.forEach(lesson => {
+          const isActive = currentIndex >= 0 && allLessons[currentIndex]._key === lesson._key;
+          const isDone = completed.has(lesson._key);
+          const isSaved = bookmarks.has(lesson._key);
+          const isLocal = lesson.runtime === 'local';
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left px-2 py-1.5 rounded-lg flex items-center justify-between gap-1.5 text-xs transition ' +
+            (isActive
+              ? 'bg-indigo-600 text-white font-semibold shadow-sm'
+              : 'hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300');
+          btn.innerHTML =
+            `<span class="flex items-center gap-1.5 min-w-0">` +
+            `<span class="w-1.5 h-1.5 rounded-full shrink-0 ${isLocal ? 'bg-amber-400' : 'bg-emerald-400'}"></span>` +
+            `<span class="truncate">${escapeHtml(lesson.id)} ${escapeHtml(lesson.title)}</span>` +
+            `</span>` +
+            `<span class="flex items-center gap-1 shrink-0">` +
+            (isSaved ? `<span class="${isActive ? 'text-amber-200' : 'text-amber-400'} text-[11px]">&#9733;</span>` : '') +
+            `<span class="text-xs font-bold ${isDone ? (isActive ? 'text-emerald-200' : 'text-emerald-500') : 'opacity-40'}">${isDone ? '&#10004;' : '&#9675;'}</span>` +
+            `</span>`;
+          btn.onclick = () => {
+            showLessonView();
+            selectLessonByKey(lesson._key);
+            closeMobileSidebar();
+          };
+          list.appendChild(btn);
+        });
+        details.appendChild(list);
+        els.lessonNav.appendChild(details);
+      });
+
+      if (!els.lessonNav.innerHTML) {
+        els.lessonNav.innerHTML = '<p class="text-xs text-slate-500 p-3 text-center">No lessons match these filters.</p>';
+      }
+      // Restore sidebar scroll position so clicking a lesson never jumps to the top
+      els.lessonNav.scrollTop = prevScroll;
+    }
+
+    function renderQuiz(lesson) {
+      els.quizContainer.innerHTML = '';
+      const quiz = lesson.quiz || [];
+      if (!quiz.length) {
+        els.quizContainer.innerHTML = '<p class="text-xs text-slate-500">No quiz questions for this lesson.</p>';
+        els.quizScoreBadge.textContent = 'N/A';
+        return;
+      }
+
+      const saved = quizScores[lesson._key] || { answers: {}, score: 0 };
+      const updateBadge = () => {
+        const answeredCount = Object.keys(saved.answers).length;
+        const correctCount = quiz.reduce((acc, q, i) => acc + (saved.answers[i] === q.correct_index ? 1 : 0), 0);
+        if (answeredCount === 0) {
+          els.quizScoreBadge.textContent = 'Not attempted';
+          els.quizScoreBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        } else {
+          els.quizScoreBadge.textContent = `Score: ${correctCount}/${quiz.length}`;
+          const perfect = correctCount === quiz.length;
+          els.quizScoreBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full ' +
+            (perfect
+              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
+              : 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300');
+          if (perfect && !quizChecked.has(lesson._key)) {
+            quizChecked.add(lesson._key);
+            localStorage.setItem(QUIZ_KEY, JSON.stringify([...quizChecked]));
+            els.quizCheckCheckbox.checked = true;
+          }
+        }
+      };
+
+      quiz.forEach((item, qi) => {
+        const block = document.createElement('div');
+        block.className = 'p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 space-y-2';
+
+        const qTitle = document.createElement('p');
+        qTitle.className = 'text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100';
+        qTitle.innerHTML = `<span class="text-indigo-600 dark:text-indigo-400 mr-1">Q${qi + 1}.</span>${formatInlineCode(item.question)}`;
+        block.appendChild(qTitle);
+
+        const optWrap = document.createElement('div');
+        optWrap.className = 'space-y-1.5';
+        const fb = document.createElement('div');
+        fb.className = 'hidden text-xs p-2.5 rounded-lg leading-relaxed';
+
+        const paintFeedback = (chosenIdx) => {
+          const isRight = chosenIdx === item.correct_index;
+          Array.from(optWrap.children).forEach((b, bi) => {
+            b.className = 'w-full text-left px-3 py-2 text-xs rounded-lg border transition ' +
+              (bi === item.correct_index
+                ? 'bg-emerald-100 border-emerald-400 text-emerald-950 dark:bg-emerald-950/60 dark:border-emerald-700 dark:text-emerald-200 font-semibold'
+                : bi === chosenIdx
+                  ? 'bg-red-100 border-red-400 text-red-950 dark:bg-red-950/60 dark:border-red-700 dark:text-red-200'
+                  : 'bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-500');
+          });
+          fb.classList.remove('hidden');
+          fb.className = 'text-xs p-2.5 rounded-lg leading-relaxed ' +
+            (isRight
+              ? 'bg-emerald-50 text-emerald-900 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-200 dark:border-emerald-800'
+              : 'bg-red-50 text-red-900 border border-red-200 dark:bg-red-950/40 dark:text-red-200 dark:border-red-800');
+          const expText = isRight ? item.right_explanation : item.wrong_explanation;
+          const hasPrefix = /^(Correct|Spot on|Yes|Right|Exactly|Nice|Senior|Not quite|Critical)/i.test(String(expText || '').trim());
+          fb.innerHTML = (hasPrefix ? '' : (isRight ? '<strong>Correct!</strong> ' : '<strong>Not quite.</strong> ')) +
+            formatInlineCode(expText);
+        };
+
+        item.options.forEach((optText, oi) => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 hover:border-indigo-400 dark:hover:border-indigo-500 transition';
+          btn.innerHTML = formatInlineCode(optText);
+          btn.onclick = () => {
+            saved.answers[qi] = oi;
+            saved.score = quiz.reduce((a, q, i) => a + (saved.answers[i] === q.correct_index ? 1 : 0), 0);
+            quizScores[lesson._key] = saved;
+            localStorage.setItem(QUIZ_SCORES_KEY, JSON.stringify(quizScores));
+            paintFeedback(oi);
+            updateBadge();
+          };
+          optWrap.appendChild(btn);
+        });
+
+        block.appendChild(optWrap);
+        block.appendChild(fb);
+        if (saved.answers[qi] !== undefined) paintFeedback(saved.answers[qi]);
+        els.quizContainer.appendChild(block);
+      });
+
+      updateBadge();
+    }
+
+    function renderChecklist(lesson) {
+      const items = lesson.checklist || [];
+      els.checklistSection.classList.toggle('hidden', !items.length);
+      if (!items.length) return;
+      els.checklistItems.innerHTML = '';
+      const saved = checklistState[lesson._key] || {};
+      items.forEach((text, i) => {
+        const label = document.createElement('label');
+        label.className = 'flex items-start gap-2 text-xs sm:text-sm cursor-pointer select-none p-2 rounded-lg bg-slate-50 dark:bg-slate-900/70 hover:bg-slate-100 dark:hover:bg-slate-800/70';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = Boolean(saved[i]);
+        cb.className = 'mt-0.5 accent-violet-600 w-3.5 h-3.5 shrink-0';
+        cb.onchange = () => {
+          saved[i] = cb.checked;
+          checklistState[lesson._key] = saved;
+          localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checklistState));
+        };
+        const span = document.createElement('span');
+        span.innerHTML = formatInlineCode(text);
+        label.appendChild(cb);
+        label.appendChild(span);
+        els.checklistItems.appendChild(label);
+      });
+    }
+
+    function selectLessonByKey(key) {
+      const idx = allLessons.findIndex(l => l._key === key);
+      if (idx >= 0) selectLessonIndex(idx);
+    }
+
+    function selectLessonIndex(idx) {
+      currentIndex = idx;
+      const lesson = allLessons[idx];
+      const isLocal = lesson.runtime === 'local';
+
+      els.lessonModule.textContent = lesson._module;
+      els.difficultyBadge.textContent = lesson.difficulty;
+      els.timeBadge.textContent = `~${lesson.est_minutes} min`;
+      if (isLocal) {
+        els.runtimeBadge.textContent = 'Run Locally (pip package)';
+        els.runtimeBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700';
+      } else {
+        els.runtimeBadge.textContent = 'Runs in Browser (Pyodide)';
+        els.runtimeBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700';
+      }
+
+      const showPip = Boolean(isLocal && lesson.pip_command);
+      els.pipBar.classList.toggle('hidden', !showPip);
+      els.pipCmdText.textContent = lesson.pip_command || '';
+      els.optionalBadge.classList.toggle('hidden', !lesson._optional);
+      els.optionalSkipBanner.classList.toggle('hidden', !lesson._optional);
+      els.localPlaygroundNotice.classList.toggle('hidden', !isLocal);
+
+      els.lessonTitle.textContent = `${lesson.id} - ${lesson.title}`;
+      els.bookmarkBtn.innerHTML = bookmarks.has(lesson._key) ? '&#9733; Saved' : '&#9734; Save';
+      els.bookmarkBtn.classList.toggle('text-amber-500', bookmarks.has(lesson._key));
+
+      // Populate 4-part Tenglish panel
+      const t = lesson.tenglish || {};
+      els.tengWhat.innerHTML = formatInlineCode(t.what_it_is || '');
+      els.tengHow.innerHTML = formatInlineCode(t.how_it_helps || '');
+      els.tengWhy.innerHTML = formatInlineCode(t.why_it_matters || '');
+      els.tengBuild.innerHTML = formatInlineCode(t.what_you_can_build || '');
+
+      els.lessonExplanation.innerHTML = formatInlineCode(lesson.explanation || '');
+      els.codeExample.textContent = lesson.code_example || '';
+      els.practiceChallenge.textContent = lesson.practice_challenge || '';
+      els.codeEditor.value = lesson.code_example || '';
+      els.lessonNotes.value = notesMap[lesson._key] || '';
+      els.noteStatus.textContent = 'Saved locally';
+      els.outputConsole.textContent = 'Ready. Press Ctrl+Enter or click Run.';
+      els.execTimer.classList.add('hidden');
+      els.errorTranslator.classList.add('hidden');
+      els.tracePanel.classList.add('hidden');
+
+      els.tipPanel.innerHTML = formatInlineCode((lesson.hints && lesson.hints[0]) || 'Break the problem into small steps and test with print().');
+      els.tipPanel.classList.add('hidden');
+      els.starterCode.textContent = lesson.starter_skeleton || '# TODO: Write your solution here';
+      els.starterPanel.classList.add('hidden');
+      els.solutionCode.textContent = lesson.solution_code || '# No solution provided';
+      els.solutionPanel.classList.add('hidden');
+
+      els.quizCheckCheckbox.checked = quizChecked.has(lesson._key);
+      els.completeCheckbox.checked = completed.has(lesson._key);
+      els.prevLessonBtn.disabled = idx <= 0;
+      els.nextLessonBtn.disabled = idx >= allLessons.length - 1;
+
+      els.referenceLinks.innerHTML = '';
+      (lesson.reference_links || []).forEach(link => {
+        const url = typeof link === 'string' ? link : (link.url || '');
+        const label = typeof link === 'string' ? link : (link.source || link.title || 'Reference');
+        if (!url) return;
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800';
+        a.innerHTML = `${escapeHtml(label)} &#8599;`;
+        els.referenceLinks.appendChild(a);
+      });
+
+      renderChecklist(lesson);
+      renderQuiz(lesson);
+      openModules.add(lesson._modId);
+      renderSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showSetupView() {
+      els.liveView.classList.add('hidden');
+      els.lessonView.classList.add('hidden');
+      els.roadmapView.classList.add('hidden');
+      els.setupView.classList.remove('hidden');
+
+      const total = SETUP_ITEMS.length;
+      const doneCnt = SETUP_ITEMS.filter(it => setupDone.has(it.id)).length;
+      const pct = Math.round((doneCnt / total) * 100);
+      const browserCount = allLessons.filter(l => l.runtime === 'pyodide').length;
+
+      els.setupSummaryBar.innerHTML =
+        `<div class="space-y-1">` +
+        `<p class="text-sm font-extrabold text-slate-900 dark:text-slate-100">Setup Progress: ${doneCnt} / ${total} items completed (${pct}%)</p>` +
+        `<p class="text-xs text-slate-700 dark:text-slate-300">Good news: <strong>${browserCount} / ${allLessons.length} lessons</strong> already run in your browser with ZERO local setup!</p>` +
+        `</div>` +
+        `<div class="w-full sm:w-56 h-2.5 bg-white/80 dark:bg-slate-800 rounded-full overflow-hidden border border-emerald-200/70 dark:border-emerald-800/70">` +
+        `<div class="h-full bg-gradient-to-r from-emerald-500 to-indigo-500 transition-all" style="width:${pct}%"></div>` +
+        `</div>`;
+
+      const groups = {};
+      SETUP_ITEMS.forEach(it => { (groups[it.group] = groups[it.group] || []).push(it); });
+      els.setupGrid.innerHTML = '';
+
+      Object.entries(groups).forEach(([groupName, items]) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm';
+        const gDone = items.filter(i => setupDone.has(i.id)).length;
+        card.innerHTML = `<div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-indigo-700 dark:text-indigo-300">${escapeHtml(groupName)}</h3><span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">${gDone}/${items.length}</span></div>`;
+
+        items.forEach(item => {
+          const isChecked = setupDone.has(item.id);
+          const box = document.createElement('div');
+          box.className = 'p-3 rounded-xl border space-y-2 transition ' +
+            (isChecked
+              ? 'bg-emerald-50/70 border-emerald-300 dark:bg-emerald-950/25 dark:border-emerald-800'
+              : 'bg-slate-50 border-slate-200 dark:bg-slate-900/70 dark:border-slate-800');
+
+          const top = document.createElement('div');
+          top.className = 'flex items-start justify-between gap-2';
+          const label = document.createElement('label');
+          label.className = 'flex items-start gap-2 cursor-pointer select-none text-xs sm:text-sm font-bold';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = isChecked;
+          cb.className = 'mt-0.5 accent-emerald-600 w-4 h-4 shrink-0';
+          cb.onchange = () => {
+            if (cb.checked) setupDone.add(item.id);
+            else setupDone.delete(item.id);
+            localStorage.setItem(SETUP_KEY, JSON.stringify([...setupDone]));
+            showSetupView();
+          };
+          label.appendChild(cb);
+          const txt = document.createElement('span');
+          txt.textContent = item.name;
+          label.appendChild(txt);
+          top.appendChild(label);
+
+          const openBtn = document.createElement('button');
+          openBtn.className = 'text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0';
+          openBtn.textContent = 'Lesson ->';
+          openBtn.onclick = () => { showLessonView(); selectLessonByKey(item.lessonId); };
+          top.appendChild(openBtn);
+          box.appendChild(top);
+
+          const unlocks = document.createElement('div');
+          unlocks.className = 'flex flex-wrap gap-1';
+          unlocks.innerHTML = `<span class="text-[10px] font-bold uppercase text-slate-500 mr-1">Unlocks:</span>` +
+            item.unlocks.map(u => `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${escapeHtml(u)}</span>`).join('');
+          box.appendChild(unlocks);
+
+          const cmdRow = (lbl, cmd) => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-2 bg-[#0b1120] text-slate-100 rounded-lg px-2.5 py-1.5 text-[11px] font-mono';
+            row.innerHTML = `<span class="text-slate-400 shrink-0">${lbl}:</span><code class="truncate flex-1 text-emerald-300">${escapeHtml(cmd)}</code>`;
+            const cBtn = document.createElement('button');
+            cBtn.className = 'text-[10px] font-sans font-semibold px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white shrink-0';
+            cBtn.textContent = 'Copy';
+            cBtn.onclick = () => safeCopy(cmd, cBtn, 'Copy');
+            row.appendChild(cBtn);
+            return row;
+          };
+          box.appendChild(cmdRow('Install', item.install));
+          box.appendChild(cmdRow('Check  ', item.check));
+          card.appendChild(box);
+        });
+        els.setupGrid.appendChild(card);
+      });
+    }
+
+    function showRoadmapView() {
+      els.liveView.classList.add('hidden');
+      els.setupView.classList.add('hidden');
+      els.lessonView.classList.add('hidden');
+      els.roadmapView.classList.remove('hidden');
+      els.roadmapHeading.textContent = `Study Roadmap (${modules.length} Modules)`;
+      const total = allLessons.length;
+      const done = allLessons.filter(l => completed.has(l._key)).length;
+      const browserCnt = allLessons.filter(l => l.runtime === 'pyodide').length;
+      const totalHrs = modules.reduce((a, m) => a + (m.estimatedHours || 0), 0);
+
+      els.roadmapStats.innerHTML = [
+        { k: 'Modules', v: modules.length },
+        { k: 'Total Lessons', v: total },
+        { k: 'Runnable in Browser', v: browserCnt },
+        { k: 'Progress / Est. Hours', v: `${done}/${total} • ~${totalHrs}h` },
+      ].map(s =>
+        `<div class="p-3.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">` +
+        `<p class="text-[11px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400">${s.k}</p>` +
+        `<p class="text-xl font-extrabold mt-0.5">${s.v}</p></div>`
+      ).join('');
+
+      els.roadmapGrid.innerHTML = '';
+      modules.forEach((mod, mi) => {
+        const doneC = mod.lessons.filter(l => completed.has(l._key)).length;
+        const pct = mod.lessons.length ? Math.round((doneC / mod.lessons.length) * 100) : 0;
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3 hover:border-indigo-400 transition';
+        card.innerHTML =
+          `<div class="space-y-2">` +
+          `<div class="flex items-center justify-between gap-2">` +
+          `<span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Module ${mi + 1}${mod.optional ? ' &bull; Optional' : ''}</span>` +
+          `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">${mod.lessons.length} lessons &bull; ~${mod.estimatedHours}h</span>` +
+          `</div>` +
+          `<h3 class="font-bold text-base">${escapeHtml(mod.name)}</h3>` +
+          `<p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">${escapeHtml(mod.description)}</p>` +
+          `</div>` +
+          `<div class="space-y-2 pt-2">` +
+          `<div class="flex justify-between text-[11px] font-semibold"><span>${doneC}/${mod.lessons.length} done</span><span>${pct}%</span></div>` +
+          `<div class="h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500" style="width:${pct}%"></div></div>` +
+          `<button class="w-full py-1.5 text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 transition">${pct === 100 ? 'Review Module' : 'Continue Module'}</button>` +
+          `</div>`;
+        card.querySelector('button').onclick = () => {
+          const next = mod.lessons.find(l => !completed.has(l._key)) || mod.lessons[0];
+          showLessonView();
+          selectLessonByKey(next._key);
+        };
+        els.roadmapGrid.appendChild(card);
+      });
+    }
+
+    function showLessonView() {
+      els.liveView.classList.add('hidden');
+      els.setupView.classList.add('hidden');
+      els.roadmapView.classList.add('hidden');
+      els.lessonView.classList.remove('hidden');
+    }
+
+    function updateLiveUI() {
+      els.liveRadarBtnLabel.textContent = liveEnabled ? 'Live: ON' : 'Live: OFF';
+      els.liveRadarDot.className = 'w-2 h-2 rounded-full ' + (liveEnabled ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400');
+      els.liveStatusPill.textContent = liveEnabled ? 'ON (fetches on page refresh)' : 'OFF (stopped)';
+      els.liveStatusPill.className = 'text-xs font-bold px-2.5 py-1.5 rounded-full ' +
+        (liveEnabled
+          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
+          : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300');
+      els.liveToggleInsideBtn.textContent = liveEnabled ? 'Turn OFF Live Updates' : 'Turn ON Live Updates';
+      els.liveToggleInsideBtn.className = 'px-3.5 py-2 text-xs font-bold rounded-lg text-white ' +
+        (liveEnabled ? 'bg-red-600 hover:bg-red-700' : 'bg-emerald-600 hover:bg-emerald-700');
+    }
+
+    function showLiveView() {
+      els.lessonView.classList.add('hidden');
+      els.roadmapView.classList.add('hidden');
+      els.setupView.classList.add('hidden');
+      els.liveView.classList.remove('hidden');
+      updateLiveUI();
+    }
+
+    function turnOffLiveRadar() {
+      liveEnabled = false;
+      liveLoadedThisPage = false;
+      localStorage.setItem(LIVE_KEY, 'off');
+      if (liveAbort) { try { liveAbort.abort(); } catch {} liveAbort = null; }
+      els.liveLastUpdated.textContent = 'Live updates turned OFF. All live fetching stopped.';
+      updateLiveUI();
+    }
+
+    function fmtUnixDate(ts) {
+      if (!ts) return 'Unknown date';
+      return new Date(ts * 1000).toISOString().slice(0, 10);
+    }
+
+    function renderVersionCard(title, badge, rows, sourceUrl) {
+      const card = document.createElement('div');
+      card.className = 'p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-2.5 shadow-sm';
+      card.innerHTML =
+        `<div class="flex items-center justify-between gap-2">` +
+        `<h4 class="font-extrabold text-sm">${escapeHtml(title)}</h4>` +
+        `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">${escapeHtml(badge)} &#8599;</a>` +
+        `</div>` +
+        `<div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">` +
+        (rows.length ? rows.map(r =>
+          `<div class="py-1.5 flex items-center justify-between gap-2">` +
+          `<span class="font-mono font-semibold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(r.name)}</span>` +
+          `<span class="text-[11px] text-slate-500 dark:text-slate-400 shrink-0">${escapeHtml(r.date || '')}${r.meta ? ' &bull; ' + escapeHtml(r.meta) : ''}</span>` +
+          `</div>`
+        ).join('') : `<p class="text-slate-500 py-2">Unavailable right now.</p>`) +
+        `</div>`;
+      return card;
+    }
+
+    async function fetchLiveRadarData() {
+      if (!liveEnabled || liveLoadedThisPage) return;
+      if (liveAbort) { try { liveAbort.abort(); } catch {} }
+      liveAbort = new AbortController();
+      const signal = liveAbort.signal;
+
+      els.liveErrorBox.classList.add('hidden');
+      els.liveLastUpdated.textContent = 'Fetching latest official releases & AI models...';
+      els.liveRuntimesGrid.innerHTML = '<p class="text-xs text-slate-500">Loading Python, PostgreSQL, MySQL, MariaDB, SQLite, Docker...</p>';
+      els.liveCloudGrid.innerHTML = '<p class="text-xs text-slate-500">Loading Microsoft, AWS, GCP, Azure & Kubernetes...</p>';
+      els.liveModelsGrid.innerHTML = '<p class="text-xs text-slate-500">Loading Gemini, ChatGPT/OpenAI, Claude, Image & Video models...</p>';
+      els.livePypiGrid.innerHTML = '<p class="text-xs text-slate-500">Loading PyPI versions...</p>';
+
+      const errors = [];
+      const getJson = async (url, label) => {
+        try {
+          const r = await fetch(url, { signal, cache: 'no-store' });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return await r.json();
+        } catch (e) {
+          if (e.name === 'AbortError') throw e;
+          errors.push(`${label}: ${e.message}`);
+          return null;
+        }
+      };
+
+      try {
+        const eolSpecs = [
+          { key: 'python', title: 'Python Runtime', url: 'https://endoflife.date/api/python.json', link: 'https://www.python.org/downloads/' },
+          { key: 'postgresql', title: 'PostgreSQL', url: 'https://endoflife.date/api/postgresql.json', link: 'https://www.postgresql.org/docs/release/' },
+          { key: 'mysql', title: 'MySQL', url: 'https://endoflife.date/api/mysql.json', link: 'https://dev.mysql.com/doc/relnotes/mysql/8.4/en/' },
+          { key: 'mariadb', title: 'MariaDB', url: 'https://endoflife.date/api/mariadb.json', link: 'https://mariadb.org/download/' },
+          { key: 'docker-engine', title: 'Docker Engine', url: 'https://endoflife.date/api/docker-engine.json', link: 'https://docs.docker.com/engine/release-notes/' },
+        ];
+        const pypiPkgs = ['numpy', 'pandas', 'scikit-learn', 'torch', 'fastapi', 'transformers', 'google-genai', 'openai', 'anthropic', 'chromadb'];
+
+        const cloudEolSpecs = [
+          { title: 'Microsoft SQL Server', url: 'https://endoflife.date/api/mssqlserver.json', link: 'https://learn.microsoft.com/en-us/sql/' },
+          { title: 'Microsoft .NET', url: 'https://endoflife.date/api/dotnet.json', link: 'https://dotnet.microsoft.com/en-us/download/dotnet' },
+          { title: 'Microsoft Windows', url: 'https://endoflife.date/api/windows.json', link: 'https://learn.microsoft.com/en-us/windows/release-health/' },
+          { title: 'AWS (Amazon EKS)', url: 'https://endoflife.date/api/amazon-eks.json', link: 'https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html' },
+          { title: 'GCP (GKE)', url: 'https://endoflife.date/api/google-kubernetes-engine.json', link: 'https://cloud.google.com/kubernetes-engine/docs/release-notes' },
+          { title: 'Azure (AKS)', url: 'https://endoflife.date/api/azure-kubernetes-service.json', link: 'https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions' },
+          { title: 'Kubernetes', url: 'https://endoflife.date/api/kubernetes.json', link: 'https://kubernetes.io/releases/' },
+        ];
+        const ghSdkSpecs = [
+          { title: 'AWS SDK (boto3)', url: 'https://api.github.com/repos/boto/boto3/releases?per_page=4', link: 'https://github.com/boto/boto3/releases' },
+          { title: 'GCP Vertex AI SDK', url: 'https://api.github.com/repos/googleapis/python-aiplatform/releases?per_page=4', link: 'https://github.com/googleapis/python-aiplatform/releases' },
+          { title: 'Azure CLI', url: 'https://api.github.com/repos/Azure/azure-cli/releases?per_page=4', link: 'https://github.com/Azure/azure-cli/releases' },
+        ];
+
+        const [eolResults, cloudEolResults, ghSdkResults, sqliteTags, orData, hfVideo, hfImage, pypiResults] = await Promise.all([
+          Promise.all(eolSpecs.map(s => getJson(s.url, s.title))),
+          Promise.all(cloudEolSpecs.map(s => getJson(s.url, s.title))),
+          Promise.all(ghSdkSpecs.map(s => getJson(s.url, s.title))),
+          getJson('https://api.github.com/repos/sqlite/sqlite/tags?per_page=4', 'SQLite'),
+          getJson('https://openrouter.ai/api/v1/models', 'AI Models'),
+          getJson('https://huggingface.co/api/models?pipeline_tag=text-to-video&sort=lastModified&direction=-1&limit=4', 'HF Video'),
+          getJson('https://huggingface.co/api/models?pipeline_tag=text-to-image&sort=lastModified&direction=-1&limit=4', 'HF Image'),
+          Promise.all(pypiPkgs.map(pkg => getJson(`https://pypi.org/pypi/${pkg}/json`, pkg))),
+        ]);
+
+        if (!liveEnabled) return;
+
+        // 1. Render Runtimes & SQL DBs
+        els.liveRuntimesGrid.innerHTML = '';
+        eolSpecs.forEach((spec, i) => {
+          const data = eolResults[i];
+          const rows = Array.isArray(data)
+            ? data.slice(0, 4).map(v => ({
+                name: v.latest ? `${v.latest}` : `${v.cycle}`,
+                date: v.latestReleaseDate || v.releaseDate || '',
+                meta: v.eol ? `EOL ${String(v.eol).slice(0, 7)}` : '',
+              }))
+            : [];
+          els.liveRuntimesGrid.appendChild(renderVersionCard(spec.title, 'Official', rows, spec.link));
+        });
+        const sqliteRows = Array.isArray(sqliteTags)
+          ? sqliteTags.slice(0, 4).map(t => ({ name: String(t.name || '').replace(/^version-/, ''), date: 'GitHub tag' }))
+          : [];
+        els.liveRuntimesGrid.appendChild(renderVersionCard('SQLite', 'Tags', sqliteRows, 'https://www.sqlite.org/changes.html'));
+
+        // 2. Render Microsoft, AWS, GCP, Azure & Kubernetes
+        els.liveCloudGrid.innerHTML = '';
+        cloudEolSpecs.forEach((spec, i) => {
+          const data = cloudEolResults[i];
+          const rows = Array.isArray(data)
+            ? data.slice(0, 4).map(v => ({
+                name: v.latest ? `${v.cycle} (${v.latest})` : `${v.cycle}`,
+                date: v.latestReleaseDate || v.releaseDate || '',
+                meta: v.eol && v.eol !== false ? `EOL ${String(v.eol).slice(0, 7)}` : '',
+              }))
+            : [];
+          els.liveCloudGrid.appendChild(renderVersionCard(spec.title, 'Official', rows, spec.link));
+        });
+        ghSdkSpecs.forEach((spec, i) => {
+          const data = ghSdkResults[i];
+          const rows = Array.isArray(data)
+            ? data.slice(0, 4).map(rel => ({
+                name: rel.tag_name || rel.name || 'release',
+                date: String(rel.published_at || '').slice(0, 10),
+              }))
+            : [];
+          els.liveCloudGrid.appendChild(renderVersionCard(spec.title, 'GitHub', rows, spec.link));
+        });
+
+        // 3. Render Latest AI Models
+        els.liveModelsGrid.innerHTML = '';
+        const modelsList = (orData && Array.isArray(orData.data))
+          ? orData.data.filter(m => m.id && !m.id.includes(':batch') && !m.id.includes(':free'))
+          : [];
+        const topBy = (fn, n = 4) => modelsList.filter(fn).sort((a, b) => (b.created || 0) - (a.created || 0)).slice(0, n)
+          .map(m => ({ name: m.id.replace(/^(google|openai|anthropic)\//, ''), date: fmtUnixDate(m.created), meta: m.context_length ? `${Math.round(m.context_length / 1000)}k ctx` : '' }));
+
+        els.liveModelsGrid.appendChild(renderVersionCard('Google Gemini Models', 'Live', topBy(m => m.id.startsWith('google/gemini')), 'https://ai.google.dev/gemini-api/docs/models'));
+        els.liveModelsGrid.appendChild(renderVersionCard('OpenAI / ChatGPT Models', 'Live', topBy(m => m.id.startsWith('openai/')), 'https://platform.openai.com/docs/models'));
+        els.liveModelsGrid.appendChild(renderVersionCard('Anthropic Claude Models', 'Live', topBy(m => m.id.startsWith('anthropic/claude')), 'https://docs.anthropic.com/en/docs/about-claude/models/overview'));
+        els.liveModelsGrid.appendChild(renderVersionCard('Image Generation (API)', 'Live', topBy(m => ((m.architecture && m.architecture.output_modalities) || []).includes('image') && !m.id.startsWith('openrouter/')), 'https://openrouter.ai/models'));
+
+        const imgHfRows = Array.isArray(hfImage)
+          ? hfImage.slice(0, 4).map(m => ({ name: m.id, date: String(m.lastModified || '').slice(0, 10) }))
+          : [];
+        els.liveModelsGrid.appendChild(renderVersionCard('Open Image Models (HF)', 'HF Hub', imgHfRows, 'https://huggingface.co/models?pipeline_tag=text-to-image'));
+
+        const vidHfRows = Array.isArray(hfVideo)
+          ? hfVideo.slice(0, 4).map(m => ({ name: m.id, date: String(m.lastModified || '').slice(0, 10) }))
+          : [];
+        els.liveModelsGrid.appendChild(renderVersionCard('Open Video Models (HF)', 'HF Hub', vidHfRows, 'https://huggingface.co/models?pipeline_tag=text-to-video'));
+
+        // 3. Render PyPI Packages (latest 4 versions + upload dates)
+        els.livePypiGrid.innerHTML = '';
+        pypiPkgs.forEach((pkg, i) => {
+          const data = pypiResults[i];
+          let rows = [];
+          if (data && data.releases) {
+            const entries = Object.entries(data.releases)
+              .filter(([ver, files]) => Array.isArray(files) && files.length > 0 && !/[a-zA-Z]/.test(ver))
+              .map(([ver, files]) => ({ name: ver, date: String(files[0].upload_time_iso_8601 || '').slice(0, 10) }))
+              .sort((a, b) => b.date.localeCompare(a.date))
+              .slice(0, 4);
+            rows = entries;
+          }
+          els.livePypiGrid.appendChild(renderVersionCard(pkg, 'PyPI', rows, `https://pypi.org/project/${pkg}/`));
+        });
+
+        liveLoadedThisPage = true;
+        els.liveLastUpdated.textContent = `Last fetched: ${new Date().toLocaleString()} (will refresh next time you refresh the page).`;
+        if (errors.length) {
+          els.liveErrorBox.classList.remove('hidden');
+          els.liveErrorBox.textContent = 'Some sources could not be reached: ' + errors.join(' | ');
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        els.liveErrorBox.classList.remove('hidden');
+        els.liveErrorBox.textContent = 'Could not fetch live updates: ' + err.message;
+      } finally {
+        liveAbort = null;
+      }
+    }
+
+    function renderTraceStep(index) {
+      if (!traceSteps.length) return;
+      traceIdx = Math.max(0, Math.min(traceSteps.length - 1, index));
+      const s = traceSteps[traceIdx];
+      els.traceStepLabel.textContent = `${traceIdx + 1} / ${traceSteps.length}`;
+      els.traceSlider.value = String(traceIdx);
+      els.traceCurrentLine.textContent = `Line ${s.line}: ${s.code}`;
+      els.traceVarsTable.innerHTML = '';
+      const entries = Object.entries(s.vars || {});
+      if (!entries.length) {
+        els.traceVarsTable.innerHTML = '<tr><td class="text-slate-500 py-1">(No user variables yet)</td></tr>';
+      } else {
+        entries.forEach(([k, v]) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td class="py-1 pr-2 text-indigo-300 font-semibold align-top">${escapeHtml(k)}</td><td class="py-1 text-emerald-200 break-all">${escapeHtml(v)}</td>`;
+          els.traceVarsTable.appendChild(tr);
+        });
+      }
+      els.tracePrevBtn.disabled = traceIdx === 0;
+      els.traceFirstBtn.disabled = traceIdx === 0;
+      els.traceNextBtn.disabled = traceIdx === traceSteps.length - 1;
+      els.traceLastBtn.disabled = traceIdx === traceSteps.length - 1;
+    }
+
+    async function initPyodide() {
+      try {
+        pyodide = await loadPyodide();
+        els.runtimeStatus.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Python ready';
+        els.runtimeStatus.className = 'hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 whitespace-nowrap shrink-0';
+        els.mobileRuntimeText.textContent = 'Python ready';
+        els.runCodeBtn.disabled = false;
+        els.traceCodeBtn.disabled = false;
+      } catch (err) {
+        els.runtimeStatus.textContent = 'Python offline';
+        els.mobileRuntimeText.textContent = 'Python load error';
+        els.outputConsole.textContent = 'Could not load Pyodide (check internet connection): ' + err;
+      }
+    }
+
+    let loadedPyPackages = new Set();
+
+    async function ensurePackagesForCode(code) {
+      if (!pyodide) return;
+      const needed = [];
+      if (/\bsqlite3\b/.test(code) && !loadedPyPackages.has('sqlite3')) {
+        needed.push('sqlite3');
+      }
+      if (needed.length) {
+        els.outputConsole.textContent = `Loading browser module (${needed.join(', ')})...`;
+        await pyodide.loadPackage(needed);
+        needed.forEach(p => loadedPyPackages.add(p));
+      }
+    }
+
+    async function runPython() {
+      if (!pyodide) return;
+      els.runCodeBtn.disabled = true;
+      els.traceCodeBtn.disabled = true;
+      els.outputConsole.textContent = 'Running...';
+      els.errorTranslator.classList.add('hidden');
+      const t0 = performance.now();
+      try {
+        await ensurePackagesForCode(els.codeEditor.value);
+        pyodide.runPython('import sys, io\nsys.settrace(None)\nsys.stdout = io.StringIO()\nsys.stderr = io.StringIO()');
+        await pyodide.runPythonAsync(els.codeEditor.value);
+        const stdout = pyodide.runPython('sys.stdout.getvalue()');
+        const stderr = pyodide.runPython('sys.stderr.getvalue()');
+        const ms = (performance.now() - t0).toFixed(0);
+        els.execTimer.textContent = `${ms} ms`;
+        els.execTimer.classList.remove('hidden');
+        els.outputConsole.textContent = (stdout + (stderr ? '\n' + stderr : '')).trim() || '(Finished with no printed output)';
+      } catch (err) {
+        const ms = (performance.now() - t0).toFixed(0);
+        els.execTimer.textContent = `${ms} ms (error)`;
+        els.execTimer.classList.remove('hidden');
+        let capturedOut = '';
+        let capturedErr = '';
+        try {
+          capturedOut = pyodide.runPython('sys.stdout.getvalue()') || '';
+          capturedErr = pyodide.runPython('sys.stderr.getvalue()') || '';
+        } catch {}
+        const errText = [capturedErr, err && err.message, err && err.type].filter(Boolean).join('\n').trim() || String(err);
+        els.outputConsole.textContent = (capturedOut ? capturedOut.trimEnd() + '\n\n' : '') + 'Error:\n' + errText;
+        const hint = translatePythonError(errText);
+        els.errorTranslatorTenglish.textContent = hint.te;
+        els.errorTranslatorEnglish.textContent = hint.en;
+        els.errorTranslator.classList.remove('hidden');
+      } finally {
+        els.runCodeBtn.disabled = false;
+        els.traceCodeBtn.disabled = false;
+      }
+    }
+
+    async function tracePython() {
+      if (!pyodide) return;
+      els.runCodeBtn.disabled = true;
+      els.traceCodeBtn.disabled = true;
+      els.tracePanel.classList.remove('hidden');
+      els.traceCurrentLine.textContent = 'Tracing...';
+      els.errorTranslator.classList.add('hidden');
+
+      const codeText = els.codeEditor.value;
+      const linesJson = JSON.stringify(codeText.split('\n'));
+      const userCodeJson = JSON.stringify(codeText);
+
+      const tracerScript = [
+        'import sys, io, json',
+        '__trace_steps = []',
+        '__user_lines = ' + linesJson,
+        '__user_code = ' + userCodeJson,
+        'def __safe_repr(v):',
+        '    try:',
+        '        return repr(v)[:60]',
+        '    except Exception:',
+        '        return "<obj>"',
+        'def __tracer(frame, event, arg):',
+        '    if frame.f_code.co_filename == "<user_lab>" and event == "line" and len(__trace_steps) < 120:',
+        '        ln = frame.f_lineno',
+        '        src = __user_lines[ln - 1] if 1 <= ln <= len(__user_lines) else ""',
+        '        snap = {k: __safe_repr(v) for k, v in frame.f_locals.items() if not k.startswith("__") and not callable(v)}',
+        '        __trace_steps.append({"line": ln, "code": src, "vars": snap})',
+        '    return __tracer',
+        'sys.stdout = io.StringIO()',
+        'sys.stderr = io.StringIO()',
+        '__compiled = compile(__user_code, "<user_lab>", "exec")',
+        '__ns = {}',
+        'sys.settrace(__tracer)',
+        'try:',
+        '    exec(__compiled, __ns)',
+        'finally:',
+        '    sys.settrace(None)',
+        '__out = sys.stdout.getvalue()',
+        '__err = sys.stderr.getvalue()',
+        'json.dumps(__trace_steps)'
+      ].join('\n');
+
+      try {
+        await ensurePackagesForCode(codeText);
+        const jsonText = await pyodide.runPythonAsync(tracerScript);
+        const stdout = pyodide.runPython('__out');
+        const stderr = pyodide.runPython('__err');
+        els.outputConsole.textContent = (stdout + (stderr ? '\n' + stderr : '')).trim() || '(No output)';
+        traceSteps = JSON.parse(jsonText || '[]');
+        els.traceSlider.max = String(Math.max(0, traceSteps.length - 1));
+        els.traceOutput.textContent = traceSteps.length
+          ? traceSteps.map((s, i) => `#${i + 1} Line ${s.line}: ${JSON.stringify(s.vars)}`).join('\n')
+          : '(No line events traced)';
+        if (traceSteps.length) renderTraceStep(0);
+        else {
+          els.traceStepLabel.textContent = '0 / 0';
+          els.traceCurrentLine.textContent = 'No traceable lines (async/top-level await snippets run best with Run button).';
+          els.traceVarsTable.innerHTML = '';
+        }
+      } catch (err) {
+        traceSteps = [];
+        let capturedErr = '';
+        try { capturedErr = pyodide.runPython('sys.stderr.getvalue()') || ''; } catch {}
+        const errText = [capturedErr, err && err.message, err && err.type].filter(Boolean).join('\n').trim() || String(err);
+        els.traceCurrentLine.textContent = 'Trace stopped:\n' + errText;
+        const hint = translatePythonError(errText);
+        els.errorTranslatorTenglish.textContent = hint.te;
+        els.errorTranslatorEnglish.textContent = hint.en;
+        els.errorTranslator.classList.remove('hidden');
+      } finally {
+        els.runCodeBtn.disabled = false;
+        els.traceCodeBtn.disabled = false;
+      }
+    }
+
+    function renderCheatSheet() {
+      els.cheatTabs.innerHTML = '';
+      Object.keys(CHEAT_DATA).forEach(tab => {
+        const b = document.createElement('button');
+        b.textContent = tab;
+        b.className = 'px-2.5 py-1 text-xs font-semibold rounded-full transition ' +
+          (tab === activeCheatTab
+            ? 'bg-indigo-600 text-white'
+            : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700');
+        b.onclick = () => { activeCheatTab = tab; renderCheatSheet(); };
+        els.cheatTabs.appendChild(b);
+      });
+      els.cheatContent.innerHTML = (CHEAT_DATA[activeCheatTab] || []).map(item =>
+        `<div class="space-y-1.5">` +
+        `<h4 class="font-bold text-slate-800 dark:text-slate-100">${escapeHtml(item.title)}</h4>` +
+        `<pre class="p-3 rounded-xl bg-[#070b14] text-emerald-300 font-mono text-xs overflow-x-auto border border-slate-800">${escapeHtml(item.code)}</pre>` +
+        `</div>`
+      ).join('');
+    }
+
+    function toggleCheatDrawer(open) {
+      els.cheatBackdrop.classList.toggle('hidden', !open);
+      els.cheatDrawer.classList.toggle('translate-x-full', !open);
+      if (open) renderCheatSheet();
+    }
+
+    function closeMobileSidebar() {
+      if (window.innerWidth < 1024) {
+        els.sidebar.classList.add('hidden');
+        els.sidebar.classList.remove('mobile-open');
+        els.sidebarBackdrop.classList.add('hidden');
+      }
+    }
+
+    function flashBtn(btn, label, oldLabel) {
+      btn.textContent = label;
+      setTimeout(() => { btn.textContent = oldLabel; }, 1200);
+    }
+
+    async function safeCopy(text, btn, oldLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+        flashBtn(btn, 'Copied!', oldLabel);
+      } catch {
+        flashBtn(btn, 'Copy failed', oldLabel);
+      }
+    }
+
+    async function loadSyllabus() {
+      try {
+        const res = await fetch('./syllabus.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.title) els.siteTitle.textContent = data.title;
+        modules = normalizeSyllabus(data);
+        allLessons = modules.flatMap(m => m.lessons);
+        saveProgress();
+        if (allLessons.length > 0) selectLessonIndex(0);
+      } catch (err) {
+        els.errorBanner.classList.remove('hidden');
+        els.errorBanner.textContent = 'Could not load syllabus.json: ' + err.message + '. Make sure you run `py -m http.server 8000` inside C:\\Users\\Alien\\Documents\\python-lab.';
+      }
+    }
+
+    // Event bindings
+    els.themeToggle.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    els.toggleSidebarBtn.onclick = () => {
+      if (window.innerWidth < 1024) {
+        const opening = els.sidebar.classList.contains('hidden');
+        els.sidebar.classList.toggle('hidden', !opening);
+        els.sidebar.classList.toggle('mobile-open', opening);
+        els.sidebarBackdrop.classList.toggle('hidden', !opening);
+      } else {
+        els.sidebar.classList.toggle('lg:flex');
+      }
+    };
+    els.sidebarBackdrop.onclick = closeMobileSidebar;
+
+    els.searchInput.oninput = renderSidebar;
+    els.statusFilter.onchange = renderSidebar;
+    els.difficultyFilter.onchange = renderSidebar;
+    els.runtimeFilter.onchange = renderSidebar;
+    els.trackFilter.onchange = renderSidebar;
+    els.skipToSqlBtn.onclick = () => {
+      const sqlIdx = allLessons.findIndex(l => l._modId === 'm_sql');
+      if (sqlIdx >= 0) selectLessonIndex(sqlIdx);
+    };
+
+    els.liveRadarBtn.onclick = () => {
+      if (!liveEnabled) {
+        els.liveModal.classList.remove('hidden');
+      } else {
+        showLiveView();
+        if (!liveLoadedThisPage) fetchLiveRadarData();
+      }
+    };
+    els.liveModalClose.onclick = () => els.liveModal.classList.add('hidden');
+    els.liveModalCancel.onclick = () => els.liveModal.classList.add('hidden');
+    els.liveModalConfirm.onclick = () => {
+      els.liveModal.classList.add('hidden');
+      liveEnabled = true;
+      liveLoadedThisPage = false;
+      localStorage.setItem(LIVE_KEY, 'on');
+      showLiveView();
+      fetchLiveRadarData();
+    };
+    els.liveToggleInsideBtn.onclick = () => {
+      if (liveEnabled) {
+        turnOffLiveRadar();
+      } else {
+        els.liveModal.classList.remove('hidden');
+      }
+    };
+    els.liveBackBtn.onclick = showLessonView;
+    els.setupBtn.onclick = showSetupView;
+    els.setupBackBtn.onclick = showLessonView;
+    els.copyAuditBtn.onclick = () => safeCopy(FULL_AUDIT_CMD, els.copyAuditBtn, 'Copy All-in-One Check Command');
+    els.roadmapBtn.onclick = showRoadmapView;
+    els.backToLessonBtn.onclick = showLessonView;
+    els.cheatSheetBtn.onclick = () => toggleCheatDrawer(true);
+    els.closeCheatBtn.onclick = () => toggleCheatDrawer(false);
+    els.cheatBackdrop.onclick = () => toggleCheatDrawer(false);
+
+    els.prevLessonBtn.onclick = () => { if (currentIndex > 0) selectLessonIndex(currentIndex - 1); };
+    els.nextLessonBtn.onclick = () => { if (currentIndex < allLessons.length - 1) selectLessonIndex(currentIndex + 1); };
+    els.bookmarkBtn.onclick = () => {
+      if (currentIndex < 0) return;
+      const key = allLessons[currentIndex]._key;
+      if (bookmarks.has(key)) bookmarks.delete(key);
+      else bookmarks.add(key);
+      localStorage.setItem(BOOKMARKS_KEY, JSON.stringify([...bookmarks]));
+      els.bookmarkBtn.innerHTML = bookmarks.has(key) ? '&#9733; Saved' : '&#9734; Save';
+      els.bookmarkBtn.classList.toggle('text-amber-500', bookmarks.has(key));
+      renderSidebar();
+    };
+    els.completeCheckbox.onchange = (e) => {
+      if (currentIndex < 0) return;
+      const key = allLessons[currentIndex]._key;
+      if (e.target.checked) completed.add(key);
+      else completed.delete(key);
+      saveProgress();
+      renderSidebar();
+    };
+    els.quizCheckCheckbox.onchange = (e) => {
+      if (currentIndex < 0) return;
+      const key = allLessons[currentIndex]._key;
+      if (e.target.checked) quizChecked.add(key);
+      else quizChecked.delete(key);
+      localStorage.setItem(QUIZ_KEY, JSON.stringify([...quizChecked]));
+    };
+    els.resetProgressBtn.onclick = () => {
+      if (!confirm('Reset all completed lessons, quiz scores, bookmarks, checklists, and personal notes?')) return;
+      completed.clear(); quizChecked.clear(); bookmarks.clear();
+      notesMap = {}; quizScores = {}; checklistState = {}; setupDone = new Set(['sqlite']);
+      [PROGRESS_KEY, QUIZ_KEY, NOTES_KEY, QUIZ_SCORES_KEY, BOOKMARKS_KEY, CHECKLIST_KEY, SETUP_KEY].forEach(k => localStorage.removeItem(k));
+      saveProgress();
+      if (currentIndex >= 0) selectLessonIndex(currentIndex);
+    };
+    els.lessonNotes.oninput = () => {
+      if (currentIndex < 0) return;
+      notesMap[allLessons[currentIndex]._key] = els.lessonNotes.value;
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notesMap));
+      els.noteStatus.textContent = 'Saved just now';
+    };
+
+    els.copyPipBtn.onclick = () => safeCopy(els.pipCmdText.textContent, els.copyPipBtn, 'Copy Command');
+    els.copyExampleBtn.onclick = () => safeCopy(els.codeExample.textContent, els.copyExampleBtn, 'Copy');
+    els.copyEditorBtn.onclick = () => safeCopy(els.codeEditor.value, els.copyEditorBtn, 'Copy Code');
+    els.loadExampleBtn.onclick = () => { if (currentIndex >= 0) els.codeEditor.value = allLessons[currentIndex].code_example || ''; };
+    els.loadSolutionTopBtn.onclick = () => { if (currentIndex >= 0) els.codeEditor.value = allLessons[currentIndex].solution_code || ''; };
+    els.resetCodeBtn.onclick = () => {
+      if (currentIndex >= 0) els.codeEditor.value = allLessons[currentIndex].code_example || '';
+      els.outputConsole.textContent = 'Reset to reference example.';
+      els.execTimer.classList.add('hidden');
+      els.errorTranslator.classList.add('hidden');
+      els.tracePanel.classList.add('hidden');
+    };
+    els.clearOutputBtn.onclick = () => {
+      els.outputConsole.textContent = '';
+      els.execTimer.classList.add('hidden');
+      els.errorTranslator.classList.add('hidden');
+    };
+
+    els.stepTipBtn.onclick = () => els.tipPanel.classList.toggle('hidden');
+    els.stepStarterBtn.onclick = () => els.starterPanel.classList.toggle('hidden');
+    els.stepSolutionBtn.onclick = () => els.solutionPanel.classList.toggle('hidden');
+    els.loadStarterBtn.onclick = () => { els.codeEditor.value = els.starterCode.textContent; };
+    els.loadSolutionBtn.onclick = () => { if (currentIndex >= 0) els.codeEditor.value = allLessons[currentIndex].solution_code || ''; };
+
+    els.traceFirstBtn.onclick = () => renderTraceStep(0);
+    els.tracePrevBtn.onclick = () => renderTraceStep(traceIdx - 1);
+    els.traceNextBtn.onclick = () => renderTraceStep(traceIdx + 1);
+    els.traceLastBtn.onclick = () => renderTraceStep(traceSteps.length - 1);
+    els.traceSlider.oninput = (e) => renderTraceStep(Number(e.target.value));
+
+    els.runCodeBtn.onclick = runPython;
+    els.traceCodeBtn.onclick = tracePython;
+    els.codeEditor.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        runPython();
+      }
+    });
+
+    updateLiveUI();
+    loadSyllabus();
+    initPyodide();
+    // If user explicitly left Live Updates ON, fetch ONCE on page refresh only (no polling!)
+    if (liveEnabled) {
+      fetchLiveRadarData();
+    }
+  </script>
+</body>
+</html>
