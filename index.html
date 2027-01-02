@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Python to AI Engineer - Interactive Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='50%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='800' fill='white'%3EAI%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -78,10 +79,10 @@
 
     <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-between sm:justify-end">
       <!-- AI Engineer Readiness Meter -->
-      <div class="hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-        <div class="text-[11px] leading-none">
+      <div class="hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shrink-0">
+        <div class="text-[11px] leading-none whitespace-nowrap">
           <span class="font-semibold text-slate-500 dark:text-slate-400 block">Readiness</span>
-          <span id="progressBadge" class="font-bold text-slate-800 dark:text-slate-100">0 / 0 (0%)</span>
+          <span id="progressBadge" class="font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">0 / 0 (0%)</span>
         </div>
         <div class="w-24 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
           <div id="overallBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -101,6 +102,10 @@
       </button>
       <button id="roadmapBtn" class="px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">
         Roadmap
+      </button>
+      <button id="automationBtn" class="px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800 transition whitespace-nowrap flex items-center gap-1">
+        <span>AI Automation</span>
+        <span class="px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide rounded-full bg-amber-200/80 text-amber-950 dark:bg-amber-800/80 dark:text-amber-100 leading-none">2027</span>
       </button>
       <button id="cheatSheetBtn" class="px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800 transition whitespace-nowrap">
         Cheat Sheet
@@ -384,6 +389,84 @@
 
         <div id="roadmapStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
         <div id="roadmapGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- AI AUTOMATION & CLAUDE CODE (2027) TAB VIEW -->
+      <section id="automationView" class="hidden space-y-5">
+        <div class="rounded-2xl bg-gradient-to-br from-amber-50 via-white to-indigo-50 dark:from-[#161c2e] dark:via-[#111827] dark:to-[#13202d] border border-amber-200/80 dark:border-amber-800/50 p-4 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="min-w-0 max-w-3xl space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-700">Separate 2027 Track</span>
+                <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">Source: <span id="autoSourceCreator">@kamranaiinsights</span> &bull; 27h+ Video Course</span>
+              </div>
+              <h2 id="autoHeading" class="text-2xl sm:text-3xl font-extrabold tracking-tight">AI Automation &amp; Claude Code (2027)</h2>
+              <p id="autoSubtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Tenglish-first interactive guide for n8n workflows, Voice &amp; WhatsApp agents, AI avatars/media, Claude Code, MCP, and client systems. Progress here is tracked separately from your 122-lesson Python Lab readiness score.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a id="autoWatchFullLink" href="https://www.youtube.com/watch?v=e5ExoaAJtxc" target="_blank" rel="noopener noreferrer"
+                class="px-3.5 py-2 text-xs font-bold rounded-lg bg-red-600 hover:bg-red-700 text-white transition flex items-center gap-1.5 shadow-sm">
+                <span>&#9654; Watch Full Video</span>
+                <span>&#8599;</span>
+              </a>
+              <button id="automationBackBtn" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition">
+                &larr; Back to Python Lab
+              </button>
+            </div>
+          </div>
+
+          <div id="autoStats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5"></div>
+
+          <div class="mt-4 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <span id="autoProgressLabel">AI Automation Progress: 0 / 0 completed</span>
+              <span id="autoProgressPct">0%</span>
+            </div>
+            <div class="h-2 bg-white/80 dark:bg-slate-800 rounded-full overflow-hidden border border-amber-200/70 dark:border-slate-700">
+              <div id="autoProgressBar" class="h-full bg-gradient-to-r from-amber-500 via-orange-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters & Module Pills -->
+        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-3.5 sm:p-4 space-y-3 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input id="autoSearchInput" type="search" placeholder="Search n8n, Claude Code, RAG, Voice, WhatsApp, Veo 3..."
+              class="flex-1 min-w-[200px] px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+            <select id="autoStatusFilter" aria-label="Filter automation topics by status"
+              class="px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+              <option value="all">All Topics</option>
+              <option value="todo">Not Done</option>
+              <option value="done">Completed</option>
+              <option value="new">Brand New Only</option>
+              <option value="pairs">Pairs with Python Lab</option>
+            </select>
+            <select id="autoLevelFilter" aria-label="Filter automation topics by difficulty"
+              class="px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+              <option value="all">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+            <button id="autoResetBtn" class="px-2.5 py-2 text-xs font-semibold rounded-lg border border-red-200 dark:border-red-900/70 text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/40 transition">
+              Reset Track
+            </button>
+          </div>
+          <div id="autoModulePills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="autoErrorBox" class="hidden p-4 rounded-xl bg-red-100 text-red-900 dark:bg-red-950/60 dark:text-red-200 border border-red-300 dark:border-red-800 text-xs sm:text-sm"></div>
+
+        <!-- 2-Column Workspace: Topic List + Sticky Detail Panel -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+          <div id="autoTopicList" class="xl:col-span-5 space-y-4"></div>
+
+          <div id="autoDetailPanel" class="xl:col-span-7 xl:sticky xl:top-[76px] rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+            <div class="text-sm text-slate-500 dark:text-slate-400">Select a topic from the list to view its Tenglish explanation, timestamp jump link, checklist &amp; related Python Lab lessons.</div>
+          </div>
+        </div>
       </section>
 
       <!-- LESSON VIEW -->
@@ -711,6 +794,10 @@
     const LIVE_KEY = 'python_lab_live_radar_v1';
     const READ_KEY = 'python_lab_read_v1';
     const STREAK_KEY = 'python_lab_streak_v1';
+    // Separate keys for AI Automation (2027) tab (keeps 122-lesson readiness untouched)
+    const AUTO_DONE_KEY = 'python_lab_automation_done_v1';
+    const AUTO_CHECK_KEY = 'python_lab_automation_checklist_v1';
+    const AUTO_NOTES_KEY = 'python_lab_automation_notes_v1';
 
     // Public Supabase config (safe for frontend when RLS is enabled — NEVER use service_role key!)
     const SUPABASE_URL = 'https://bxiewgqejjtaqybpmmln.supabase.co';
@@ -833,6 +920,13 @@
     let setupDone = new Set(JSON.parse(localStorage.getItem(SETUP_KEY) || '["sqlite"]'));
     let readLessons = new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]'));
     let streakData = JSON.parse(localStorage.getItem(STREAK_KEY) || '{"days":0,"last":null}');
+    let autoData = null;
+    let autoAllTopics = [];
+    let autoSelectedId = null;
+    let autoActiveModule = 'all';
+    let autoDone = new Set(JSON.parse(localStorage.getItem(AUTO_DONE_KEY) || '[]'));
+    let autoChecklist = JSON.parse(localStorage.getItem(AUTO_CHECK_KEY) || '{}');
+    let autoNotes = JSON.parse(localStorage.getItem(AUTO_NOTES_KEY) || '{}');
     let currentUser = null;
     let currentProfile = null;
     let authMode = 'signin';
@@ -862,6 +956,25 @@
       resetProgressBtn: el('resetProgressBtn'),
       errorBanner: el('errorBanner'),
       roadmapBtn: el('roadmapBtn'),
+      automationBtn: el('automationBtn'),
+      automationView: el('automationView'),
+      automationBackBtn: el('automationBackBtn'),
+      autoHeading: el('autoHeading'),
+      autoSubtitle: el('autoSubtitle'),
+      autoSourceCreator: el('autoSourceCreator'),
+      autoWatchFullLink: el('autoWatchFullLink'),
+      autoStats: el('autoStats'),
+      autoProgressLabel: el('autoProgressLabel'),
+      autoProgressPct: el('autoProgressPct'),
+      autoProgressBar: el('autoProgressBar'),
+      autoSearchInput: el('autoSearchInput'),
+      autoStatusFilter: el('autoStatusFilter'),
+      autoLevelFilter: el('autoLevelFilter'),
+      autoResetBtn: el('autoResetBtn'),
+      autoModulePills: el('autoModulePills'),
+      autoErrorBox: el('autoErrorBox'),
+      autoTopicList: el('autoTopicList'),
+      autoDetailPanel: el('autoDetailPanel'),
       profileBtn: el('profileBtn'),
       profileBtnDot: el('profileBtnDot'),
       profileBtnLabel: el('profileBtnLabel'),
@@ -1327,6 +1440,8 @@
       els.roadmapView.classList.add('hidden');
       els.setupView.classList.add('hidden');
       els.liveView.classList.add('hidden');
+      els.automationView.classList.add('hidden');
+      setAutoTabActive(false);
       els.profileView.classList.remove('hidden');
       renderProfileView();
       checkGoogleProvider();
@@ -1670,6 +1785,8 @@
       els.liveView.classList.add('hidden');
       els.lessonView.classList.add('hidden');
       els.roadmapView.classList.add('hidden');
+      els.automationView.classList.add('hidden');
+      setAutoTabActive(false);
       els.setupView.classList.remove('hidden');
 
       const total = SETUP_ITEMS.length;
@@ -1761,6 +1878,8 @@
       els.liveView.classList.add('hidden');
       els.setupView.classList.add('hidden');
       els.lessonView.classList.add('hidden');
+      els.automationView.classList.add('hidden');
+      setAutoTabActive(false);
       els.roadmapView.classList.remove('hidden');
       els.roadmapHeading.textContent = `Study Roadmap (${modules.length} Modules)`;
       const total = allLessons.length;
@@ -1813,6 +1932,8 @@
       els.liveView.classList.add('hidden');
       els.setupView.classList.add('hidden');
       els.roadmapView.classList.add('hidden');
+      els.automationView.classList.add('hidden');
+      setAutoTabActive(false);
       els.lessonView.classList.remove('hidden');
     }
 
@@ -1834,6 +1955,8 @@
       els.lessonView.classList.add('hidden');
       els.roadmapView.classList.add('hidden');
       els.setupView.classList.add('hidden');
+      els.automationView.classList.add('hidden');
+      setAutoTabActive(false);
       els.liveView.classList.remove('hidden');
       updateLiveUI();
     }
@@ -2248,6 +2371,380 @@
       }
     }
 
+    // =========================================================================
+    // AI AUTOMATION & CLAUDE CODE (2027) TAB
+    // =========================================================================
+    const AUTO_ACCENTS = {
+      indigo: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800',
+      pink: 'bg-pink-100 text-pink-800 dark:bg-pink-950/70 dark:text-pink-300 border-pink-200 dark:border-pink-800',
+      amber: 'bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+      emerald: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+      violet: 'bg-violet-100 text-violet-800 dark:bg-violet-950/70 dark:text-violet-300 border-violet-200 dark:border-violet-800',
+      sky: 'bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-300 border-sky-200 dark:border-sky-800',
+    };
+
+    function formatAutoText(text) {
+      return formatInlineCode(text).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    }
+
+    function setAutoTabActive(active) {
+      els.automationBtn.classList.toggle('ring-2', active);
+      els.automationBtn.classList.toggle('ring-amber-500', active);
+    }
+
+    function openPythonLessonById(lessonId) {
+      const idx = allLessons.findIndex(l => l.id === lessonId);
+      showLessonView();
+      if (idx >= 0) {
+        selectLessonIndex(idx);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function loadAutomation() {
+      try {
+        const res = await fetch('./automation.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        autoData = await res.json();
+        autoAllTopics = [];
+        (autoData.modules || []).forEach((mod, mi) => {
+          (mod.topics || []).forEach(t => {
+            autoAllTopics.push({ ...t, _modId: mod.id, _modName: mod.name, _modShort: mod.short_label, _modIndex: mi, _accent: mod.accent || 'amber' });
+          });
+        });
+        if (!autoSelectedId && autoAllTopics.length) autoSelectedId = autoAllTopics[0].id;
+        if (autoData.title) els.autoHeading.textContent = autoData.title;
+        if (autoData.subtitle) els.autoSubtitle.textContent = autoData.subtitle;
+        if (autoData.source?.creator) els.autoSourceCreator.textContent = autoData.source.creator;
+        if (autoData.source?.url) els.autoWatchFullLink.href = autoData.source.url;
+        els.autoErrorBox.classList.add('hidden');
+        if (!els.automationView.classList.contains('hidden')) renderAutomationView();
+      } catch (err) {
+        els.autoErrorBox.classList.remove('hidden');
+        els.autoErrorBox.textContent = 'Could not load automation.json: ' + err.message;
+      }
+    }
+
+    function getFilteredAutoTopics() {
+      const q = (els.autoSearchInput.value || '').trim().toLowerCase();
+      const status = els.autoStatusFilter.value;
+      const level = els.autoLevelFilter.value;
+      return autoAllTopics.filter(t => {
+        if (autoActiveModule !== 'all' && t._modId !== autoActiveModule) return false;
+        if (status === 'done' && !autoDone.has(t.id)) return false;
+        if (status === 'todo' && autoDone.has(t.id)) return false;
+        if (status === 'new' && t.overlap !== 'new') return false;
+        if (status === 'pairs' && t.overlap !== 'pairs') return false;
+        if (level !== 'all' && t.difficulty !== level) return false;
+        if (q) {
+          const hay = [
+            t.id, t.title, t._modName, t.summary_en, t.timestamp,
+            ...(t.tools || []),
+            t.tenglish?.what_it_is || '',
+            t.tenglish?.how_it_helps || '',
+            ...(t.related_lessons || []).map(r => r.id + ' ' + r.title),
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAutomationStatsAndPills() {
+      const mods = autoData?.modules || [];
+      const total = autoAllTopics.length;
+      const doneCnt = autoAllTopics.filter(t => autoDone.has(t.id)).length;
+      const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+      const linkedUnique = new Set(autoAllTopics.flatMap(t => (t.related_lessons || []).map(r => r.id))).size;
+
+      els.autoStats.innerHTML = [
+        { k: 'Modules', v: mods.length, sub: '6 curated groups' },
+        { k: 'Topics', v: total, sub: 'Timestamped chapters' },
+        { k: 'Completed', v: `${doneCnt} / ${total}`, sub: `${pct}% track done` },
+        { k: 'Linked Lab Lessons', v: linkedUnique, sub: 'Cross-linked to Python Lab' },
+      ].map(s =>
+        `<div class="p-3 rounded-xl bg-white/90 dark:bg-[#0f172a]/90 border border-slate-200/80 dark:border-slate-800">` +
+        `<p class="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400">${s.k}</p>` +
+        `<p class="text-xl font-extrabold mt-0.5 text-slate-900 dark:text-slate-100">${s.v}</p>` +
+        `<p class="text-[11px] text-slate-500 dark:text-slate-400">${s.sub}</p></div>`
+      ).join('');
+
+      els.autoProgressLabel.textContent = `AI Automation Progress: ${doneCnt} / ${total} completed (separate from Python Lab 122-lesson score)`;
+      els.autoProgressPct.textContent = `${pct}%`;
+      els.autoProgressBar.style.width = `${pct}%`;
+
+      const pillDefs = [{ id: 'all', label: `All Modules (${total})` }].concat(
+        mods.map(m => {
+          const mc = (m.topics || []).filter(t => autoDone.has(t.id)).length;
+          return { id: m.id, label: `${m.short_label} (${mc}/${m.topics.length})` };
+        })
+      );
+      els.autoModulePills.innerHTML = '';
+      pillDefs.forEach(p => {
+        const btn = document.createElement('button');
+        const active = autoActiveModule === p.id;
+        btn.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full border transition ' + (
+          active
+            ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
+            : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400'
+        );
+        btn.textContent = p.label;
+        btn.onclick = () => { autoActiveModule = p.id; renderAutomationView(); };
+        els.autoModulePills.appendChild(btn);
+      });
+    }
+
+    function renderAutomationList(filtered) {
+      els.autoTopicList.innerHTML = '';
+      if (!filtered.length) {
+        els.autoTopicList.innerHTML =
+          `<div class="p-6 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-500 dark:text-slate-400">No topics match your filters. Try clearing the search or switching module pills.</div>`;
+        return;
+      }
+
+      const grouped = new Map();
+      filtered.forEach(t => {
+        if (!grouped.has(t._modId)) grouped.set(t._modId, { name: t._modName, short: t._modShort, accent: t._accent, idx: t._modIndex, items: [] });
+        grouped.get(t._modId).items.push(t);
+      });
+
+      grouped.forEach(group => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm';
+        const header = document.createElement('div');
+        header.className = 'px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-900/50';
+        const badgeCls = AUTO_ACCENTS[group.accent] || AUTO_ACCENTS.amber;
+        header.innerHTML =
+          `<div class="min-w-0">` +
+          `<span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border ${badgeCls}">Module ${group.idx + 1}</span>` +
+          `<h3 class="text-sm font-bold mt-1 truncate">${escapeHtml(group.name)}</h3>` +
+          `</div>` +
+          `<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">${group.items.length} ${group.items.length === 1 ? "topic" : "topics"}</span>`;
+        card.appendChild(header);
+
+        const list = document.createElement('div');
+        list.className = 'divide-y divide-slate-100 dark:divide-slate-800/80';
+        group.items.forEach(t => {
+          const isDone = autoDone.has(t.id);
+          const isSel = autoSelectedId === t.id;
+          const row = document.createElement('div');
+          row.className = 'px-3.5 py-3 flex items-start gap-2.5 cursor-pointer transition ' + (
+            isSel
+              ? 'bg-amber-50/90 dark:bg-amber-950/30 border-l-4 border-l-amber-500'
+              : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 border-l-4 border-l-transparent'
+          );
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = isDone;
+          cb.setAttribute("aria-label", `Mark ${t.title} complete`);
+          cb.className = 'mt-1 accent-emerald-600 w-3.5 h-3.5 shrink-0 cursor-pointer';
+          cb.onclick = (e) => e.stopPropagation();
+          cb.onchange = () => {
+            if (cb.checked) autoDone.add(t.id);
+            else autoDone.delete(t.id);
+            localStorage.setItem(AUTO_DONE_KEY, JSON.stringify([...autoDone]));
+            renderAutomationView();
+          };
+
+          const body = document.createElement('div');
+          body.className = 'min-w-0 flex-1 space-y-1';
+          const overlapBadge = t.overlap === 'pairs'
+            ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-300">Pairs with Lab</span>`
+            : `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">New</span>`;
+          body.innerHTML =
+            `<div class="flex items-start justify-between gap-2">` +
+            `<p class="text-xs sm:text-[13px] font-semibold leading-snug ${isDone ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}">` +
+            `<span class="font-mono text-[11px] text-amber-600 dark:text-amber-400 mr-1">${escapeHtml(t.id)}</span>${escapeHtml(t.title)}</p>` +
+            `</div>` +
+            `<div class="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">` +
+            `<span class="px-1.5 py-0.5 rounded bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300 font-mono">&#9654; ${escapeHtml(t.timestamp)}${t.duration_label ? ' &bull; ' + escapeHtml(t.duration_label) : ''}</span>` +
+            `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">${escapeHtml(t.difficulty)}</span>` +
+            overlapBadge +
+            `</div>`;
+
+          row.appendChild(cb);
+          row.appendChild(body);
+          row.onclick = () => {
+            autoSelectedId = t.id;
+            renderAutomationList(filtered);
+            renderAutomationDetail(filtered);
+            if (window.innerWidth < 1280) {
+              els.autoDetailPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          };
+          list.appendChild(row);
+        });
+        card.appendChild(list);
+        els.autoTopicList.appendChild(card);
+      });
+    }
+
+    function renderAutomationDetail(filtered) {
+      const pool = filtered.length ? filtered : autoAllTopics;
+      let idx = pool.findIndex(t => t.id === autoSelectedId);
+      if (idx < 0 && pool.length) {
+        idx = 0;
+        autoSelectedId = pool[0].id;
+      }
+      const t = pool[idx];
+      if (!t) {
+        els.autoDetailPanel.innerHTML = `<p class="text-xs text-slate-500">No topic selected.</p>`;
+        return;
+      }
+
+      const isDone = autoDone.has(t.id);
+      const badgeCls = AUTO_ACCENTS[t._accent] || AUTO_ACCENTS.amber;
+      const tg = t.tenglish || {};
+      const checklist = t.checklist || [];
+      const savedChecks = autoChecklist[t.id] || {};
+      const related = t.related_lessons || [];
+
+      els.autoDetailPanel.innerHTML = '';
+
+      // Top Header
+      const hdr = document.createElement('div');
+      hdr.className = 'space-y-3 border-b border-slate-200 dark:border-slate-800 pb-4';
+      hdr.innerHTML =
+        `<div class="flex flex-wrap items-center gap-2">` +
+        `<span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${badgeCls}">${escapeHtml(t._modName)}</span>` +
+        `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">${escapeHtml(t.difficulty)}</span>` +
+        `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${t.overlap === 'pairs' ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'}">${t.overlap === 'pairs' ? 'Pairs with Python Lab' : 'New from 2027 Video'}</span>` +
+        `</div>` +
+        `<h3 class="text-xl sm:text-2xl font-extrabold tracking-tight"><span class="font-mono text-amber-600 dark:text-amber-400 mr-1.5">${escapeHtml(t.id)}</span>${escapeHtml(t.title)}</h3>` +
+        `<div class="flex flex-wrap items-center justify-between gap-2">` +
+        `<a href="${escapeHtml(t.video_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-red-600 hover:bg-red-700 text-white transition">&#9654; Jump to ${escapeHtml(t.timestamp)}${t.duration_label ? ' (' + escapeHtml(t.duration_label) + ')' : ''} &#8599;</a>` +
+        `<div class="flex flex-wrap items-center gap-2">` +
+        `<button id="autoPrevBtn" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40" ${idx <= 0 ? 'disabled' : ''}>&larr; Prev</button>` +
+        `<button id="autoNextBtn" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40" ${idx >= pool.length - 1 ? 'disabled' : ''}>Next &rarr;</button>` +
+        `<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold rounded-lg bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 cursor-pointer select-none">` +
+        `<input id="autoDetailDoneCb" type="checkbox" class="accent-emerald-600 w-3.5 h-3.5" ${isDone ? 'checked' : ''} /> Mark Complete</label>` +
+        `</div></div>`;
+      els.autoDetailPanel.appendChild(hdr);
+
+      hdr.querySelector('#autoPrevBtn').onclick = () => { if (idx > 0) { autoSelectedId = pool[idx - 1].id; renderAutomationView(); } };
+      hdr.querySelector('#autoNextBtn').onclick = () => { if (idx < pool.length - 1) { autoSelectedId = pool[idx + 1].id; renderAutomationView(); } };
+      hdr.querySelector('#autoDetailDoneCb').onchange = (e) => {
+        if (e.target.checked) autoDone.add(t.id);
+        else autoDone.delete(t.id);
+        localStorage.setItem(AUTO_DONE_KEY, JSON.stringify([...autoDone]));
+        renderAutomationView();
+      };
+
+      // 4-part Tenglish Cards (matching Python Lab style!)
+      const tgWrap = document.createElement('div');
+      tgWrap.className = 'space-y-2.5';
+      tgWrap.innerHTML =
+        `<div class="flex items-center justify-between"><h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">Simple Explanation (Tenglish)</h4><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300">Telugu in English letters</span></div>` +
+        `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">` +
+        `<div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/60"><p class="text-[11px] font-extrabold text-indigo-700 dark:text-indigo-300 mb-1">1. Ee concept ante enti?</p><p class="text-xs sm:text-[13px] leading-relaxed">${formatAutoText(tg.what_it_is || '')}</p></div>` +
+        `<div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/60"><p class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300 mb-1">2. Real-world lo idi ela help avutundi?</p><p class="text-xs sm:text-[13px] leading-relaxed">${formatAutoText(tg.how_it_helps || '')}</p></div>` +
+        `<div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/60"><p class="text-[11px] font-extrabold text-amber-800 dark:text-amber-300 mb-1">3. Idi enduku important?</p><p class="text-xs sm:text-[13px] leading-relaxed">${formatAutoText(tg.why_it_matters || '')}</p></div>` +
+        `<div class="p-3 rounded-xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200/70 dark:border-violet-900/60"><p class="text-[11px] font-extrabold text-violet-700 dark:text-violet-300 mb-1">4. Deenitho em build cheyachu?</p><p class="text-xs sm:text-[13px] leading-relaxed">${formatAutoText(tg.what_you_can_build || '')}</p></div>` +
+        `</div>`;
+      els.autoDetailPanel.appendChild(tgWrap);
+
+      // Technical Summary (English) + Tool Tags
+      const sumBox = document.createElement('div');
+      sumBox.className = 'p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-2';
+      sumBox.innerHTML =
+        `<p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Technical Summary (English)</p>` +
+        `<p class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">${escapeHtml(t.summary_en || '')}</p>` +
+        `<div class="flex flex-wrap gap-1.5 pt-1">${(t.tools || []).map(tool => `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">${escapeHtml(tool)}</span>`).join('')}</div>`;
+      els.autoDetailPanel.appendChild(sumBox);
+
+      // Cross-linked Python Lab Lessons
+      if (related.length) {
+        const relBox = document.createElement('div');
+        relBox.className = 'p-3.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/70 space-y-2';
+        const titleEl = document.createElement('p');
+        titleEl.className = 'text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300';
+        titleEl.textContent = 'Practice the Code Side in Python AI Lab';
+        relBox.appendChild(titleEl);
+        const chips = document.createElement('div');
+        chips.className = 'flex flex-wrap gap-2';
+        related.forEach(rl => {
+          const btn = document.createElement('button');
+          btn.className = 'text-left px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-700 text-indigo-800 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition';
+          btn.innerHTML = `<span class="font-mono font-bold mr-1">${escapeHtml(rl.id)}</span>${escapeHtml(rl.title)} &rarr;`;
+          btn.onclick = () => openPythonLessonById(rl.id);
+          chips.appendChild(btn);
+        });
+        relBox.appendChild(chips);
+        els.autoDetailPanel.appendChild(relBox);
+      }
+
+      // Hands-On Action Checklist
+      if (checklist.length) {
+        const ckBox = document.createElement('div');
+        ckBox.className = 'space-y-2';
+        ckBox.innerHTML = `<p class="text-[11px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">Hands-On Action Checklist</p>`;
+        const ckList = document.createElement('div');
+        ckList.className = 'space-y-1.5';
+        checklist.forEach((text, i) => {
+          const lbl = document.createElement('label');
+          lbl.className = 'flex items-start gap-2 text-xs sm:text-sm cursor-pointer select-none p-2 rounded-lg bg-slate-50 dark:bg-slate-900/70 hover:bg-slate-100 dark:hover:bg-slate-800/70';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = Boolean(savedChecks[i]);
+          cb.className = 'mt-0.5 accent-violet-600 w-3.5 h-3.5 shrink-0';
+          cb.onchange = () => {
+            savedChecks[i] = cb.checked;
+            autoChecklist[t.id] = savedChecks;
+            localStorage.setItem(AUTO_CHECK_KEY, JSON.stringify(autoChecklist));
+          };
+          const sp = document.createElement('span');
+          sp.innerHTML = formatAutoText(text);
+          lbl.appendChild(cb);
+          lbl.appendChild(sp);
+          ckList.appendChild(lbl);
+        });
+        ckBox.appendChild(ckList);
+        els.autoDetailPanel.appendChild(ckBox);
+      }
+
+      // Personal Notes
+      const noteBox = document.createElement('div');
+      noteBox.className = 'space-y-1.5';
+      noteBox.innerHTML =
+        `<div class="flex items-center justify-between"><p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Personal Notes</p><span id="autoNoteStatus" class="text-[10px] text-slate-400">Saved locally</span></div>` +
+        `<textarea id="autoNoteInput" rows="3" placeholder="Write your prompt ideas, n8n workflow notes, or client takeaways..." class="w-full p-2.5 text-xs sm:text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/50"></textarea>`;
+      els.autoDetailPanel.appendChild(noteBox);
+      const ta = noteBox.querySelector('#autoNoteInput');
+      const ns = noteBox.querySelector('#autoNoteStatus');
+      ta.value = autoNotes[t.id] || '';
+      ta.oninput = () => {
+        autoNotes[t.id] = ta.value;
+        localStorage.setItem(AUTO_NOTES_KEY, JSON.stringify(autoNotes));
+        ns.textContent = 'Saved just now';
+      };
+    }
+
+    function renderAutomationView() {
+      if (!autoData) return;
+      renderAutomationStatsAndPills();
+      const filtered = getFilteredAutoTopics();
+      renderAutomationList(filtered);
+      renderAutomationDetail(filtered);
+    }
+
+    function showAutomationView() {
+      els.profileView.classList.add('hidden');
+      els.liveView.classList.add('hidden');
+      els.setupView.classList.add('hidden');
+      els.roadmapView.classList.add('hidden');
+      els.lessonView.classList.add('hidden');
+      els.automationView.classList.remove('hidden');
+      setAutoTabActive(true);
+      closeMobileSidebar();
+      if (autoData) {
+        renderAutomationView();
+      } else {
+        loadAutomation();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     async function loadSyllabus() {
       try {
         const res = await fetch('./syllabus.json', { cache: 'no-store' });
@@ -2412,6 +2909,17 @@
     els.copyAuditBtn.onclick = () => safeCopy(FULL_AUDIT_CMD, els.copyAuditBtn, 'Copy All-in-One Check Command');
     els.roadmapBtn.onclick = showRoadmapView;
     els.backToLessonBtn.onclick = showLessonView;
+    els.automationBtn.onclick = showAutomationView;
+    els.automationBackBtn.onclick = showLessonView;
+    els.autoSearchInput.oninput = () => renderAutomationView();
+    els.autoStatusFilter.onchange = () => renderAutomationView();
+    els.autoLevelFilter.onchange = () => renderAutomationView();
+    els.autoResetBtn.onclick = () => {
+      if (!confirm('Reset AI Automation (2027) completed topics, checklists & notes? Your Python Lab 122-lesson progress will NOT be touched.')) return;
+      autoDone.clear(); autoChecklist = {}; autoNotes = {};
+      [AUTO_DONE_KEY, AUTO_CHECK_KEY, AUTO_NOTES_KEY].forEach(k => localStorage.removeItem(k));
+      renderAutomationView();
+    };
     els.cheatSheetBtn.onclick = () => toggleCheatDrawer(true);
     els.closeCheatBtn.onclick = () => toggleCheatDrawer(false);
     els.cheatBackdrop.onclick = () => toggleCheatDrawer(false);
@@ -2503,6 +3011,7 @@
     updateLiveUI();
     updateProfileHeaderBtn();
     loadSyllabus();
+    loadAutomation();
     initPyodide();
     if (sb) {
       sb.auth.onAuthStateChange((_event, session) => {

@@ -18,6 +18,7 @@ A free, beginner-friendly, browser-based learning lab that takes you from **zero
 - **Live Tech & AI Radar** (`Live: OFF` by default — turn ON to fetch latest official versions of Python, SQL engines, Microsoft, AWS, GCP, Azure, Kubernetes, Gemini, OpenAI/ChatGPT, Claude, Image/Video models & PyPI libraries once per page refresh!)
 - **Roadmap, Cheat Sheet Drawer (6 tabs), Dark/Light Mode, Search & Filters, Bookmarks, Notes & `localStorage` Progress**
 - **Mobile-responsive** for phones, tablets, and desktops
+- **New! `AI Automation (2027)` Tab (`automation.json`)** — 6 curated modules & 46 Tenglish-first chapters from *Learn AI From Zero in 2027* (`@kamranaiinsights`, 27h+ course), covering everyday AI tools, AI avatars/media, Veo 3/Nano Banana, Manus/Muse agents, n8n workflows, RAG, Gmail/Invoice/WhatsApp/Voice agents, Claude Code, MCP, and client systems — with direct YouTube timestamp links, separate progress tracking, checklists, notes, and cross-links back to matching Python Lab lessons!
 
 ## Run Offline / Locally on Any Computer
 ```powershell

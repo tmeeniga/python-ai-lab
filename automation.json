@@ -1,0 +1,1613 @@
+{
+  "title": "AI Automation & Claude Code (2027)",
+  "subtitle": "Tenglish-first roadmap from the 27+ hour complete course — n8n, Voice Agents, AI Media, Claude Code & Client Systems",
+  "version": "2027.1",
+  "source": {
+    "title": "Learn AI From Zero in 2027 | Automations, Voice Agents, SaaS, Claude Code & Client Hunting",
+    "creator": "@kamranaiinsights",
+    "url": "https://www.youtube.com/watch?v=e5ExoaAJtxc",
+    "video_id": "e5ExoaAJtxc",
+    "duration": "27h+",
+    "note": "Promotional cohort segment (03:16:51) excluded. Every technical & business chapter is mapped with direct YouTube jump timestamps and cross-linked to matching Python Lab lessons."
+  },
+  "stats": {
+    "modules": 6,
+    "topics": 46,
+    "linked_python_lessons": 33
+  },
+  "modules": [
+    {
+      "id": "a1_foundations",
+      "short_label": "1. Basics & Prompts",
+      "name": "AI Basics, Everyday Tools & Prompting",
+      "description": "Zero nundi AI fundamentals, daily productivity tools, mariyu better ChatGPT prompt engineering patterns.",
+      "accent": "indigo",
+      "icon": "sparkles",
+      "topics": [
+        {
+          "id": "AA.1",
+          "title": "Introduction & Course Syllabus Map",
+          "timestamp": "00:00:00",
+          "start_sec": 0,
+          "duration_label": "2m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=0s",
+          "difficulty": "Beginner",
+          "tools": [
+            "Roadmap",
+            "AI Stack"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Ee 27+ hour complete AI & Automation course lo em nerchukobothunnaro full bird's-eye overview idhi.",
+            "how_it_helps": "Direct ga random tutorials chudakunda — basics → media → n8n → voice agents → client systems → Claude Code ani clean order lo plan chesukovadaniki help avutundi.",
+            "why_it_matters": "Direction lekapothe beginners 20 tools try chesi confuse avutaru; syllabus map unte focus clear ga untundi.",
+            "what_you_can_build": "Mee own weekly AI learning tracker & capstone goal list."
+          },
+          "summary_en": "Introduces the end-to-end 2027 AI Automation curriculum spanning fundamentals, creative media, n8n workflows, RAG, voice/WhatsApp agents, freelancing, and Claude Code.",
+          "checklist": [
+            "Course map chusi mee current skill level mark cheyandi.",
+            "First 3 priority modules select chesukondi (e.g. Prompts → n8n → Claude Code).",
+            "Weekly study target (e.g., 5 hours/week) set cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "SETUP.1",
+              "title": "Zero-Setup vs Local Setup: Which Topics Need What?"
+            }
+          ]
+        },
+        {
+          "id": "AA.2",
+          "title": "AI Basics: Models, Context & How LLMs Work",
+          "timestamp": "00:01:44",
+          "start_sec": 104,
+          "duration_label": "36m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=104s",
+          "difficulty": "Beginner",
+          "tools": [
+            "LLMs",
+            "Context Window",
+            "Multimodal"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "AI models ante enti, **context window** (memory limit) ela pani chestundi, text vs image/PDF inputs ki ey model select cheyalo plain ga explain chesina session.",
+            "how_it_helps": "Large documents or codebases ichinappudu model enduku marchipotundo, right model size & modality ela choose cheyalo artham avutundi.",
+            "why_it_matters": "Wrong model select chesthe token cost ekkuva avtundi, answer quality taggutundi. Smart selection = faster & cheaper results.",
+            "what_you_can_build": "Use-case based LLM selection cheat sheet (fast chat vs long-doc vs coding)."
+          },
+          "summary_en": "Covers foundational LLM concepts including context windows, input modalities (text, images, PDFs), and how to match the right model to each task.",
+          "checklist": [
+            "3 daily tasks list chesi prati daaniki fast vs reasoning model map cheyandi.",
+            "Context window limit (tokens) ante enti ani Python Lab lesson `M5.4` tho cross-check cheyandi.",
+            "Text-only vs multimodal (image/PDF) input example okati try cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "M5.1",
+              "title": "Tokenization & Subwords (Build a Mini Tokenizer)"
+            },
+            {
+              "id": "M5.4",
+              "title": "Context Windows, Temperature & Top-p Sampling"
+            }
+          ]
+        },
+        {
+          "id": "AA.3",
+          "title": "Everyday AI Tools for Daily Productivity",
+          "timestamp": "00:37:53",
+          "start_sec": 2273,
+          "duration_label": "4m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=2273s",
+          "difficulty": "Beginner",
+          "tools": [
+            "AI Productivity",
+            "Research",
+            "Assistants"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Prati roju office, coding, research, writing work ni speed-up cheyadaniki use chese best everyday AI tools overview.",
+            "how_it_helps": "Manual copy-paste, summarizing, note-taking, brainstorming lanti repetitive work ni minutes lo finish cheyochu.",
+            "why_it_matters": "AI Engineer ayina beginner ayina, first habit daily tools tho speed 3x penchukovadam.",
+            "what_you_can_build": "Personal daily AI toolkit (1 chat assistant + 1 research tool + 1 notes/docs helper)."
+          },
+          "summary_en": "Quick tour of practical everyday AI tools for writing, research, summarization, and workflow acceleration.",
+          "checklist": [
+            "Ee week mee repetitive daily tasks 3 rayandi.",
+            "Prati task ki oka AI tool assign chesi time saved note cheyandi.",
+            "Oka long article/PDF ni AI tho structured bullet notes ga marchandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "AA.4",
+          "title": "Fix Your ChatGPT Prompts (Better Outputs)",
+          "timestamp": "00:42:18",
+          "start_sec": 2538,
+          "duration_label": "10m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=2538s",
+          "difficulty": "Beginner",
+          "tools": [
+            "ChatGPT",
+            "Prompt Engineering"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "Weak, vague prompts ni **structured, role + context + output format** prompts ga ela upgrade cheyalo practical demo.",
+            "how_it_helps": "'Write an email' lanti generic prompt badulu clear instructions isthe AI first try lone usable answer istundi.",
+            "why_it_matters": "Same AI model tho 10x better output techukodaniki fastest skill prompt clarity.",
+            "what_you_can_build": "Reusable prompt templates library (coding, summaries, emails, study notes)."
+          },
+          "summary_en": "Demonstrates common prompting mistakes and how to fix them with clear role, context, constraints, examples, and structured output formats.",
+          "checklist": [
+            "Oka old weak prompt teesukoni Role + Context + Constraints + Output Format add cheyandi.",
+            "Before vs after answer quality compare cheyandi.",
+            "Structured JSON & Few-Shot techniques kosam `M5.5` & `M5.6` chudandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "M5.5",
+              "title": "System Prompts, User Prompts & Few-Shot Prompting"
+            },
+            {
+              "id": "M5.6",
+              "title": "Chain-of-Thought & Structured JSON Outputs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_media",
+      "short_label": "2. Media & Avatars",
+      "name": "AI Media, Avatars & Content Automation",
+      "description": "AI avatars, image/video generation fundamentals, Veo 3 reels, Nano Banana carousels, mariyu UGC ad workflows.",
+      "accent": "pink",
+      "icon": "video",
+      "topics": [
+        {
+          "id": "AM.1",
+          "title": "Clone Yourself: Build Your AI Avatar",
+          "timestamp": "00:51:55",
+          "start_sec": 3115,
+          "duration_label": "14m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=3115s",
+          "difficulty": "Beginner",
+          "tools": [
+            "AI Avatar",
+            "Voice Clone",
+            "Video"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Camera munduku prati sari rakunda mee face & voice tho realistic **AI Avatar** videos ela create cheyalo step-by-step guide.",
+            "how_it_helps": "Tutorials, LinkedIn videos, product explainers ni script type chesthe minute lo generate cheyochu.",
+            "why_it_matters": "Content creation bottleneck ni remove chesi consistent personal brand / client marketing run cheyadaniki huge leverage.",
+            "what_you_can_build": "Mee own digital presenter avatar + automated script-to-video pipeline."
+          },
+          "summary_en": "Walks through creating a personal AI avatar for scalable video creation without filming every take manually.",
+          "checklist": [
+            "Clean lighting & clear audio tho short training clip guidelines note cheyandi.",
+            "30-second intro script rayandi.",
+            "Avatar output quality, lip-sync & ethics/disclosure rules check cheyandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "AM.2",
+          "title": "Every Image Tool Has Its Own Purpose",
+          "timestamp": "01:05:28",
+          "start_sec": 3928,
+          "duration_label": "15m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=3928s",
+          "difficulty": "Beginner",
+          "tools": [
+            "Image AI",
+            "Design",
+            "OpenArt"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Anni image tools okela pani cheyavu — photorealism, text-in-image, product shots, thumbnails, editing ki ey tool best ani clear comparison.",
+            "how_it_helps": "Random ga tool marustu credits waste cheyakunda, task ni batti exact right generator select cheyochu.",
+            "why_it_matters": "Real client projects lo design quality & turnaround speed right tool selection meeda depend avutundi.",
+            "what_you_can_build": "Personal Image-Tool Decision Matrix (thumbnails, logos, ads, realistic edits)."
+          },
+          "summary_en": "Compares AI image generation tools by specialty so you pick the best model for typography, realism, product photography, or iterative editing.",
+          "checklist": [
+            "Oka same prompt ni 2 image tools lo test chesi sharpness & text accuracy compare cheyandi.",
+            "Thumbnails vs product photos vs illustrations ki favourite tool note cheyandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "AM.3",
+          "title": "Basics of Video Generation",
+          "timestamp": "16:41:32",
+          "start_sec": 60092,
+          "duration_label": "50m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=60092s",
+          "difficulty": "Beginner",
+          "tools": [
+            "Video AI",
+            "Prompting",
+            "Camera Control"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "AI video generation fundamentals: **camera movement, lighting, pacing, scene consistency** & motion prompts ela rayalo nerpistundi.",
+            "how_it_helps": "Random glitchy clips kakunda cinematic, smooth, storytelling clips generate cheyadam easy avutundi.",
+            "why_it_matters": "Video ads, reels & product promos automated ga build cheyadaniki strong prompt fundamentals must.",
+            "what_you_can_build": "5-shot storyboard + consistent AI video clip sequence."
+          },
+          "summary_en": "Teaches core principles of AI video generation including shot composition, motion control, lighting, and maintaining visual continuity.",
+          "checklist": [
+            "Subject + Action + Camera Move + Lighting formula tho 3 video prompts rayandi.",
+            "Different aspect ratios (`9:16` reels vs `16:9` YouTube) test cheyandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "AM.4",
+          "title": "Basics of Image Generation",
+          "timestamp": "17:31:24",
+          "start_sec": 63084,
+          "duration_label": "13m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=63084s",
+          "difficulty": "Beginner",
+          "tools": [
+            "Image Prompting",
+            "Style",
+            "Composition"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Image prompts architecture: style, composition, lens, lighting, negative cues & aspect ratios deep foundation.",
+            "how_it_helps": "Guesswork tagginchi repeatable brand-consistent visuals create cheyochu.",
+            "why_it_matters": "Automated carousel & ad pipelines ki clean image fundamentals backbone.",
+            "what_you_can_build": "Brand visual style prompt template (consistent colors & lighting)."
+          },
+          "summary_en": "Deep-dives into structured image prompting covering composition, lighting, visual style consistency, and framing.",
+          "checklist": [
+            "Oka reusable brand style suffix (colors, lighting, framing) rayandi.",
+            "Same character/product tho 3 consistent shots generate cheyandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "AM.5",
+          "title": "Veo 3 Reel Automation",
+          "timestamp": "17:44:03",
+          "start_sec": 63843,
+          "duration_label": "40m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=63843s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "Veo 3",
+            "n8n",
+            "Reels"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "**Google Veo 3** + automation workflows use chesi short-form vertical reels end-to-end auto-generate chese pipeline.",
+            "how_it_helps": "Idea/sheet row update chesthe script → visual prompt → Veo 3 clip → ready reel flow run avutundi.",
+            "why_it_matters": "Agencies & creators ki daily reels scale cheyadaniki most in-demand automation use case.",
+            "what_you_can_build": "Automated Instagram/YouTube Shorts reel factory workflow."
+          },
+          "summary_en": "Builds an automated short-form video reel pipeline using Veo 3 integrated into an automation workflow.",
+          "checklist": [
+            "Google Sheet / trigger input schema design cheyandi (topic, hook, mood).",
+            "Prompt generation node → Veo 3 generation step → output storage flow map cheyandi.",
+            "Human review checkpoint add cheyandi publish chese mundu (`M7.6`)."
+          ],
+          "related_lessons": [
+            {
+              "id": "M7.6",
+              "title": "Human-in-the-Loop (HITL) Approval Patterns"
+            }
+          ]
+        },
+        {
+          "id": "AM.6",
+          "title": "Nano Banana Post Carousel Automation",
+          "timestamp": "18:23:54",
+          "start_sec": 66234,
+          "duration_label": "30m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=66234s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "Nano Banana",
+            "Carousels",
+            "n8n"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "**Nano Banana** use chesi LinkedIn / Instagram swipeable **post carousels** automatic ga generate chese system.",
+            "how_it_helps": "Hours Canva lo drag-drop cheyakunda consistent branded slides minutes lo generate cheyochu.",
+            "why_it_matters": "Social media growth & client content packages lo high-ROI automation service.",
+            "what_you_can_build": "Topic-to-5-slide branded carousel generator workflow."
+          },
+          "summary_en": "Shows how to automate multi-slide social media carousel creation using Nano Banana inside an automated content pipeline.",
+          "checklist": [
+            "5-slide carousel structure define cheyandi (Hook → 3 Points → CTA).",
+            "Brand color palette & font contrast rule prompt lo lock cheyandi.",
+            "Generated slides ni auto-save chese folder/Drive step plan cheyandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "AM.7",
+          "title": "UGC Ads Coaching Live Class",
+          "timestamp": "18:54:00",
+          "start_sec": 68040,
+          "duration_label": "1h 11m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=68040s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "UGC Ads",
+            "Marketing",
+            "AI Video"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "E-commerce & SaaS brands kosam high-converting **UGC (User Generated Content) style AI ads** ela plan & produce cheyalo practical coaching.",
+            "how_it_helps": "Actors, studio shoots lekunda hook testing & multiple ad variations fast ga create cheyochu.",
+            "why_it_matters": "Direct revenue-generating skill — brands ad creatives ki consistent monthly retainers pay chestayi.",
+            "what_you_can_build": "3 hook variations tho complete 30-sec UGC ad creative pack."
+          },
+          "summary_en": "Live workshop covering scripting, hook structures, visual pacing, and production workflows for AI-powered UGC ads.",
+          "checklist": [
+            "Hook (0–3s) → Problem → Demo → Proof → CTA script structure note cheyandi.",
+            "Oka product ki 3 different opening hooks rayandi.",
+            "Claims realistic & compliant ga unnaya verify cheyandi."
+          ],
+          "related_lessons": []
+        }
+      ]
+    },
+    {
+      "id": "a3_consumer_agents",
+      "short_label": "3. Consumer Agents",
+      "name": "Autonomous Consumer AI Agents",
+      "description": "Code rayakundane real tasks execute chese Manus & Muse lanti modern autonomous AI agents.",
+      "accent": "amber",
+      "icon": "bot",
+      "topics": [
+        {
+          "id": "AG.1",
+          "title": "Manus Agent Runs My YouTube Channel",
+          "timestamp": "01:20:50",
+          "start_sec": 4850,
+          "duration_label": "11m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=4850s",
+          "difficulty": "Beginner",
+          "tools": [
+            "Manus AI",
+            "Autonomous Agents",
+            "YouTube"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "**Manus AI** lanti autonomous agent research, planning, browser actions, content tasks end-to-end ela execute chestundo real demo.",
+            "how_it_helps": "Just chat answers kakunda, multi-step tasks ni tool use tho agent own ga complete chestundi.",
+            "why_it_matters": "Future work shift: 'prompting a chatbot' nundi 'delegating workflows to agents'.",
+            "what_you_can_build": "Automated YouTube topic research, competitor brief & upload checklist agent."
+          },
+          "summary_en": "Demonstrates using Manus as an autonomous agent to handle research, planning, and operational tasks for a YouTube channel.",
+          "checklist": [
+            "Mee daily/weekly research task okati Manus-style multi-step goal ga rayandi.",
+            "Success criteria & stop condition clear ga define cheyandi (safety guardrail).",
+            "ReAct loop theory kosam Python Lab `4.5` & `M7.5` check cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "4.5",
+              "title": "The ReAct Agent Loop (Think -> Act -> Observe)"
+            },
+            {
+              "id": "M7.5",
+              "title": "Guardrails, Validation & Safe Execution"
+            }
+          ]
+        },
+        {
+          "id": "AG.2",
+          "title": "Muse Agent Walkthrough",
+          "timestamp": "01:31:22",
+          "start_sec": 5482,
+          "duration_label": "21m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=5482s",
+          "difficulty": "Beginner",
+          "tools": [
+            "Muse Agent",
+            "Task Automation"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "**Muse Agent** interface, capabilities, mariyu autonomous workflows ni no-code ga ela run cheyalo walkthrough.",
+            "how_it_helps": "Complex setup lekunda smart personal assistant workflows try cheyadaniki easy entry point.",
+            "why_it_matters": "Multiple agent tools strengths telisthe right client problem ki fastest tool pick cheyochu.",
+            "what_you_can_build": "Personal research & follow-up task workflow inside Muse."
+          },
+          "summary_en": "Explores Muse Agent features and real-world use cases for personal and content automation.",
+          "checklist": [
+            "Manus vs Muse strengths compare chesthu 3 bullet points rayandi.",
+            "Oka low-risk repetitive task delegate chesi output quality audit cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "4.7",
+              "title": "Multi-Step Workflows & Chaining Tools"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4_n8n_voice",
+      "short_label": "4. n8n & Voice",
+      "name": "n8n Automation, RAG, WhatsApp & Voice Agents",
+      "description": "Self-hosted n8n workflows, triggers, data flow, RAG chatbots, Gmail/Invoice/WhatsApp automations & voice agents.",
+      "accent": "emerald",
+      "icon": "workflow",
+      "topics": [
+        {
+          "id": "N8.1",
+          "title": "Agentic Concepts & n8n Settings",
+          "timestamp": "01:51:56",
+          "start_sec": 6716,
+          "duration_label": "48m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=6716s",
+          "difficulty": "Beginner",
+          "tools": [
+            "n8n",
+            "Agentic AI",
+            "Workflows"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "**n8n** visual workflow builder setup, core settings, credentials & agentic thinking basics.",
+            "how_it_helps": "Different apps (Gmail, Sheets, Slack, LLMs, APIs) ni drag-drop nodes tho connect chesi autonomous systems build cheyochu.",
+            "why_it_matters": "Industry lo fastest way to prototype & ship real AI business automations.",
+            "what_you_can_build": "Cleanly configured n8n workspace with safe API credentials & error settings."
+          },
+          "summary_en": "Introduces agentic workflow fundamentals and key n8n workspace settings, credentials, and execution options.",
+          "checklist": [
+            "API keys hardcode cheyakunda n8n Credentials store use cheyandi (`M8.8`).",
+            "Error workflow & execution timeout defaults check cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "4.6",
+              "title": "Function / Tool Calling & JSON Schemas"
+            },
+            {
+              "id": "4.5",
+              "title": "The ReAct Agent Loop (Think -> Act -> Observe)"
+            },
+            {
+              "id": "M8.8",
+              "title": "Environment Secrets & .env Security (Local)"
+            }
+          ]
+        },
+        {
+          "id": "N8.2",
+          "title": "Self-Host n8n (Save Monthly Costs)",
+          "timestamp": "02:40:00",
+          "start_sec": 9600,
+          "duration_label": "14m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=9600s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "n8n",
+            "Self-Hosting",
+            "Docker",
+            "VPS"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "Cloud subscription fees lekunda mee own VPS/server meeda **n8n self-host** ela cheyalo complete guide.",
+            "how_it_helps": "Unlimited workflows & better data privacy maintain chesthu monthly SaaS bills drastically tagginchachu.",
+            "why_it_matters": "Client production deployments ki self-hosting control, backups & SSL chala important.",
+            "what_you_can_build": "Production-ready self-hosted n8n instance with HTTPS & backups."
+          },
+          "summary_en": "Walks through self-hosting n8n on a server/VPS for lower cost, full workflow control, and client deployment readiness.",
+          "checklist": [
+            "Docker basics refresh cheyandi (`M8.9`).",
+            "Environment secrets & HTTPS domain setup checklist verify cheyandi.",
+            "Automated database backup schedule plan cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "M8.9",
+              "title": "Docker Containers & Deployment Checklist (Local)"
+            },
+            {
+              "id": "M8.8",
+              "title": "Environment Secrets & .env Security (Local)"
+            }
+          ]
+        },
+        {
+          "id": "N8.3",
+          "title": "n8n Triggers (How Workflows Start)",
+          "timestamp": "02:53:47",
+          "start_sec": 10427,
+          "duration_label": "23m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=10427s",
+          "difficulty": "Beginner",
+          "tools": [
+            "n8n",
+            "Webhooks",
+            "Cron",
+            "Triggers"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Automation epudu start avvali ani cheppe **Triggers**: Manual, Schedule (Cron), Webhook, App Events (Gmail/Forms/WhatsApp).",
+            "how_it_helps": "Correct trigger select chesthe event jariginappudu instant ga workflow run avutundi — manual clicking zero.",
+            "why_it_matters": "Polling vs Webhook difference artham aithe server load & response speed perfect ga untundi.",
+            "what_you_can_build": "Webhook + Schedule hybrid trigger starter workflow."
+          },
+          "summary_en": "Explains n8n trigger types including webhooks, schedules, and event-driven app triggers.",
+          "checklist": [
+            "Manual vs Cron vs Webhook epudu use cheyalo note cheyandi.",
+            "Test webhook URL vs Production webhook URL difference test cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "4.1",
+              "title": "HTTP Requests & REST APIs (requests) (Local)"
+            }
+          ]
+        },
+        {
+          "id": "N8.4",
+          "title": "What Happens After the Trigger?",
+          "timestamp": "03:18:27",
+          "start_sec": 11907,
+          "duration_label": "22m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=11907s",
+          "difficulty": "Beginner",
+          "tools": [
+            "n8n",
+            "Logic",
+            "IF/Switch"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Trigger fire ayyaka data clean, filter, validate, branch (**IF / Switch / Merge**) cheyadam ela ani step-by-step logic.",
+            "how_it_helps": "Garbage input vachina crash kakunda proper routing & fallback paths design cheyochu.",
+            "why_it_matters": "Real automations lo 70% reliability branching & validation logic meeda depend avutundi.",
+            "what_you_can_build": "Smart lead router (Hot / Warm / Spam paths)."
+          },
+          "summary_en": "Covers post-trigger processing including filtering, conditional routing, branching, and safe fallback paths in n8n.",
+          "checklist": [
+            "IF condition & Switch node tho 3-branch router build cheyandi.",
+            "Empty/null input case handle chese fallback branch add cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "4.7",
+              "title": "Multi-Step Workflows & Chaining Tools"
+            }
+          ]
+        },
+        {
+          "id": "N8.5",
+          "title": "How Data Flows Between n8n Nodes",
+          "timestamp": "03:40:37",
+          "start_sec": 13237,
+          "duration_label": "1h",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=13237s",
+          "difficulty": "Beginner",
+          "tools": [
+            "n8n",
+            "JSON",
+            "Expressions"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "n8n nodes madhya **JSON arrays, objects, items & expressions (`{{ $json... }}`)** ela pass avutayo deep clarity session.",
+            "how_it_helps": "Loops, mapping errors, 'undefined' field bugs minutes lo debug cheyagalugutaru.",
+            "why_it_matters": "Ee okka concept master chesthe n8n lo ey complex workflow ayina easy ga build cheyochu!",
+            "what_you_can_build": "Multi-node JSON transformer & batch item processor."
+          },
+          "summary_en": "Deep dive into n8n's item-based JSON data model, expressions, mapping, and passing payloads cleanly between nodes.",
+          "checklist": [
+            "JSON structure basics refresh cheyandi (`3.6`).",
+            "Set / Edit Fields node tho nested JSON flatten cheyadam practice cheyandi.",
+            "Multiple items looping behavior inspect cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "3.6",
+              "title": "Working with JSON: Parse & Generate"
+            },
+            {
+              "id": "4.1",
+              "title": "HTTP Requests & REST APIs (requests) (Local)"
+            }
+          ]
+        },
+        {
+          "id": "N8.6",
+          "title": "Build Your First Chatbot in n8n",
+          "timestamp": "04:40:54",
+          "start_sec": 16854,
+          "duration_label": "29m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=16854s",
+          "difficulty": "Beginner",
+          "tools": [
+            "n8n",
+            "Chatbot",
+            "Memory"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Chat Trigger + LLM Model + Simple Window Memory kalipi mee **first live AI chatbot** build cheyadam.",
+            "how_it_helps": "Conversation context gurthupettukune real chatbot minutes lo ready avutundi.",
+            "why_it_matters": "Every RAG bot, support bot & sales agent ki idhe starting template.",
+            "what_you_can_build": "Working Q&A assistant with conversation memory."
+          },
+          "summary_en": "Hands-on build of a first n8n chatbot connecting a chat trigger, LLM node, and conversation memory.",
+          "checklist": [
+            "System prompt clear role & tone tho configure cheyandi (`M5.5`).",
+            "Memory window length test chesi follow-up questions try cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "M5.5",
+              "title": "System Prompts, User Prompts & Few-Shot Prompting"
+            },
+            {
+              "id": "M6.6",
+              "title": "Conversation Memory & Vector DBs (FAISS / Chroma) (Local)"
+            }
+          ]
+        },
+        {
+          "id": "N8.7",
+          "title": "AI Agent vs. Chain Nodes (Theory)",
+          "timestamp": "05:10:12",
+          "start_sec": 18612,
+          "duration_label": "26m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=18612s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "n8n",
+            "AI Agent",
+            "LLM Chain"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "Fixed sequential **LLM Chain** ki vs autonomous **AI Agent (tools + reasoning)** ki exact difference theory.",
+            "how_it_helps": "Simple predictable tasks ki Chain (cheap & fast), dynamic decision tasks ki Agent choose cheyochu.",
+            "why_it_matters": "Over-engineering tagginchi latency, cost & reliability optimize cheyadaniki key mental model.",
+            "what_you_can_build": "Architecture decision checklist: Chain vs Agent."
+          },
+          "summary_en": "Compares deterministic LLM chains with tool-using autonomous agents in terms of control, cost, latency, and use cases.",
+          "checklist": [
+            "3 tasks classify cheyandi: fixed Chain vs dynamic Agent.",
+            "Python ReAct loop concept tho compare cheyandi (`4.5`)."
+          ],
+          "related_lessons": [
+            {
+              "id": "4.5",
+              "title": "The ReAct Agent Loop (Think -> Act -> Observe)"
+            },
+            {
+              "id": "4.7",
+              "title": "Multi-Step Workflows & Chaining Tools"
+            }
+          ]
+        },
+        {
+          "id": "N8.8",
+          "title": "AI Agent vs. Chain Nodes (Practical Build)",
+          "timestamp": "05:36:17",
+          "start_sec": 20177,
+          "duration_label": "25m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=20177s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "n8n",
+            "Tool Calling",
+            "AI Agent"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "Two workflows side-by-side practical build chesi **Chain vs Agent** real behavior difference live chudandi.",
+            "how_it_helps": "Agent epudu tool call chestundi, epudu loop lo padutundi ani live execution logs lo observe cheyochu.",
+            "why_it_matters": "Real production bugs (infinite loops, wrong tool args) mundugane catch cheyadam nerchukuntaru.",
+            "what_you_can_build": "Side-by-side demo: structured summary chain vs tool-calling assistant."
+          },
+          "summary_en": "Practical side-by-side n8n build demonstrating deterministic chains versus autonomous tool-calling agents.",
+          "checklist": [
+            "Max iterations limit set chesi runaway loop prevent cheyandi (`M7.5`).",
+            "Tool descriptions crisp ga rayandi — Agent selection accuracy perugutundi."
+          ],
+          "related_lessons": [
+            {
+              "id": "4.6",
+              "title": "Function / Tool Calling & JSON Schemas"
+            },
+            {
+              "id": "M7.5",
+              "title": "Guardrails, Validation & Safe Execution"
+            }
+          ]
+        },
+        {
+          "id": "N8.9",
+          "title": "LLM Parameters Explained (Temp, Top-p, Tokens)",
+          "timestamp": "06:01:07",
+          "start_sec": 21667,
+          "duration_label": "26m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=21667s",
+          "difficulty": "Beginner",
+          "tools": [
+            "Temperature",
+            "Top-p",
+            "Max Tokens"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "**Temperature, Top-p, Frequency/Presence Penalty & Max Tokens** practical automation results meeda ela impact chupistayo demo.",
+            "how_it_helps": "Support/invoice bots ki low temperature (`0–0.2`), creative posts ki higher (`0.7–0.9`) smart ga tune cheyochu.",
+            "why_it_matters": "Hallucinations tagginchi predictable JSON outputs ravalante parameters tuning must.",
+            "what_you_can_build": "Per-task LLM parameter preset table."
+          },
+          "summary_en": "Explains practical tuning of LLM parameters such as temperature, top-p, penalties, and token limits inside workflows.",
+          "checklist": [
+            "Python Lab lesson `M5.4` tho formulas cross-check cheyandi.",
+            "Same prompt ni temp `0.0` vs `0.9` tho run chesi compare cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "M5.4",
+              "title": "Context Windows, Temperature & Top-p Sampling"
+            },
+            {
+              "id": "M5.6",
+              "title": "Chain-of-Thought & Structured JSON Outputs"
+            }
+          ]
+        },
+        {
+          "id": "N8.10",
+          "title": "Vector Databases Explained",
+          "timestamp": "07:56:53",
+          "start_sec": 28613,
+          "duration_label": "54m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=28613s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "Vector DB",
+            "Embeddings",
+            "Pinecone/Qdrant"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "Documents ni numerical **embeddings** ga marchi semantic meaning tho fast search chese **Vector Databases** concept.",
+            "how_it_helps": "Exact keyword match kakunda meaning-based search (e.g. 'refund' vs 'money back') possible avutundi.",
+            "why_it_matters": "Every custom company chatbot & knowledge assistant heart idhe.",
+            "what_you_can_build": "Chunking + embedding + vector upsert architecture diagram."
+          },
+          "summary_en": "Covers embeddings, similarity search, and how vector databases power accurate semantic retrieval.",
+          "checklist": [
+            "Pure Python cosine similarity & TF-IDF lab try cheyandi (`M6.2`, `M6.3`).",
+            "PostgreSQL `pgvector` option kuda compare cheyandi (`SQL.18`)."
+          ],
+          "related_lessons": [
+            {
+              "id": "M5.2",
+              "title": "Embeddings: Turning Meaning into Vectors"
+            },
+            {
+              "id": "M6.2",
+              "title": "Bag-of-Words & TF-IDF Embeddings in Pure Python"
+            },
+            {
+              "id": "M6.3",
+              "title": "Cosine Similarity & Top-K Vector Search (Runnable!)"
+            },
+            {
+              "id": "SQL.18",
+              "title": "Production PostgreSQL, Connection Pooling & pgvector RAG (Local)"
+            }
+          ]
+        },
+        {
+          "id": "N8.11",
+          "title": "RAG Chatbot for Restaurant (Live Build)",
+          "timestamp": "08:51:19",
+          "start_sec": 31879,
+          "duration_label": "43m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=31879s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "RAG",
+            "n8n",
+            "Vector Store",
+            "Chatbot"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "Real **Restaurant Menu & FAQ PDF/Docs** tho zero-hallucination **RAG Chatbot** n8n lo live build cheyadam.",
+            "how_it_helps": "Local businesses (clinics, restaurants, real estate) ki instantly sell cheyagalige real demo project.",
+            "why_it_matters": "Theory nundi real customer-facing RAG bot ki jump cheyadaniki best hands-on milestone.",
+            "what_you_can_build": "Working restaurant ordering/FAQ RAG assistant."
+          },
+          "summary_en": "Builds an end-to-end Retrieval-Augmented Generation (RAG) chatbot for a restaurant knowledge base using n8n.",
+          "checklist": [
+            "Chunk size & overlap experiment cheyandi (`M6.1`).",
+            "Menu lo leni dish adigithe 'not available' ani cheppe grounding rule add cheyandi (`M6.5`)."
+          ],
+          "related_lessons": [
+            {
+              "id": "M6.1",
+              "title": "Text Chunking & Overlap Strategies"
+            },
+            {
+              "id": "M6.5",
+              "title": "Grounding, Citations & Reducing Hallucinations"
+            },
+            {
+              "id": "M9.1",
+              "title": "Capstone 1: Personal Notes RAG Q&A Assistant"
+            }
+          ]
+        },
+        {
+          "id": "N8.12",
+          "title": "Must-Watch Lecture After RAG (Accuracy & Limits)",
+          "timestamp": "09:33:54",
+          "start_sec": 34434,
+          "duration_label": "16m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=34434s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "RAG Evals",
+            "Chunking",
+            "Reranking"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "Basic RAG build chesaka real-world lo fail ayye edge cases, bad chunking, retrieval misses & quality fixes.",
+            "how_it_helps": "Demo lo work ayye bot ni production-grade reliable bot ga upgrade cheyochu.",
+            "why_it_matters": "90% beginners RAG demo daggara stop avtaru — ee lecture real production gap bridge chestundi.",
+            "what_you_can_build": "RAG debugging checklist (chunk size, metadata filters, reranking, evals)."
+          },
+          "summary_en": "Post-RAG deep dive addressing real-world failure modes, retrieval quality, grounding, and optimization techniques.",
+          "checklist": [
+            "10 tricky user questions rayandi & bot answer accuracy score cheyandi (`M8.5`).",
+            "Hybrid retrieval & reranking concepts review cheyandi (`M6.4`)."
+          ],
+          "related_lessons": [
+            {
+              "id": "M6.4",
+              "title": "Hybrid Retrieval & Reranking"
+            },
+            {
+              "id": "M8.5",
+              "title": "Evals & Testing Prompts / RAG Quality"
+            }
+          ]
+        },
+        {
+          "id": "N8.13",
+          "title": "Gmail Customer Support (Production-Ready)",
+          "timestamp": "09:50:05",
+          "start_sec": 35405,
+          "duration_label": "1h 2m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=35405s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "Gmail",
+            "n8n",
+            "AI Classifier",
+            "RAG"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Incoming emails auto-read chesi classify chesi, RAG knowledge base nundi accurate **draft/reply** pampinche production workflow.",
+            "how_it_helps": "Support teams hours email triage cheyakunda instant, polite, consistent responses ivvochu.",
+            "why_it_matters": "High-demand B2B automation project — clear measurable time & cost savings.",
+            "what_you_can_build": "Automated Gmail triage + draft reply + escalation system."
+          },
+          "summary_en": "Production-ready customer support automation connecting Gmail triggers, classification, knowledge retrieval, and draft/reply handling.",
+          "checklist": [
+            "Auto-send badulu first **Draft creation / Human-in-the-Loop** test cheyandi (`M7.6`).",
+            "Urgent/angry emails ni human team ki label/escalate chese rule add cheyandi.",
+            "Duplicate reply loop prevent cheyadaniki thread/label tracking add cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "M7.6",
+              "title": "Human-in-the-Loop (HITL) Approval Patterns"
+            },
+            {
+              "id": "M8.7",
+              "title": "Logging, Structured Traces & Observability"
+            }
+          ]
+        },
+        {
+          "id": "N8.14",
+          "title": "Invoice AI Automation",
+          "timestamp": "10:51:48",
+          "start_sec": 39108,
+          "duration_label": "39m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=39108s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "OCR",
+            "PDF Extraction",
+            "Sheets",
+            "n8n"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "PDF/Image invoices nundi vendor, date, GST/tax, line items auto-extract chesi **Sheets / Accounting DB** lo save chese AI workflow.",
+            "how_it_helps": "Manual data entry errors & hours of bookkeeping work eliminate avutundi.",
+            "why_it_matters": "Finance/ops teams ki crystal-clear ROI project — easy to pitch & deploy.",
+            "what_you_can_build": "Email/Drive invoice watcher → structured JSON extractor → ledger sheet."
+          },
+          "summary_en": "Automates extracting structured financial data from PDF/image invoices and logging validated records into spreadsheets or databases.",
+          "checklist": [
+            "Strict JSON schema define cheyandi (vendor, invoice_no, date, total, tax) (`M5.6`).",
+            "Total amount sanity check (subtotal + tax == total) add cheyandi.",
+            "Low-confidence invoices ni manual review folder ki route cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "M5.6",
+              "title": "Chain-of-Thought & Structured JSON Outputs"
+            },
+            {
+              "id": "SQL.15",
+              "title": "Python sqlite3 + Parameterized Queries (SQL Injection Defense)"
+            }
+          ]
+        },
+        {
+          "id": "N8.15",
+          "title": "WhatsApp Automation",
+          "timestamp": "14:45:09",
+          "start_sec": 53109,
+          "duration_label": "24m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=53109s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "WhatsApp API",
+            "n8n",
+            "Webhook"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "India & global businesses ki huge channel aina **WhatsApp** meeda AI support, booking & lead qualification bot connect cheyadam.",
+            "how_it_helps": "Customers email/website open cheyakundane daily WhatsApp chat lone instant answers pondutaru.",
+            "why_it_matters": "Local & SMB client hunting lo **WhatsApp AI bot** #1 easiest sellable automation.",
+            "what_you_can_build": "24/7 WhatsApp FAQ, appointment & lead capture bot."
+          },
+          "summary_en": "Connects WhatsApp Business messaging webhooks with n8n AI workflows for automated customer replies and lead handling.",
+          "checklist": [
+            "Webhook verification & reply formatting rules check cheyandi (`4.1`).",
+            "24-hour messaging window / template policy rules note cheyandi.",
+            "Rate limiting & spam protection add cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "4.1",
+              "title": "HTTP Requests & REST APIs (requests) (Local)"
+            },
+            {
+              "id": "M7.5",
+              "title": "Guardrails, Validation & Safe Execution"
+            }
+          ]
+        },
+        {
+          "id": "N8.16",
+          "title": "Voice Agent Masterclass",
+          "timestamp": "15:09:17",
+          "start_sec": 54557,
+          "duration_label": "53m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=54557s",
+          "difficulty": "Advanced",
+          "tools": [
+            "Voice AI",
+            "STT/TTS",
+            "Telephony",
+            "n8n"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Real phone calls pick chesi natural ga matlade **AI Voice Receptionist / Calling Agent** end-to-end architecture & build.",
+            "how_it_helps": "Missed calls nundi appointments book cheyadam, FAQs cheppadam, lead details capture cheyadam automated avutundi.",
+            "why_it_matters": "Voice agents high-ticket client service — clinics, salons, real estate & SaaS support teams actively pay for them.",
+            "what_you_can_build": "Inbound/outbound AI voice receptionist connected to calendar & CRM."
+          },
+          "summary_en": "Complete masterclass covering voice agent architecture (speech-to-text, LLM reasoning, text-to-speech), latency optimization, and tool integration.",
+          "checklist": [
+            "Latency budget optimize cheyandi (short prompt, fast model, concise replies).",
+            "Human handoff phrase ('transfer to agent') configure cheyandi.",
+            "Call transcript & summary auto-log chese webhook connect cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "4.3",
+              "title": "Streaming Responses (Generators & SSE Format)"
+            },
+            {
+              "id": "M8.6",
+              "title": "Caching, Latency & Token Cost Control"
+            }
+          ]
+        },
+        {
+          "id": "N8.17",
+          "title": "Send Email by Voice (Practical Build)",
+          "timestamp": "16:02:19",
+          "start_sec": 57739,
+          "duration_label": "39m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=57739s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "Voice Agent",
+            "Gmail Tool",
+            "n8n"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Voice command tho real-world action trigger cheyadam: **matladithe email draft/send ayye** live voice-to-action integration.",
+            "how_it_helps": "Hands-free personal executive assistant experience — phone call/voice memo → structured action.",
+            "why_it_matters": "Voice agent + external tool calling pattern ni crystal clear ga prove chestundi.",
+            "what_you_can_build": "Voice-triggered email & reminder assistant."
+          },
+          "summary_en": "Hands-on workflow linking a voice agent to n8n tool calling to compose and send emails by spoken command.",
+          "checklist": [
+            "Recipient email & subject read-back confirmation step add cheyandi (HITL safety!).",
+            "Clear JSON tool parameters define cheyandi (`to`, `subject`, `body`)."
+          ],
+          "related_lessons": [
+            {
+              "id": "4.6",
+              "title": "Function / Tool Calling & JSON Schemas"
+            },
+            {
+              "id": "M7.6",
+              "title": "Human-in-the-Loop (HITL) Approval Patterns"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a5_claude_code",
+      "short_label": "5. Claude Code",
+      "name": "Claude Code Mastery & Agentic Engineering",
+      "description": "Terminal nundi full-stack apps, CLAUDE.md, commands, skills, subagents, Cowork, Design & MCP + n8n.",
+      "accent": "violet",
+      "icon": "terminal",
+      "topics": [
+        {
+          "id": "CC.1",
+          "title": "Claude Code Introduction",
+          "timestamp": "20:13:24",
+          "start_sec": 72804,
+          "duration_label": "2m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=72804s",
+          "difficulty": "Beginner",
+          "tools": [
+            "Claude Code",
+            "Agentic Coding"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "**Claude Code** ante enti, normal chat coding ki terminal-based agentic coding ki exact difference enti.",
+            "how_it_helps": "Copy-paste lekunda Claude direct ga mee repo files read, edit, run tests & git commit cheyagaladu.",
+            "why_it_matters": "2027 lo solo developer speed 5x–10x penchadaniki game-changing engineering workflow.",
+            "what_you_can_build": "Agentic coding workflow overview for your own repos."
+          },
+          "summary_en": "Introduces Claude Code and how terminal-native agentic coding differs from traditional chat-based code assistants.",
+          "checklist": [
+            "Copy-paste coding vs repo-aware agentic coding difference note cheyandi.",
+            "First small safe test repo pick cheyandi practice kosam."
+          ],
+          "related_lessons": [
+            {
+              "id": "SETUP.2",
+              "title": "Python 3 & VS Code Setup + Verification"
+            },
+            {
+              "id": "SETUP.3",
+              "title": "Git, GitHub & Virtual Environment (venv) Setup"
+            }
+          ]
+        },
+        {
+          "id": "CC.2",
+          "title": "Getting Started with Claude Code",
+          "timestamp": "20:15:41",
+          "start_sec": 72941,
+          "duration_label": "57m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=72941s",
+          "difficulty": "Beginner",
+          "tools": [
+            "Claude Code",
+            "CLI",
+            "Terminal"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Installation, auth, first project session, plan mode & safe permissions review step-by-step setup.",
+            "how_it_helps": "Day-1 lo terminal nundi first working feature/refactor safely ship cheyadam easy avutundi.",
+            "why_it_matters": "Right workflow habits (plan first → review diff → test) unte AI coding bugs zero avtayi.",
+            "what_you_can_build": "Configured Claude Code environment + first mini app edit."
+          },
+          "summary_en": "Walks through installing, authenticating, launching sessions, and safely reviewing edits in Claude Code.",
+          "checklist": [
+            "Git commit clean checkpoint pettukondi big AI edits mundu (`SETUP.3`).",
+            "Permissions & file diff review habit practice cheyandi.",
+            "Small feature prompt → plan → run tests → inspect diff cycle try cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "SETUP.3",
+              "title": "Git, GitHub & Virtual Environment (venv) Setup"
+            }
+          ]
+        },
+        {
+          "id": "CC.3",
+          "title": "GitHub and CLAUDE.md",
+          "timestamp": "21:12:51",
+          "start_sec": 76371,
+          "duration_label": "51m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=76371s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "GitHub",
+            "CLAUDE.md",
+            "Git"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "Repo memory file **`CLAUDE.md`** rayadam + GitHub branches/PRs tho clean team collaboration.",
+            "how_it_helps": "Prati session lo coding rules, stack, test commands repeat cheyakunda Claude automatically follow chestundi.",
+            "why_it_matters": "Consistent, clean codebase quality maintain cheyadaniki secret weapon.",
+            "what_you_can_build": "Production-grade `CLAUDE.md` template for your projects."
+          },
+          "summary_en": "Shows how to integrate Claude Code with GitHub workflows and write effective CLAUDE.md instruction files for persistent repo context.",
+          "checklist": [
+            "Mee repo root lo concise `CLAUDE.md` (stack, commands, conventions) rayandi.",
+            "Feature branch → edits → test → PR review workflow follow cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "SETUP.3",
+              "title": "Git, GitHub & Virtual Environment (venv) Setup"
+            }
+          ]
+        },
+        {
+          "id": "CC.4",
+          "title": "Claude Code: All Commands",
+          "timestamp": "22:03:43",
+          "start_sec": 79423,
+          "duration_label": "1h",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=79423s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "Slash Commands",
+            "Shortcuts",
+            "Context"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Power-user slash commands (`/clear`, `/compact`, `/help`, memory, context management & shortcuts) complete reference.",
+            "how_it_helps": "Long sessions lo context bloated kakunda token cost save chesthu sharp answers pondochu.",
+            "why_it_matters": "Daily productivity multiplier — fast reset, compact & focused task execution.",
+            "what_you_can_build": "Personal Claude Code commands cheat note."
+          },
+          "summary_en": "Comprehensive walkthrough of Claude Code commands, shortcuts, and context-hygiene techniques.",
+          "checklist": [
+            "Unrelated task start chese mundu context clean/reset cheyadam habit cheyandi.",
+            "Top 5 most-used commands sticky note / README lo save cheyandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "CC.5",
+          "title": "Skills and Subagents",
+          "timestamp": "23:03:38",
+          "start_sec": 83018,
+          "duration_label": "54m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=83018s",
+          "difficulty": "Advanced",
+          "tools": [
+            "Skills",
+            "Subagents",
+            "Automation"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Reusable **Skills** (repeatable playbooks) mariyu specialized **Subagents** (isolated parallel research/review/coding helpers).",
+            "how_it_helps": "One massive messy prompt badulu modular reusable specialists create cheyochu — better quality & lower context noise.",
+            "why_it_matters": "Real AI engineering team pattern inside your own terminal!",
+            "what_you_can_build": "1 custom reusable Skill + 1 code-review / research Subagent."
+          },
+          "summary_en": "Teaches building reusable Skills and specialized Subagents to modularize complex workflows and preserve clean context.",
+          "checklist": [
+            "Prati week repeat chese task ni reusable Skill checklist ga rayandi.",
+            "Read-only reviewer subagent pattern try cheyandi edits verify cheyadaniki."
+          ],
+          "related_lessons": [
+            {
+              "id": "4.7",
+              "title": "Multi-Step Workflows & Chaining Tools"
+            },
+            {
+              "id": "PD.11",
+              "title": "AI Engineering Design Patterns (Strategy, Factory & Registry)"
+            }
+          ]
+        },
+        {
+          "id": "CC.6",
+          "title": "Full End-to-End Project (Live Build)",
+          "timestamp": "23:57:24",
+          "start_sec": 86244,
+          "duration_label": "1h 37m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=86244s",
+          "difficulty": "Advanced",
+          "tools": [
+            "Full-Stack",
+            "Claude Code",
+            "Deployment"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Blank folder nundi **complete full-stack app** — requirements → architecture → build → test → deploy — Claude Code tho live build.",
+            "how_it_helps": "Real client SaaS / automation dashboard build cheyadam ela untundo start-to-finish chudochu.",
+            "why_it_matters": "Mini demos nundi deployable portfolio products ki jump cheyadaniki ultimate blueprint.",
+            "what_you_can_build": "End-to-end portfolio SaaS / dashboard deployed live."
+          },
+          "summary_en": "Live end-to-end software project built from scratch through deployment using Claude Code workflows.",
+          "checklist": [
+            "Coding mundu 1-page spec & acceptance criteria rayandi.",
+            "Core flow first build chesi end-to-end test cheyandi before polish.",
+            "GitHub push + live deploy checklist verify cheyandi (`M9.4`)."
+          ],
+          "related_lessons": [
+            {
+              "id": "M9.4",
+              "title": "Capstone 4: Production AI Launch Readiness Auditor"
+            }
+          ]
+        },
+        {
+          "id": "CC.7",
+          "title": "Claude Cowork",
+          "timestamp": "25:33:55",
+          "start_sec": 92035,
+          "duration_label": "51m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=92035s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "Claude Cowork",
+            "Knowledge Work"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "**Claude Cowork** use chesi non-coding daily workflows (docs, reports, sheets, project files & organization) automate cheyadam.",
+            "how_it_helps": "Just developers ey kadu, ops, product, freelancing admin work kuda minutes lo execute avtundi.",
+            "why_it_matters": "Proposals, SOP docs, client reports, research briefs fast ga deliver cheyadaniki awesome helper.",
+            "what_you_can_build": "Automated client proposal & project handoff doc generator."
+          },
+          "summary_en": "Covers Claude Cowork for collaborative document, research, file-organization, and business workflow tasks.",
+          "checklist": [
+            "Oka repetitive weekly report/doc workflow select cheyandi.",
+            "Input folder → output format template clear ga define cheyandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "CC.8",
+          "title": "Claude Design",
+          "timestamp": "26:24:55",
+          "start_sec": 95095,
+          "duration_label": "53m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=95095s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "Claude Design",
+            "UI/UX",
+            "Prototyping"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "**Claude Design** tho crisp landing pages, UI components, mockups & polished visual layouts fast ga design cheyadam.",
+            "how_it_helps": "Blank Figma struggle lekunda clean modern UI directions rapid ga explore & iterate cheyochu.",
+            "why_it_matters": "Better UI presentation = clients immediate trust & higher project pricing.",
+            "what_you_can_build": "Modern landing page / SaaS dashboard design system."
+          },
+          "summary_en": "Demonstrates creating polished UI layouts, visual prototypes, and frontend designs using Claude Design.",
+          "checklist": [
+            "Clear brand mood, colors & typography direction prompt lo ivvandi.",
+            "Desktop + mobile responsive layouts rendu verify cheyandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "CC.9",
+          "title": "Claude MCP + n8n Automation",
+          "timestamp": "27:17:38",
+          "start_sec": 98258,
+          "duration_label": "42m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=98258s",
+          "difficulty": "Advanced",
+          "tools": [
+            "MCP",
+            "Claude",
+            "n8n"
+          ],
+          "overlap": "pairs",
+          "tenglish": {
+            "what_it_is": "**MCP (Model Context Protocol)** use chesi Claude ni direct ga mee **n8n workflows** & external tools ki bridge cheyadam!",
+            "how_it_helps": "Terminal/chat nundi live workflows create, inspect, trigger & debug cheyadam seamless avutundi.",
+            "why_it_matters": "Two biggest 2027 ecosystems (Claude Code + n8n) okka super-system ga combine avtayi.",
+            "what_you_can_build": "Claude + MCP connected n8n workflow builder & operator."
+          },
+          "summary_en": "Integrates Claude with n8n via Model Context Protocol (MCP) to inspect, orchestrate, and automate workflows directly.",
+          "checklist": [
+            "MCP protocol fundamentals Python Lab `M7.7` lo review cheyandi.",
+            "Least-privilege API token & approval checks enable cheyandi (`M7.5`, `M7.6`)."
+          ],
+          "related_lessons": [
+            {
+              "id": "M7.7",
+              "title": "MCP (Model Context Protocol) Concepts"
+            },
+            {
+              "id": "M7.5",
+              "title": "Guardrails, Validation & Safe Execution"
+            },
+            {
+              "id": "M7.6",
+              "title": "Human-in-the-Loop (HITL) Approval Patterns"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a6_business",
+      "short_label": "6. Clients & Business",
+      "name": "Branding, Real Case Studies & Client Delivery",
+      "description": "LinkedIn growth, real $1.5k–$3k case studies, lead system live build, client hunting & professional delivery.",
+      "accent": "sky",
+      "icon": "briefcase",
+      "topics": [
+        {
+          "id": "BZ.1",
+          "title": "Complete Personal Branding & LinkedIn Growth",
+          "timestamp": "06:27:19",
+          "start_sec": 23239,
+          "duration_label": "1h 30m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=23239s",
+          "difficulty": "Beginner",
+          "tools": [
+            "LinkedIn",
+            "Personal Brand",
+            "Portfolio"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Zero followers nundi **AI Automation engineer** ga LinkedIn profile, content pillars & trust build cheyadam.",
+            "how_it_helps": "Cold DM spamming lekunda projects & demos post chesi inbound leads & recruiter attention techukochu.",
+            "why_it_matters": "Same skill unte visibility unna vallaki 5x better job offers & freelance clients vastaru.",
+            "what_you_can_build": "Optimized LinkedIn profile + 30-day build-in-public post plan."
+          },
+          "summary_en": "Step-by-step guide to positioning your LinkedIn profile and growing an inbound audience around real AI builds.",
+          "checklist": [
+            "Headline lo clear outcome rayandi (who you help + what AI system you build).",
+            "Ee lab lo build chesina 1 project demo GIF/screenshot post cheyandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "BZ.2",
+          "title": "$3,000 Case Study: Automated Content System",
+          "timestamp": "11:30:37",
+          "start_sec": 41437,
+          "duration_label": "36m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=41437s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "Case Study",
+            "Content Automation",
+            "n8n"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Real **$3,000 client project** breakdown: idea capture nundi multi-platform content generation & scheduling system.",
+            "how_it_helps": "Pricing, scope definition, client pain points & deliverables ela package cheyalo real example.",
+            "why_it_matters": "Technical skills ni business value ga ela translate cheyalo artham avutundi.",
+            "what_you_can_build": "Reusable content automation proposal & scope doc."
+          },
+          "summary_en": "Breaks down a $3,000 client content-automation system including architecture, value framing, and deliverables.",
+          "checklist": [
+            "Time saved / ROI metric calculate cheyadam practice cheyandi.",
+            "Case study lo problem → architecture → result 3-bullet pitch rayandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "BZ.3",
+          "title": "$1,500 Case Study: AI Accountant",
+          "timestamp": "12:06:11",
+          "start_sec": 43571,
+          "duration_label": "20m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=43571s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "Case Study",
+            "Finance AI",
+            "Invoices"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Real **$1,500 AI Accountant** automation breakdown: receipts/invoices intake, categorization & bookkeeping reporting.",
+            "how_it_helps": "Simple focused business problem solve chesi fast payment & happy repeat client elago chupistundi.",
+            "why_it_matters": "Over-complicated SaaS badulu high-ROI focused workflows sell cheyadam much easier.",
+            "what_you_can_build": "Invoice + expense summary automation demo for SMBs."
+          },
+          "summary_en": "Analyzes a $1,500 AI accounting automation covering intake, extraction, validation, and reporting.",
+          "checklist": [
+            "Manual bookkeeping hours vs automated time compare cheyandi.",
+            "Human approval step compulsory ga design lo pettandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "BZ.4",
+          "title": "Live Build: Client Project Lead System",
+          "timestamp": "12:26:04",
+          "start_sec": 44764,
+          "duration_label": "1h 20m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=44764s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "CRM",
+            "Lead Gen",
+            "n8n"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Inbound lead form → AI enrichment & qualification → personalized outreach → CRM tracking **live end-to-end build**.",
+            "how_it_helps": "Agencies & B2B teams ki prati month revenue penchadaniki most requested system.",
+            "why_it_matters": "Mee own freelance agency kuda ide lead engine use chesi run cheyochu!",
+            "what_you_can_build": "Working automated lead capture, scoring & follow-up pipeline."
+          },
+          "summary_en": "Live build of a client lead-management system combining intake, enrichment, scoring, and CRM updates.",
+          "checklist": [
+            "Lead scoring rubric define cheyandi (Hot / Warm / Low fit).",
+            "Duplicate lead check & CRM error alert add cheyandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "SQL.15",
+              "title": "Python sqlite3 + Parameterized Queries (SQL Injection Defense)"
+            },
+            {
+              "id": "M8.7",
+              "title": "Logging, Structured Traces & Observability"
+            }
+          ]
+        },
+        {
+          "id": "BZ.5",
+          "title": "How to Get Your First Client",
+          "timestamp": "13:46:19",
+          "start_sec": 49579,
+          "duration_label": "32m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=49579s",
+          "difficulty": "Beginner",
+          "tools": [
+            "Client Hunting",
+            "Outreach",
+            "Demos"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Beginner friendly roadmap to land your **first paying AI automation client** (niche pick, loom demos, warm outreach).",
+            "how_it_helps": "Random 'I know AI' messages badulu specific workflow demo chupinchi quick trust build cheyochu.",
+            "why_it_matters": "First paying client confidence & real testimonial unlock chestundi — tarvata growth fast avutundi.",
+            "what_you_can_build": "1 target niche + 1 focused demo + 10 personalized outreach messages."
+          },
+          "summary_en": "Practical playbook for finding a niche, crafting demo-led outreach, running discovery calls, and closing a first client.",
+          "checklist": [
+            "Oka niche pick cheyandi (e.g. clinics, real estate, e-commerce, agencies).",
+            "2-minute working demo video record cheyandi pitch ki.",
+            "Scope & timeline simple 1-page agreement lo clear ga rayandi."
+          ],
+          "related_lessons": []
+        },
+        {
+          "id": "BZ.6",
+          "title": "How I Deliver n8n Automation Professionally",
+          "timestamp": "14:18:27",
+          "start_sec": 51507,
+          "duration_label": "27m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=51507s",
+          "difficulty": "Intermediate",
+          "tools": [
+            "Handoff",
+            "Documentation",
+            "QA"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "Workflow build chesaka client ki clean **credentials setup, docs, Loom walkthrough, error alerts & support retainer** tho handoff cheyadam.",
+            "how_it_helps": "Random crashes & endless unpaid support messages nundi protect avutundi.",
+            "why_it_matters": "Professional delivery = referrals + monthly maintenance retainers!",
+            "what_you_can_build": "Standard client handoff checklist (env vars, docs, alerts, backup)."
+          },
+          "summary_en": "Covers professional delivery practices including credential isolation, documentation, monitoring, QA, and client handoff.",
+          "checklist": [
+            "Client credentials client own account lo configure cheyandi.",
+            "Error notification webhook (Slack/Email) connect cheyandi.",
+            "Short 5-min Loom walkthrough + 1-page troubleshooting guide ivvandi."
+          ],
+          "related_lessons": [
+            {
+              "id": "M8.7",
+              "title": "Logging, Structured Traces & Observability"
+            },
+            {
+              "id": "M8.8",
+              "title": "Environment Secrets & .env Security (Local)"
+            },
+            {
+              "id": "M9.4",
+              "title": "Capstone 4: Production AI Launch Readiness Auditor"
+            }
+          ]
+        },
+        {
+          "id": "BZ.7",
+          "title": "Be in the 0.04% in the AI Era",
+          "timestamp": "20:04:51",
+          "start_sec": 72291,
+          "duration_label": "9m",
+          "video_url": "https://www.youtube.com/watch?v=e5ExoaAJtxc&t=72291s",
+          "difficulty": "Beginner",
+          "tools": [
+            "Mindset",
+            "Execution",
+            "Builders"
+          ],
+          "overlap": "new",
+          "tenglish": {
+            "what_it_is": "AI tools consume chese 99% crowd nundi bayataki vachi **real systems build & ship chese builders** league lo ela undalo mindset session.",
+            "how_it_helps": "Tutorial hell stop chesi weekly okka tangible workflow/project ship chese discipline develop avutundi.",
+            "why_it_matters": "Tools prati 3 months maratayi — problem-solving + shipping habit evergreen advantage!",
+            "what_you_can_build": "90-day build-and-ship personal accountability plan."
+          },
+          "summary_en": "Mindset session emphasizing consistent building, shipping real projects, and compounding practical AI skills instead of passively watching tutorials.",
+          "checklist": [
+            "Next 7 days lo okka mini automation live ship cheyandi.",
+            "Progress public ga share chesi feedback teesukondi."
+          ],
+          "related_lessons": []
+        }
+      ]
+    }
+  ]
+}
